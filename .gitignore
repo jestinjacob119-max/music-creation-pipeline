@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.key
+.venv/
+.superpowers/
+*.wav
+*.flac
+*.mp3
+*.mid
+*.safetensors
+*.gguf
+*.incomplete
+*.tmp
