@@ -9,6 +9,21 @@ CURRENT = {
 }
 
 class EnglishControlTests(unittest.TestCase):
+    @unittest.skipUnless(__import__('os').environ.get('MUSIC_REAL_AUDIO')=='1', 'Real independent planned-duration check')
+    def test_in_range_audio_must_also_match_the_actual_score_clock(self):
+        import json, tempfile
+        from pathlib import Path
+        from music_pipeline.coordinator import new_run, verify_render
+        from test_cli import BRIEF, CHOICE
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            run = new_run(BRIEF, Path(tmp)/'runs', choices=CHOICE)
+            receipt = json.loads(Path(run['evidence']['engine_receipt']).read_text())
+            # Real rendered audio remains unchanged; only a deliberately contradictory receipt is tested.
+            wrong = {**receipt,'planned_duration_seconds':29.5}
+            with self.assertRaisesRegex(ValueError,'planned|clock'):
+                verify_render(wrong,run['brief'],Path(run['_path']))
+
+
     def test_intake_cancellation_and_language_deferral_do_not_create_music(self):
         from music_pipeline.intake import collect_brief
         from music_pipeline.contracts import require_current_brief

@@ -17,6 +17,28 @@ Captured: December 2, 2026, IST.
 9. Storage is not a primary constraint. Retain useful libraries but delete useless cache files and disposable intermediates after successful processing.
 10. The existing local Fish Audio setup may assist when appropriate. The user clarified that this pipeline is for their research, so its research/non-commercial route is permitted within the applicable license. This does not authorize cloning a particular person's voice or later commercial use.
 
+## Standing pre-creation intake
+
+Confirmed by Jestin on December 2, 2026 at 21:48:51 IST: before every new piece, ask or explicitly confirm:
+
+1. What is the subject?
+2. What emotion should the music convey?
+3. Should the singing voice be male or female?
+
+Record the subject and emotion separately, and the vocal choice explicitly. Do not infer the voice from a title, subject or mood. Confirm answers already supplied rather than asking the user to repeat them. If the user explicitly chose an instrumental piece, voice is not applicable; do not add vocals. Continue to settle any missing genre/tradition, duration and lyric language. Male/female describes the requested vocal type, not permission to clone a named person's voice. Do not begin composing or generating while the applicable intake choices remain unresolved.
+
+This policy is recorded in the active `music-production` and `music-composer` skills. The English-controls implementation now enforces separate v2 intake in new requests and provides an interactive brief command. Requested voice type reaches the existing singing caption but remains unverified, not a reliable voice-identity backend. No real vocal pilot is authorized until its applicable intake and acquisition approval are settled.
+
+## Current long-form duration amendment
+
+Confirmed by Jestin on December 2, 2026 at 21:43:04 IST:
+
+> the music dont have to be exact 4 minutes it is better if it is between 4 to 5 minutes
+
+For this project’s long-form music, the requested duration is now **4–5 minutes (240–300 seconds)**, not exactly 240 seconds. Choose the length within that range to serve complete lyric phrases, musical development and a natural ending. Do not force a four-minute cutoff, stretch audio, loop filler or pad silence merely to hit a timestamp.
+
+This supersedes the earlier exact-four-minute interpretation for future long-form work. Preserve historical qualification results and frozen existing run briefs. Duration flexibility does not waive lyric fidelity, listening approval, rights checks or the requirement for explicit approval of any additional generation budget. No new generation or modification of an existing WAV is authorized by this amendment alone.
+
 ## Proposed engineering interpretation, not a claimed guarantee
 
 - Build a reusable instructions/knowledge package plus a runnable coordinator and verified local rendering routes. A standalone app is not required by the user's stated deliverable.

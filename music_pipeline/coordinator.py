@@ -72,6 +72,10 @@ def verify_render(receipt,brief,run_path):
     audio=[row for row in details['streams'] if row['codec_type']=='audio']
     if len(audio)!=1 or audio[0]['channels']!=2 or audio[0]['sample_rate']!='48000' or not duration_matches(brief,float(details['format']['duration'])):
         raise ValueError('Actual render differs from frozen format/duration')
+    if 'planned_duration_seconds' in receipt:
+        planned = receipt['planned_duration_seconds']
+        if not duration_matches(brief,planned) or abs(float(details['format']['duration'])-planned) > .01:
+            raise ValueError('Actual render differs from the planned engine clock')
     subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],check=True,capture_output=True,timeout=180)
     if hashlib.sha256(wav.read_bytes()).hexdigest()!=receipt['audio']['sha256']:
         raise ValueError('Render changed after engine verification')

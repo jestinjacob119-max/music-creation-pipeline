@@ -188,6 +188,8 @@ def _packet(run, receipt):
     """Assemble data only; prepare_review independently verifies the actual files."""
     evidence = run['evidence']
     lyrics = evidence.get('lyrics', receipt.get('lyrics', ''))
+    if 'lyrics' in receipt and lyrics != receipt['lyrics']:
+        raise ValueError('Expected lyrics differ from the frozen rendered lyrics; request a real revision')
     lines = []
     for line in lyrics.splitlines():
         text = re.sub(r'\[[^\]]*\]', '', line).strip()

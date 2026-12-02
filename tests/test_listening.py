@@ -142,6 +142,31 @@ class ListeningTests(unittest.TestCase):
             changed = revise_run(path,reason='Mechanical acceptance-invalidation fixture',choices=CHOICE)
             self.assertNotIn('listening_review',changed['evidence'])
 
+    def test_changed_expected_lyrics_cannot_relabel_an_existing_take(self):
+        with self.assertRaisesRegex(ValueError, 'lyrics'):
+            self.module()._packet(RUN, {'asr':ASR,'lyrics':'Different original frozen words'})
+
+    @unittest.skipUnless(__import__('os').environ.get('MUSIC_REAL_AUDIO')=='1', 'Actual two-take stale-declaration rejection')
+    def test_actual_changed_take_rejects_the_previous_take_declaration(self):
+        import json, tempfile
+        from pathlib import Path
+        from music_pipeline.coordinator import new_run, revise_run, resume
+        from test_cli import BRIEF, CHOICE
+        module = self.module()
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            root = Path(tmp)
+            first = new_run(BRIEF, root/'runs', choices=CHOICE)
+            module.prepare_review(first['_path'],root/'review')
+            old_event = json.loads((root/'review/review-template.json').read_text())
+            old_event.update(source='human',reviewer='SIMULATED UNIT FIXTURE, not a listener')
+            revise_run(first['_path'],reason='Mechanical two-take binding test',
+                       choices={**CHOICE,'motif':[62,65,69,71,69,67,64,62]})
+            second = resume(first['_path'])
+            self.assertNotEqual(second['evidence']['preview_files']['music.wav'],old_event['audio_sha256'])
+            with self.assertRaisesRegex(ValueError,'stale|another exact take'):
+                module.record_review(second['_path'],old_event)
+            self.assertFalse(list((Path(second['_path'])/'evidence').glob('listening-*.json')))
+
     def test_packet_preserves_raw_errors_without_claiming_listening(self):
         packet = self.module()._packet(RUN, {'asr':ASR})
         self.assertEqual(packet['audio_sha256'], 'a'*64)

@@ -216,9 +216,12 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG):
     stream = next(row for row in details['streams'] if row['codec_type']=='audio')
     subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],capture_output=True,check=True,timeout=120)
     seconds = float(details['format']['duration'])
+    planned = score['clock']['bars']*240/score['clock']['tempo'][0][1]+score['clock']['tail_seconds']
+    if abs(seconds-planned) > .01:
+        raise ValueError('Actual WAV differs from the planned score clock')
     if not duration_matches(brief,seconds) or stream['sample_rate']!='48000' or stream['channels']!=2 or stream['codec_name']!='pcm_s24le':
         raise ValueError('Actual WAV differs from duration or output format contract')
-    receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'note_authored',
+    receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'note_authored','planned_duration_seconds':planned,
              'wav':str(wav),'score':str(workdir/'score.json'),'midi':str(rendered/'composition.mid'),
              'report':str(rendered/'report.json'), 'audition_approved':False,
              'audio':{'duration':seconds,'sample_rate':int(stream['sample_rate']),'channels':stream['channels'],'codec':stream['codec_name'],'decoded':True,

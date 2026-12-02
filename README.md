@@ -127,6 +127,10 @@ Cleanup requires a verified ownership manifest, unchanged retained files, no ref
 
 Version primitives live in `music_pipeline.versions`: `stage_version`, `verify_version`, `promote`, `rollback`, `active_root`. Promotion binds a real passing test report to the staged digest. The launcher test actually executes A, B and rolled-back A, and rejects a modified snapshot. Promotion does not establish artistic improvement; compare a preserved baseline and held-out briefs before recommending an upgrade.
 
+## Current English improvement evidence
+
+`docs/ENGLISH-CONTROLS-SPEC.md`, `docs/reviews/english-controls-review.md` and `docs/ENGLISH-VOCAL-FEASIBILITY.md` distinguish implemented software controls from the still-uninstalled controlled vocalist and unresolved listening. Current-run evidence is retained in `/Users/jestin/Desktop/OutPut/Music-Work/Tests/English-Controls-9252172594/`. Historical `docs/final-manifest.json` remains the old qualification inventory and must not be rewritten as the new release manifest.
+
 ## Evidence and operating manual
 
 - `instructions/MANUAL.md`, `instructions/stages/`, `instructions/examples/`: bounded model-agnostic stage instructions and examples.
