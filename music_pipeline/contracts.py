@@ -49,6 +49,49 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     if not isinstance(brief, dict):
         raise ValueError("brief must be a dict")
 
+    version = brief.get('schema_version', 1)
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError('Unknown brief schema_version')
+    if any(not isinstance(key, str) for key in brief):
+        raise ValueError('Brief keys must be strings')
+    current = {}
+    new_fields = {'subject', 'emotion', 'vocal_type', 'duration_range'}
+    if version == 1 and new_fields.intersection(brief):
+        raise ValueError('Explicit intake fields require schema_version 2; never discard them')
+    if version == 2:
+        allowed = new_fields | {'schema_version', 'genre_or_tradition',
+            'subject_emotional_journey', 'duration', 'instrumental_vs_sung',
+            'lyrics_language', 'use'}
+        if any(key not in allowed and not key.startswith('_user_locked_') for key in brief):
+            raise ValueError('Unknown current brief field')
+        for key in ('subject', 'emotion'):
+            value = brief.get(key)
+            if (not isinstance(value, str) or not 1 <= len(value.strip()) <= 600
+                    or any(ord(char) < 32 or ord(char) == 127 for char in value)):
+                raise ValueError(key + ' must be separate bounded nonempty text')
+            current[key] = value.strip()
+        vocal = brief.get('vocal_type')
+        mode = brief.get('instrumental_vs_sung')
+        expected = {'not_applicable'} if mode == 'instrumental' else {'male', 'female'}
+        if not isinstance(vocal, str) or vocal not in expected:
+            raise ValueError('Explicit male/female vocal_type required; instrumental voice is not_applicable')
+        if mode == 'instrumental' and brief.get('lyrics_language') is not None:
+            raise ValueError('Instrumental lyrics_language must be null')
+        interval = brief.get('duration_range')
+        if (not isinstance(interval, list) or len(interval) != 2
+                or any(type(x) not in (int, float) or not math.isfinite(x) for x in interval)
+                or not 10 <= interval[0] <= interval[1] <= 1800):
+            raise ValueError('duration_range requires two finite ordered seconds in 10..1800')
+        target = brief.get('duration')
+        if (not isinstance(target, (int, float)) or isinstance(target, bool) or not math.isfinite(target)
+                or not interval[0] <= target <= interval[1]):
+            raise ValueError('duration target must lie inside duration_range')
+        current.update(schema_version=2, vocal_type=vocal, duration_range=list(interval))
+        combined = current['subject'] + '; intended emotion: ' + current['emotion']
+        if 'subject_emotional_journey' in brief and brief['subject_emotional_journey'] != combined:
+            raise ValueError('Combined direction contradicts the separate subject/emotion')
+        brief = {**brief, 'subject_emotional_journey': combined}
+
     # --- genre_or_tradition: explicit, no default ---
     genre = brief.get("genre_or_tradition")
     _reject_nan_inf_bools(genre, "genre_or_tradition")
@@ -106,6 +149,7 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         "use": use,
     }
     normalised.update(user_locked)
+    normalised.update(current)
     return normalised
 
 
@@ -118,6 +162,27 @@ def validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     result = _validate_brief(brief)
     # Return a *copy* so callers cannot mutate the original's internal state.
     return json.loads(json.dumps(result, allow_nan=False))
+
+
+def duration_matches(brief: Dict[str, Any], seconds: float) -> bool:
+    """Actual measured duration: current interval or immutable legacy target."""
+    normalized = validate_brief(brief)
+    if not isinstance(seconds, (int, float)) or isinstance(seconds, bool) or not math.isfinite(seconds):
+        return False
+    if normalized.get('schema_version') == 2:
+        low, high = normalized['duration_range']
+        return low <= seconds <= high
+    return abs(seconds-normalized['duration']) <= .01
+
+
+def require_current_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
+    """Require explicit present-day intake only when starting a new request."""
+    result = validate_brief(brief)
+    if result.get('schema_version') != 2:
+        raise ValueError('New requests require schema_version 2 intake: subject, emotion and vocal_type')
+    if result['instrumental_vs_sung'] != 'instrumental' and result['lyrics_language'].casefold() not in {'en', 'english'}:
+        raise ValueError('New sung intake is English only; other languages are deferred')
+    return result
 
 
 def _validate_decision(decision: Dict[str, Any], capabilities: Dict[str, Any]) -> Dict[str, Any]:

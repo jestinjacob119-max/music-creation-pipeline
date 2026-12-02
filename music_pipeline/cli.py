@@ -10,6 +10,7 @@ from .state import load_run
 def main(argv=None):
     parser=argparse.ArgumentParser(description='Offline music research pipeline')
     sub=parser.add_subparsers(dest='command',required=True)
+    intake=sub.add_parser('brief');intake.add_argument('--output',type=Path,required=True)
     new=sub.add_parser('new');new.add_argument('--brief',type=Path,required=True)
     new.add_argument('--root',type=Path,default=OUTPUT_ROOT/'Runs')
     new.add_argument('--stop-after',choices=['plan','audition'],default='audition')
@@ -29,6 +30,23 @@ def main(argv=None):
     approved=sub.add_parser('approve');approved.add_argument('--run',type=Path,required=True);approved.add_argument('--evidence',type=Path,required=True)
     args=parser.parse_args(argv)
     try:
+        if args.command=='brief':
+            import os
+            from .intake import collect_brief
+            from .coordinator import _owned
+            from .delivery import _open_directory, _write_at
+            output=_owned(args.output)
+            directory=_open_directory(output.parent)
+            try:
+                def ask(prompt):
+                    print(prompt,file=sys.stderr,end='',flush=True)
+                    return input()
+                result=collect_brief(ask)
+                _write_at(directory,output.name,(json.dumps(result,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
+                os.fsync(directory)
+            finally:os.close(directory)
+            print(json.dumps({'status':'BRIEF_CONFIRMED_NO_GENERATION','brief_path':str(output),'brief':result},indent=2))
+            return 0
         if args.command=='approve':
             from .coordinator import approve_run
             result=approve_run(args.run,json.loads(args.evidence.read_text()))

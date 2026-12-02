@@ -1,7 +1,14 @@
 {
+  "schema_version": 2,
   "genre_or_tradition": "folk",
-  "subject_emotional_journey": "a cautious departure becomes a deliberate step into daylight",
-  "duration": 26,
+  "subject": "an illustrative departure from home",
+  "emotion": "hesitation developing into quiet resolve",
+  "vocal_type": "not_applicable",
+  "duration": 270,
+  "duration_range": [
+    240,
+    300
+  ],
   "instrumental_vs_sung": "instrumental",
   "lyrics_language": null,
   "use": "research"

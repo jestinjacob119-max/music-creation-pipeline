@@ -4,7 +4,7 @@ import hashlib
 import json
 import math
 import re
-from ..contracts import validate_brief
+from ..contracts import validate_brief, duration_matches
 
 RUNTIME=Path('/Users/jestin/Desktop/OutPut/Music-Work/.runtime/ace-step')
 PYTHON=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/venv/bin/python')
@@ -38,6 +38,16 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
         raise ValueError('Unsupported tempo request')
     caption=caption or ('Original '+brief['genre_or_tradition']+' song about '+brief['subject_emotional_journey']+
         '. A clear melodic singer sings the complete original English verses and choruses, with instrumental support, musical breaths and a resolved ending. Not spoken narration. No extra words or reference voice.')
+    controls = {}
+    if brief.get('schema_version') == 2:
+        if not isinstance(caption, str):
+            raise ValueError('Caption must be bounded text')
+        caption += ('. Requested singing voice: ' + brief['vocal_type'] +
+                    '. Subject: ' + brief['subject'] + '. Intended emotion: ' + brief['emotion'] + '.')
+        controls = {'requested_vocal_type': brief['vocal_type'],
+                    'vocal_type_verified': False,
+                    'voice_conditioning': 'CAPTION_ONLY_REQUIRES_LISTENING',
+                    'duration_range': brief['duration_range']}
     if not isinstance(caption,str) or not 1<=len(caption)<=2000:
         raise ValueError('Caption must be bounded text')
     return {'title':'Original local research song','caption':caption,'lyrics':lyrics,
@@ -47,7 +57,15 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
             'use_cot_metas':False,'use_cot_lyrics':False,'voice_cloning':False,
             'score_control':'UNSUPPORTED_EXACT_ALIGNMENT','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
             'lyrics_origin':'Original supplied research lyrics; no private/reference audio',
-            'audition_status':'PENDING'}
+            'audition_status':'PENDING',**controls}
+
+def validate_analysis_format(brief, analysis):
+    """Verify independently measured format without forcing a new interval to one second."""
+    if (not duration_matches(brief, analysis.get('duration_seconds'))
+            or analysis.get('channels') != 2 or analysis.get('sample_rate') != 48000):
+        raise ValueError('Singing WAV differs from the requested duration/format')
+    return True
+
 
 def verify_asset(path,expected_bytes,expected_hash):
     """Read-only streamed hash check; never repair by downloading or switching assets."""
@@ -162,8 +180,7 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
             raise ValueError('Blind offline validation did not finish')
         if independent['decode_exit_code']!=0 or independent['finite_samples'] is not True:
             raise ValueError('Singing WAV failed independent decoding/sample checks')
-        if abs(independent['duration_seconds']-brief['duration'])>.01 or independent['channels']!=2 or independent['sample_rate']!=48000:
-            raise ValueError('Singing WAV differs from the requested duration/format')
+        validate_analysis_format(brief, independent)
         if not 0<independent['peak_amplitude']<1 or independent['rms_amplitude']<=0:
             raise ValueError('Singing WAV is silent or clipped')
         if hashlib.sha256(wav.read_bytes()).hexdigest()!=independent['sha256']:

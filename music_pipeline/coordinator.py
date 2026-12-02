@@ -8,7 +8,7 @@ import os
 import re
 import subprocess
 import uuid
-from .contracts import RunState,validate_brief,create_run,transition,_atomic_persist_run
+from .contracts import RunState,validate_brief,require_current_brief,duration_matches,create_run,transition,_atomic_persist_run
 from .state import load_run,save_run
 from .knowledge import build_context
 from .delivery import _open_directory,export_piece
@@ -70,7 +70,7 @@ def verify_render(receipt,brief,run_path):
     ffmpeg=config['ffmpeg']['path'];ffprobe=str(Path(ffmpeg).with_name('ffprobe'))
     details=json.loads(subprocess.run([ffprobe,'-v','error','-show_format','-show_streams','-of','json',str(wav)],check=True,capture_output=True,text=True,timeout=60).stdout)
     audio=[row for row in details['streams'] if row['codec_type']=='audio']
-    if len(audio)!=1 or audio[0]['channels']!=2 or audio[0]['sample_rate']!='48000' or abs(float(details['format']['duration'])-brief['duration'])>.01:
+    if len(audio)!=1 or audio[0]['channels']!=2 or audio[0]['sample_rate']!='48000' or not duration_matches(brief,float(details['format']['duration'])):
         raise ValueError('Actual render differs from frozen format/duration')
     subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],check=True,capture_output=True,timeout=180)
     if hashlib.sha256(wav.read_bytes()).hexdigest()!=receipt['audio']['sha256']:
@@ -81,6 +81,7 @@ def verify_render(receipt,brief,run_path):
 
 
 def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
+    brief=require_current_brief(brief)
     root=_owned(root);_mkdir(root)
     request_root=root/("request-"+uuid.uuid4().hex)
     _mkdir(request_root)

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 PROJECT=Path(__file__).resolve().parents[1]
-BRIEF={'genre_or_tradition':'folk','subject_emotional_journey':'hesitation becomes resolve','duration':26,'instrumental_vs_sung':'instrumental','lyrics_language':None,'use':'research'}
+BRIEF={'schema_version':2,'genre_or_tradition':'folk','subject':'CLI mechanical fixture','emotion':'no human emotional judgment','subject_emotional_journey':'CLI mechanical fixture; intended emotion: no human emotional judgment','vocal_type':'not_applicable','duration':26,'duration_range':[24,30],'instrumental_vs_sung':'instrumental','lyrics_language':None,'use':'research'}
 CHOICE={'title':'CLI research fixture','tempo_hint':96,'motif':[60,64,67,69,67,65,62,60],'chords':['C','Am','F','G'],'rhythm_id':'eighths_with_rest','development':'fragment','source_ids':[]}
 
 class CliTests(unittest.TestCase):

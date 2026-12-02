@@ -48,6 +48,20 @@ lms server stop
 
 The pipeline itself owns no persistent daemon. No Stop.command is needed for its CLI. Leave unrelated LM Studio models/services alone.
 
+## Current English intake and duration controls
+
+New requests require `schema_version: 2`, separate `subject` and `emotion`, and explicit `vocal_type` (`male` or `female` for sung/mixed, `not_applicable` for instrumentals). A missing choice fails before creating the run. English is the only enabled sung language now; Tamil, Hindi and Malayalam are deferred. Caption conditioning forwards the requested vocal type but is not verified voice control or cloning consent.
+
+Use the interactive intake to ask and confirm the settings:
+
+```sh
+./Start.command brief --output /Users/jestin/Desktop/OutPut/Music-Work/my-brief.json
+```
+
+Its default range is 240–300 seconds. `duration` is a target inside `duration_range`, not an exact cutoff. The instrumental compiler selects whole phrases at the selected tempo within that interval. An impossible range/tempo combination fails rather than stretching audio or padding silence. Natural musical completion still requires listening. Explicit short fixtures may provide a shorter range; they do not qualify long-form vocals.
+
+Historical scalar-only briefs stay readable/resumable with their original exact-duration checks. They cannot start a new request until the separate intake is explicitly supplied. Do not rewrite existing run briefs to migrate them.
+
 ## New instrumental and resume
 
 Use a settled brief, not a genre guessed from the title. Example fixtures are research demonstrations, not an assumed new user commission.
@@ -65,7 +79,7 @@ Every normal run ends at `AUDITION_PENDING`, never automatically at `DELIVERED`.
 
 ## Singing
 
-Set `instrumental_vs_sung` to `sung`, `lyrics_language` to `English` and `use` to `research` in a separate brief. Supply original written lyrics with section labels. The coordinator does not silently invent missing lyrics or use a reference identity.
+Use a version-2 brief with separate subject/emotion, explicit male/female `vocal_type`, `duration_range`, `instrumental_vs_sung: sung`, `lyrics_language: English` and `use: research`. Supply original written lyrics with section labels. The coordinator does not silently invent missing lyrics or use a reference identity.
 
 ```sh
 ./Start.command new --brief /absolute/path/to/sung-brief.json --lyrics /absolute/path/to/original-lyrics.txt

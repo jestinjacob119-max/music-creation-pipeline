@@ -2,7 +2,7 @@
 from __future__ import annotations
 import copy
 import math
-from ..contracts import validate_brief
+from ..contracts import validate_brief, duration_matches
 
 CHORDS = {
     'C':[48,52,55], 'Dm':[50,53,57], 'Em':[52,55,59], 'F':[53,57,60],
@@ -67,18 +67,27 @@ def compile_score(brief, choice):
     if not 10 <= duration <= 1800:
         raise ValueError('Qualified instrumental duration is 10..1800 seconds')
     tail = 2.0
-    bars = max(4, int(round((duration-tail)*choice['tempo_hint']/240)))
-    if bars >= 16:
-        bars = max(16,int(round(bars/4))*4)
     locked = brief.get('_user_locked_tempo')
-    if locked is not None:
-        if type(locked) not in (int,float) or not math.isfinite(locked) or not 30<=locked<=240:
-            raise ValueError('Unsupported locked tempo')
-        exact_bars=(duration-tail)*locked/240
-        if not math.isclose(exact_bars,round(exact_bars),abs_tol=1e-9) or exact_bars<4:
-            raise ValueError('Locked tempo and duration do not fit whole 4/4 bars plus release tail')
-        bars=int(round(exact_bars))
-    bpm = bars*240/(duration-tail)
+    if locked is not None and (type(locked) not in (int,float) or not math.isfinite(locked) or not 30<=locked<=240):
+        raise ValueError('Unsupported locked tempo')
+    if brief.get('schema_version') == 2:
+        bpm = locked if locked is not None else choice['tempo_hint']
+        low, high = brief['duration_range']
+        candidates = [count for count in range(4, 513)
+                      if (count < 16 or count % 4 == 0) and low <= count*240/bpm+tail <= high]
+        if not candidates:
+            raise ValueError('No complete musical phrase fits the requested tempo and duration_range')
+        bars = min(candidates, key=lambda count: (abs(count*240/bpm+tail-duration), count))
+    else:
+        bars = max(4, int(round((duration-tail)*choice['tempo_hint']/240)))
+        if bars >= 16:
+            bars = max(16,int(round(bars/4))*4)
+        if locked is not None:
+            exact_bars=(duration-tail)*locked/240
+            if not math.isclose(exact_bars,round(exact_bars),abs_tol=1e-9) or exact_bars<4:
+                raise ValueError('Locked tempo and duration do not fit whole 4/4 bars plus release tail')
+            bars=int(round(exact_bars))
+        bpm = bars*240/(duration-tail)
     if not 30 <= bpm <= 300 or bars>512:
         raise ValueError('Requested duration cannot fit supported clock limits')
     sections=[]
@@ -207,7 +216,7 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG):
     stream = next(row for row in details['streams'] if row['codec_type']=='audio')
     subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],capture_output=True,check=True,timeout=120)
     seconds = float(details['format']['duration'])
-    if abs(seconds-brief['duration'])>.01 or stream['sample_rate']!='48000' or stream['channels']!=2 or stream['codec_name']!='pcm_s24le':
+    if not duration_matches(brief,seconds) or stream['sample_rate']!='48000' or stream['channels']!=2 or stream['codec_name']!='pcm_s24le':
         raise ValueError('Actual WAV differs from duration or output format contract')
     receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'note_authored',
              'wav':str(wav),'score':str(workdir/'score.json'),'midi':str(rendered/'composition.mid'),
