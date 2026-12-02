@@ -4,7 +4,7 @@ Plan: docs/IMPLEMENTATION-PLAN.md. Design: docs/DESIGN.md. User approved on Dece
 
 ## Current completion state
 
-The overall pipeline is NOT complete. Task1 is in progress. Do not report the whole scope finished.
+The overall pipeline is NOT complete. Local instrumental and narrow sung-vocal feasibility are demonstrated, and the delivery slice passes 28 targeted regressions. Returned contracts/state and knowledge/manual work is rejected pending repair. See the latest review section before continuing; do not report the whole scope finished.
 
 - Approved exact output root: /Users/jestin/Desktop/OutPut/Music-Work.
 - Approved exact metadata: UTF-8 plain-text Description.md,170–190words; UTF-8 plain-text Tags.md. No appended.txt.
@@ -50,6 +50,53 @@ At 01:27:17 IST on December 2, 2026, the user corrected the description filename
 - First27-file download failed on read timeouts and transient DNS resolution. Subsequent read-only checks resolved the actual HF/Xet/PyPI hosts and HTTP200from the exact HF revision endpoint. No global network settings changed.
 - CLI include syntax warning showed multi-value patterns becoming positional filenames; stopped only that new job. Replaced glob filtering with explicit manifest filenames,18core then9optional. Retained resumable partials; no checksum pass or model-load success is claimed yet.
 
+## Bounded parallel readiness work
+
+- Local Git baseline d30e636on feature/music-pipeline preserves the approved design and exporter; independently reran3/3existing tests. No remote configured or publication requested.
+- Ruling: while the approved download and frozen installation run, delegate only the existing exporter safety hardening to a disjoint-file helper. Parent retains source/inference work and final review. This does not open the broad engine-integration gate or mark Task2complete. Cost if wrong: review/rework of that bounded module; existing completed deliveries are protected.
+- Read-only official ModelScope mirror metadata was compared against all27approved files: all sizes match, and every pinned SHA256matches. A small range-transfer test was slower than the HF probe, so no mirror switch was made.
+
 ## Next execution
 
 Complete and hash-check approved files, verify isolated imports, then run a short original-lyrics singing WAV probe using the pinned API. Harden the tested delivery slice and continue Tasks2–6 only with honest gate status. Keep technical,audition and rights statuses separate. Do not forget four-minute instrumental+sung and genre-diverse acceptance requirements.
+
+## Resumed execution, December 2, 2026, 10:28 IST onward
+
+- Both approved background acquisition jobs exited successfully. Parent independently checked all 27 files, 10,092,100,853 bytes, against the manifest sizes and SHA-256/Git-blob hashes: 27/27 passed. Evidence: `docs/evidence/singing-acquisition-verification-20261202.json`.
+- Isolated Python 3.12.15 imports the actual ACE-Step handlers and generation API. PyTorch 2.10.0 reports MPS available; MLX 0.30.6 executed a real array operation. `uv pip check` checked 126 installed packages and reported all compatible. The distribution is `ace-step`, not the import name `acestep`; an initial metadata-name diagnostic failed but no reinstall was needed.
+- Canonical instrumental renderer doctor independently passed again. LM Studio has no loaded model and its HTTP server remains stopped. No new service, paid call, voice cloning or reference-audio upload was used.
+- First offline lyric-conditioned run initialized native MLX DiT, VAE and music-code LM and generated a real 30.0-second PCM WAV in 119.83 seconds including startup. Process peak RSS was 14,843,166,720 bytes, not a full unified/Metal allocation measurement. Request, actual parameters and output identity are in `examples/singing-smoke/attempt-01/result.json`.
+- Upstream initialization automatically synchronized two checkpoint Python files from the already verified pinned engine source. Their original and runtime identities are recorded in `docs/evidence/singing-runtime-code-sync.json`. This is a documented runtime transformation, not an unverified weight substitution.
+- Independent FFmpeg decoding and sample checks passed: 48,000 Hz stereo, finite samples, peak amplitude 0.891265869140625. Blind local small.en ASR recovered the four verse lines but not the requested chorus and produced repetitive syllables during the tail. Full lyric adherence remains UNMET; transcription alone is not a singing/listening approval. A second existing local recognizer and separated-vocal pitch corroboration are being checked.
+- Optional librosa analysis failed because shared NumPy 2.5 is newer than its Numba constraint. Shared packages were not downgraded. The diagnostic experiment switched to existing SciPy resampling/autocorrelation and preserved the failed attempt.
+- A separately labelled four-line verse-only fixture is being tested; it does not replace the failed chorus coverage or the four-minute sung acceptance requirement.
+- Parent reran the previous delivery helper's 14 tests: 12 passed, two failed against preexisting polluted paths. Code review also found untested exclusive-rename, symlink, truncation and provenance defects. A bounded disjoint-file repair is in progress; no delivery-hardening completion is claimed from the old handoff.
+
+The overall pipeline remains incomplete. Do not promote shorter feasibility tests, partial transcription, or technical validity to artistic/full-song acceptance.
+
+## Current handoff after both offline vocal probes
+
+- Two 30.0-second WAVs independently decoded with finite sample checks. Attempt 1 took 119.83 seconds; attempt 2 took 76.23 seconds, each including fresh model initialization. `docs/evidence/singing-probe.json` reconciles requests, output hashes and independent checks.
+- Cached local HTDemucs plus blind medium.en ASR confirmed four correctly recognized verse lines in attempt 1, then a garbled chorus. Attempt 2's shorter four-line verse was recognized by both small.en and medium.en with one substitution: `a morning` for `the morning`. Exact lyric adherence is not passed.
+- Separated-vocal autocorrelation shows pitched/periodic passages over the verse and no strong periodic vocal frames in attempt 2's final ten seconds. This corroborates a vocal verse plus instrumental ending; it does not certify singing quality or supplied-note alignment. No human audition approval exists.
+- Narrow local generation feasibility is now usable with explicit lyric-control restrictions. Broad contracts and instruction-package implementation can proceed without representing the full singing requirement as accepted.
+- Active disjoint work: delivery-safety repair `deleg_41dbf491`; contracts/state and 37-skill instructions/knowledge `deleg_993b8e19`. Parent must inspect changes and independently rerun tests before accepting any handoff.
+- All local inference/analysis experiments exited; no API server was started. No additional analysis-model weights were downloaded. The next parent step is delivery-helper review and actual packaging through the repaired exporter, then adapters and remaining acceptance work.
+
+## Parent review of returned exporter work
+
+The second helper handoff was rejected despite 14 passing tests. Actual reproduction showed an empty destination introduced at rename was overwritten, source provenance was replaced with `VERIFIED`, and stereo truncation was accepted. Parent fixed these with executed RED/GREEN regressions, replaced check-then-rename with native macOS `renameatx_np(RENAME_EXCL=0x00000004)` verified against installed SDK headers, and anchored output operations to no-follow directory descriptors. Additional actual two-process races, symlink swaps, copy/serialization failures, KeyboardInterrupt and platform fail-closed regressions pass. Current targeted result: 28/28 delivery tests, zero failures/errors; this is not the whole project suite. Original helper report is marked superseded.
+
+The repaired exporter packaged the second vocal probe at `/Users/jestin/Desktop/OutPut/Music-Work/Tests/The-Kettle-and-the-Road-Singing-30s`. Parent independently decoded the exact delivered music.wav: 30.0 seconds, PCM signed 16-bit, 48 kHz stereo. Description.md is plain UTF-8 with 174 words; Tags.md contains six descriptive tags; production.json preserves the exact source recipe, pending audition and one-word lyric limitation. Source/final SHA-256 match. Evidence: `docs/evidence/singing-delivery-verification.json` and `docs/reviews/delivery-parent-review.md`.
+
+## Parent review of contracts/state and knowledge returns
+
+Both workers in `deleg_993b8e19` have returned. Neither handoff is accepted, and no worker remains pending in this batch. Full review: `docs/reviews/returned-handoff-parent-review.md`.
+
+- The contracts/state pytest subset genuinely reruns as 37 passed, six marker warnings with the existing Anaconda interpreter. However, independent disposable-fixture probes reproduced evidence path traversal, a delivery transition without audition evidence, caller mutation after failed persistence, and two real synchronized processes both claiming exclusive ownership of the same run. These are blocking defects, not passed concurrency/failure qualification.
+- The knowledge test module fails collection because it imports `hermes_tools` rather than the project module. There are 37 cards, but set reconciliation against the exact 37 discovery identifiers found 18 required skills missing and 18 unexpected cards, including fixtures. Every primary-source metadata field points to its own generated card. `instructions/` has no files, and `docs/skill-integration.json` and the promised worker completion reports are absent. The manual/integration package is not delivered or qualified.
+- At 11:14:41 IST on December 2, 2026, the contracts worker executed `git restore` on the parent-owned exporter and delivery tests. Parent preserved the returned bytes, restored the exporter, recovered all eleven lost hardening tests from archived source, retained correct provenance assertions and isolated fixtures, and independently reran all 28 delivery regressions: zero failures/errors. Existing delivered vocal-package filenames and all four pinned SHA-256 values remain unchanged.
+- Exact commands/output: `docs/evidence/returned-handoff-executions.json`. Four real rejection reproductions and inventory audit: `docs/evidence/returned-handoff-parent-review.json`. Returned source backup: `docs/rejected-handoffs/20261202-1118/`. Byte-checked repaired exporter/test snapshot: `docs/evidence/delivery-recovery-snapshot/manifest.json`.
+- Future parallel writers must use isolated worktrees, preserve dirty baselines, and never restore another owner's files from HEAD. The relevant authoring/review skills now state this explicitly.
+
+The whole pipeline remains incomplete. Contracts/state and knowledge/manual are pending repair, not running successfully or accepted. No full-song, exact-lyric, musical audition or rights acceptance is claimed.
