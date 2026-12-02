@@ -1,0 +1,153 @@
+{
+  "delegation": "deleg_993b8e19",
+  "status": "REJECTED_PENDING_REPAIR",
+  "fixtures": "Synthetic, local and disposable; no music or user assets modified.",
+  "findings": [
+    {
+      "id": "STATE_EVIDENCE_TRAVERSAL",
+      "defect_reproduced": true,
+      "scope": "Only an owned temporary sentinel outside its run was modified."
+    },
+    {
+      "id": "DELIVERY_WITHOUT_AUDITION_EVIDENCE",
+      "defect_reproduced": true
+    },
+    {
+      "id": "FAILED_PERSIST_MUTATES_CALLER",
+      "defect_reproduced": true,
+      "error": "OSError",
+      "disk_unchanged": true
+    },
+    {
+      "id": "DUPLICATE_EXCLUSIVE_RUN_OWNERSHIP",
+      "defect_reproduced": true,
+      "workers": [
+        {
+          "result": "CREATED",
+          "path": "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/tests/handoff-review-hn5je184/concurrent-runs/run-f5abae55dc47",
+          "pid": 63563
+        },
+        {
+          "result": "CREATED",
+          "path": "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/tests/handoff-review-hn5je184/concurrent-runs/run-f5abae55dc47",
+          "pid": 63562
+        }
+      ],
+      "exit_codes": [
+        0,
+        0
+      ]
+    }
+  ],
+  "knowledge_audit": {
+    "discovery_skill_count": 37,
+    "card_count": 37,
+    "missing_inventory_skills": [
+      "fish-s2-local-voice",
+      "mc-orchestration",
+      "mc-render-compile",
+      "mc-rhythm-groove",
+      "mc-rhythm-section",
+      "mc-sound-design",
+      "mc-style-chinese-pop",
+      "mc-style-cinematic",
+      "mc-style-edm",
+      "mc-style-jpop",
+      "mc-texture-layering",
+      "mc-vocal-direction",
+      "mc-workflow",
+      "midi-generation",
+      "music-composer",
+      "music-production",
+      "songsee",
+      "voicestudio"
+    ],
+    "unexpected_cards": [
+      "mc-bpm",
+      "mc-lyrics-prosody",
+      "mc-orch-add-feature",
+      "mc-render",
+      "mc-review-repair",
+      "mc-style-rock",
+      "mc-tempo",
+      "mc-term-budget",
+      "mc-terrain-analysis",
+      "mc-test-budget",
+      "mc-test-injection",
+      "mc-test-knowledge",
+      "mc-test-malformed",
+      "mc-test-stylefilter",
+      "mc-visual-map",
+      "mc-waveform",
+      "mc-workflow-orchestration",
+      "mc-writer"
+    ],
+    "self_citing_metadata_count": 37,
+    "self_citing_cards": [
+      "daw-cli",
+      "mc-ai-tell-audit",
+      "mc-arrangement-arch",
+      "mc-bpm",
+      "mc-case-studies",
+      "mc-counterpoint",
+      "mc-development",
+      "mc-form",
+      "mc-harmony",
+      "mc-lyrics-prosody",
+      "mc-melody",
+      "mc-mix-intent",
+      "mc-modulation",
+      "mc-orch-add-feature",
+      "mc-progressions",
+      "mc-render",
+      "mc-review-repair",
+      "mc-style-citypop-rnb",
+      "mc-style-hiphop",
+      "mc-style-jazz",
+      "mc-style-latin",
+      "mc-style-rock",
+      "mc-style-rock-band",
+      "mc-symbolic-score",
+      "mc-tempo",
+      "mc-term-budget",
+      "mc-terrain-analysis",
+      "mc-test-budget",
+      "mc-test-injection",
+      "mc-test-knowledge",
+      "mc-test-malformed",
+      "mc-test-stylefilter",
+      "mc-visual-map",
+      "mc-waveform",
+      "mc-workflow-orchestration",
+      "mc-writer",
+      "songwriting-and-ai-music"
+    ],
+    "instruction_files": [],
+    "required_integration_inventory_exists": false,
+    "knowledge_test_names": [
+      "test_budget_enforcement",
+      "test_card_validation_all_present",
+      "test_injection_not_trusted",
+      "test_known_skill_retrieval",
+      "test_style_filter_conflict_precedence",
+      "test_unknown_skill_returns_none"
+    ],
+    "contract_public_functions": [
+      "_reject_nan_inf_bools",
+      "_validate_brief",
+      "validate_brief",
+      "_validate_decision",
+      "validate_decision",
+      "_check_monotonic_revision",
+      "transition",
+      "_atomic_persist_run",
+      "create_run"
+    ]
+  },
+  "code_hashes": {
+    "music_pipeline/contracts.py": "aa8aacbcc0dc604925f5b9c2c8dc61045d6980c592334ec088556c5ff937947a",
+    "music_pipeline/state.py": "54e5b1ef67f1b4a08d05b60e64d3b32f723740e0ee2654223f815bea6829305c",
+    "music_pipeline/knowledge.py": "26a9482eeafe22d828c2f77fa63b5f6fd230352e49043a48f4df457ee34f02a1",
+    "tests/test_knowledge.py": "e43e3218065286e83a6ee568ea5c5bb556f8aa2cf51087e51635e07c62ffc1c9"
+  }
+}

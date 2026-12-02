@@ -1,0 +1,726 @@
+{
+  "status": "discovered_not_integrated",
+  "skills": [
+    {
+      "name": "songwriting-and-ai-music",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/creative/songwriting-and-ai-music/SKILL.md",
+      "description": "Songwriting craft and Suno AI music prompts.",
+      "headings": [
+        "1. Song Structure (Pick One or Invent Your Own)",
+        "2. Rhyme, Meter, and Sound",
+        "3. Emotional Arc and Dynamics",
+        "4. Writing Lyrics That Work",
+        "5. Parody and Adaptation",
+        "6. Suno AI Prompt Engineering",
+        "7. Phonetic Tricks for AI Singers",
+        "8. Workflow",
+        "9. Lessons Learned",
+        "10. Local / Open-Source Music Generation"
+      ],
+      "line_count": 315
+    },
+    {
+      "name": "daw-cli",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/daw-cli/SKILL.md",
+      "description": ">-",
+      "headings": [
+        "Overview",
+        "References Directory",
+        "Prerequisites",
+        "Output Formats & Parsing",
+        "Error Code Reference",
+        "Track Range Syntax",
+        "Command Reference",
+        "8. Export & Asynchronous Render Jobs (`export`, `job`)",
+        "Common Workflows",
+        "Common Mistakes"
+      ],
+      "line_count": 665
+    },
+    {
+      "name": "mc-ai-tell-audit",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-ai-tell-audit/SKILL.md",
+      "description": "The post-generation AI-tell audit (AI 味诊断). Run this on every generated track before accepting it. Covers the fourteen enumerable defaults that generative music models fall into, which of them are machine-measurable and which need ears, why compliance rate and AI-tell count are two separate numbers that must never be merged, the zero-point calibration that sets the pass threshold at 82 rather than 60, the ordered diagnostic path from symptom to owning skill, and the remediation list. Use when a generation comes back and must be accepted or rejected, when a track sounds synthetic but you cannot say why, when deciding whether to accept a take, or when a high compliance rate still produced a bad result. AI 味、诊断、验收、听不出来是 AI、照做率、生成后检查。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 十四条枚举",
+        "3. 两个数，不许合并",
+        "4. ★ 照做率高但仍然像 AI",
+        "5. 整改路径",
+        "6. 人声四条（#10、#12、#13、#14）",
+        "7. 验收清单",
+        "附：来源"
+      ],
+      "line_count": 250
+    },
+    {
+      "name": "mc-arrangement-arch",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-arrangement-arch/SKILL.md",
+      "description": "Arrangement architecture (编曲结构学) - the shape of a track over time rather than its notes. Energy curve and dramatic arc, subtractive arranging, layering as form (instrument entry/exit events), formal skeletons and section proportion, arrangement-hook placement, why the second verse must not be a copy, and how to end. Use when the user is arranging a song and asks how to structure it, when a track \"goes nowhere\" or \"sounds flat\", when every section sounds the same, when a generated track sounds like AI (monotonic energy, unchanging instrumentation, no subtraction), when deciding where instruments enter and leave, or when filling the arrangement/energy_curve/subtraction_events/roster fields of an ARR-SPEC. 编曲结构、能量曲线、减法、进退场、段落比例、钩子布局、结尾。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填（四项，缺一项不许往下画时间轴）",
+        "2. 能量曲线：戏剧弧",
+        "3. 减法：编曲是雕刻不是绘画",
+        "4. 形式骨架与段落比例",
+        "5. 编制即形式（Layering as Form）",
+        "6. 第二遍不许原样复制",
+        "7. 钩子布局：非人声的记忆点",
+        "8. 三种结尾",
+        "9. 诊断路径：按症状查",
+        "10. 与 ARR-SPEC 的字段对应",
+        "11. 写完后必过",
+        "附：证据等级说明"
+      ],
+      "line_count": 517
+    },
+    {
+      "name": "mc-case-studies",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-case-studies/SKILL.md",
+      "description": "The corpus layer (语料层) - how real recordings are made to testify for or against the textbook rules. Covers the reverse ARR-SPEC as the unit of the corpus, the corroboration table that turns rules times corpus into hit rates and tiers them as strong rule / tendency / not a rule, the two honesty constraints that keep the table from being circular, why naturally sampled corpora beat curated ones, what this corpus can and cannot measure, and how to look up a worked example. Use when checking whether a rule actually holds in real music, when adding a rule, when a rule and the data disagree, when annotating a track, or when you need a real-world example of a technique. 语料、佐证、命中率、实测 ARR-SPEC、反向规格、案例拆解、规则验证。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 语料的三条原则",
+        "2. 反向 ARR-SPEC",
+        "3. 真值与标注",
+        "4. ★ 佐证表：规则 × 语料 → 命中率 → 分档",
+        "5. ★ 规则和数据打架时怎么办",
+        "6. 找一个真实例子",
+        "7. 与其他层的接口",
+        "8. 用完必过",
+        "附：现状"
+      ],
+      "line_count": 275
+    },
+    {
+      "name": "mc-counterpoint",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-counterpoint/SKILL.md",
+      "description": "Counterpoint and voice writing (对位与声部写作) - writing a second line that is genuinely independent rather than a harmony part. The four complementarity axes that make two lines combine (rhythmic density, interval colour, contrary/oblique/similar motion, staggered peaks), contrast between unlike versus like characters, the melodic constraints a contrapuntal line must obey, the five species, and invertible counterpoint for varying a repeat. Use when writing a counter-melody or obbligato, when checking voice leading in a multi-part passage (parallel fifths and octaves, hidden fifths, voice crossing and overlap), when two simultaneous lines sound glued together or fight, when a repeated section needs varying without new material, or when an arrangement is harmonically correct but flat. Not for ordinary bass or accompaniment writing. 对位、复调、副旋律、对旋律、声部独立、声部进行、平行五度、平行八度、隐伏五八度、声部交叉、四声部检查、二重对位、卡农。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. 对位给你什么，和声给不了",
+        "3. ★ 四条互补轴：本 skill 最实用的一节",
+        "4. 两种对比",
+        "5. 对位声部的旋律约束",
+        "6. ★ 二重对位：把一段变成两段",
+        "7. 五类对位（系统训练的阶梯）",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 272
+    },
+    {
+      "name": "mc-development",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-development/SKILL.md",
+      "description": "Thematic development (乐思发展层) - what the theme is and what each section does with it. Owns `material` (motif, character, stated_in) and `form[].development`, a closed set of ten operations (repeat/sequence/extend/contract/fragment/vary/augment/counterpoint/new/recap). Covers the line between developing and piling up, each operation with its criterion and cost, motive-to-phrase construction, phrase-to-section-to-whole (overlap, supplement, recapitulation), the variation branch, and where it all lands in a pop song. Use when every section sounds like new material, when a song feels loose, when deciding what the second verse or the last chorus should do, or when filling `material` and `form[].development` in an ARR-SPEC. 乐思发展、动机、主题材料、每段都在写新东西、扩充、减缩、裁截、模进、变奏、再现。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. ★ 发展与堆砌的分界",
+        "3. 十种手法：是什么、什么时候用、代价",
+        "4. 从动机到乐句",
+        "5. 从乐句到段落到全曲",
+        "6. 变奏这一支",
+        "7. 流行歌里的落点",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源",
+        "附：底本没覆盖的"
+      ],
+      "line_count": 509
+    },
+    {
+      "name": "mc-form",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-form/SKILL.md",
+      "description": "Song form and section design (曲式与段落) - the terminology, the standard templates, and how to build a setsu backwards from the chorus. The Japanese section vocabulary mapped onto Anglo-American terms (and the two that are routinely mistranslated), the two broad families sorted by chorus position, the royal-road template with its repetition-omission rule, ternary form and the recapitulation principle, EDM and club variants, lead-in options, and the classical Chinese/Russian period-and-phrase apparatus for when pop terms run out. Use when laying out a song, when sections blur together, when deciding how many verse-chorus cycles, when a bridge is needed, or when filling the form table of an ARR-SPEC. 曲式、段落、结构、主歌副歌、桥段、乐段、再现、A メロ、サビ。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 段落术语对照",
+        "2. 标准模板",
+        "3. 开头怎么进",
+        "4. 段落之间要有对比",
+        "5. ★ 倒着设计：从副歌往回推",
+        "6. 流行术语不够用时：古典曲式装置",
+        "7. 与 ARR-SPEC 的字段对应",
+        "8. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 301
+    },
+    {
+      "name": "mc-harmony",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-harmony/SKILL.md",
+      "description": "Functional and colour harmony (和声：功能与色彩) - choosing chords for a melody and then upgrading them without over-cooking. The three functions and three cadence types, the measure-by-measure harmonization procedure, substitution rules, seventh chords, and the colour techniques (slash chords, secondary dominants, two-fives, tritone substitution, subdominant minor, modal flavours, sus4, tensions, cliche lines, passing diminished, pedal point, blue notes) organised as a nine-step reharmonization checklist with an explicit stop rule. Use when harmonizing a melody, when a progression is bland or too busy, when a section needs a specific colour (wistful, jazzy, driving, chromatic bass), or when filling the harmony fields of an ARR-SPEC. 和声、和弦、配和声、终止式、重配和声、副属、二五、代理、张力音。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 三功能",
+        "3. 三种终止式",
+        "4. 逐小节配和声的流程",
+        "5. 小调（以和声小调为基础）",
+        "6. 色彩手法：症状 → 手法速查",
+        "7. ★ 九步重配和声表",
+        "8. 三个常用骨架（详表在 `mc-progressions`）",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 298
+    },
+    {
+      "name": "mc-melody",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-melody/SKILL.md",
+      "description": "Melody writing (旋律法) - what a melodic line expresses and how to make it singable. Direction and interval width as expression, the hard limits on leaps and how to prepare and land them (windup, run-up, cushion, rebound), range setting against the human voice and the passaggio, long and short note values, cadence treatment and the eight degrees of closure, motive-phrase-section construction and the six causes of segmentation, and a checklist against predictable cliche. Use when writing or fixing a melody, when a line is unsingable or bland or too predictable, when deciding a key and range for a specific singer, when a melody gets buried by the accompaniment, or when filling melody_register in an ARR-SPEC. 旋律、曲调、跳进、音域、乐句、动机、唱不上去、太套路。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 方向与幅度：运动本身就是表现",
+        "3. 跳进：准备与落地",
+        "4. 音域与人声",
+        "5. 时值",
+        "6. 收束（Cadence）",
+        "7. 动机 → 乐句 → 段落",
+        "8. ★ 反套路（予定調和）",
+        "9. 诊断表",
+        "10. 与 ARR-SPEC 的字段对应",
+        "11. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 405
+    },
+    {
+      "name": "mc-mix-intent",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-mix-intent/SKILL.md",
+      "description": "Mix intent as a handoff artifact (混音意图) - stating what a mix must achieve so a human engineer, a DAW, or a generative backend can all act on it, without prescribing EQ or compressor settings. The five domains (time, frequency, level, stereo, depth) and the imagined sound stage, the four goals (mood, balance, definition, interest), where balance is required and where depth must be consistent instead, the two legitimate reasons to be unbalanced, why sustained pads mask far more than short percussive hits, and how to use reference tracks as calibration. Use when writing the mix_intent block of an ARR-SPEC, handing a session to an engineer, deciding what a backend can actually honor, or diagnosing a mix that is technically clean but emotionally wrong. Grounded in masking (low masks high), critical bands, temporal masking, localization cues and the precedence effect. 混音意图、声场、掩蔽、临界频带、平衡、参考曲目、交接。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 五个领域与声场",
+        "3. 四个目标",
+        "4. 平衡：在哪三处求平衡，在哪一处不求",
+        "5. 掩蔽：为什么问题多半出在 pad 而不是鼓",
+        "6. 参考曲目：本库的校准手段",
+        "7. 各后端能吃多少",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 317
+    },
+    {
+      "name": "mc-modulation",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-modulation/SKILL.md",
+      "description": "Modulation (转调) - moving between keys and making the seam sound intended rather than accidental. Closely related versus distant keys, the cushion chord and its announcement ladder from smoothest to most impactful, degree thinking, the three tools that keep a modulation feeling unified, what each interval distance expresses, a six-step decision flow including the return trip, and a warning about the one modulation generative models reach for by default. Use when a section needs to change key, when a key lift feels cheap or abrupt, when a modulation sounds accidental, when planning a bright-to-dark or dark-to-bright switch, or when returning to the home key. 转调、升key、离调、同主调、平行调、近亲调、远隔调、缓冲和弦。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. 近亲调与远隔调",
+        "3. ★ 缓冲和弦：本 skill 的核心概念",
+        "4. 距离决定性格",
+        "5. 六步决策流程",
+        "6. ★ 套路警戒线：最后一遍副歌上行半音",
+        "7. 场景 → 手法",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 303
+    },
+    {
+      "name": "mc-orchestration",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-orchestration/SKILL.md",
+      "description": "Orchestration (配器) at the decision level - which instruments carry which line, pure vs mixed timbre, blending (unison, octave coupling, separate registers), balance, technique's effect on blend, register-dependent character, MIDI orchestration, and Chinese folk orchestra scoring - four sections, pairing/clash, melody/bass/harmony assignment, arranging/transplanting. Use when picking an instrument, adding a layer, muddy or vanishing woodwinds, fake MIDI mockups, erhu/pipa/dizi/suona/sheng/guzheng, or ARR-SPEC roster fields. 配器、乐器法、混合音色、八度叠合、乐器平衡、音区性格、MIDI 配器、民族管弦乐、民乐配器、二胡、琵琶、笛子、唢呐、笙、古筝、扬琴、总谱写法、移调乐器。 Tables in reference.md.",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 纯音色还是混合音色",
+        "3. 混合的三种形态",
+        "4. 平衡：数量与音区",
+        "5. 让某一组透出来的三个条件",
+        "6. 音区即性格",
+        "7. MIDI 配器：什么变了，什么没变",
+        "8. 民族管弦乐：与西方管弦的差异与配器原则",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源与体例"
+      ],
+      "line_count": 486
+    },
+    {
+      "name": "mc-progressions",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-progressions/SKILL.md",
+      "description": "Chord progression lookup library (和弦进行速查库) - the eight famous named progressions with their variants and what each one actually does, a mood reverse-lookup, the eight variation techniques that turn one standard progression into ten, and an explicit warning list of the progressions generative models default to. This is a lookup skill, not a teaching skill - it answers \"give me a progression that does X\". Harmonizing a melody, choosing chords bar by bar, or reharmonizing is mc-harmony, and a full track needs mc-harmony first and this table second. Use when you need a progression for a specific mood or section, when a loop feels stale, when varying a standard progression, or when checking whether a progression is too defaulted-to. 和弦进行、王道进行、卡农、小室、丸サ、循环、套路、换个进行。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 情绪反查表",
+        "2. 八大名进行",
+        "3. ★ 套路警戒线：哪些进行生成模型会默认给你",
+        "4. 八种变形：把一个进行变成十个",
+        "5. 与 ARR-SPEC 的字段对应",
+        "6. 用完后必过",
+        "附：来源与偏向声明"
+      ],
+      "line_count": 221
+    },
+    {
+      "name": "mc-render-compile",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-render-compile/SKILL.md",
+      "description": "The compiler from ARR-SPEC to any generation backend (编译层). One compiler, many backends - the backend differences live in backends.yaml as data, never as separate skills. Covers the compile order, section-tag mapping, turning structured fields into prose style prompts without losing information, lyric chunking, the honors contract that decides which fields are scorable, degradation strategy when a backend cannot execute a field, seeds and best-of-N, and what to hand over so the user can run it in whatever tool hosts the backend. Use when turning a finished ARR-SPEC into Suno / YuE2 / MiniMax / ACE-Step / symbolic output, when choosing a backend, when a generation ignored the spec, or when adding a new backend. 编译、后端、Suno、YuE2、MiniMax、ACE-Step、提示词生成、段落标签、honors。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. 后端能力对照",
+        "3. ★ 编译顺序",
+        "4. style_prompt：把结构化字段压成散文而不丢信息",
+        "5. 段落标签与歌词",
+        "6. ★ honors 契约：本 skill 最重要的一条",
+        "7. 降级策略",
+        "8. 交给后端执行",
+        "9. 加一个新后端",
+        "10. 与 ARR-SPEC 的字段对应",
+        "11. 编译完必过",
+        "附：来源"
+      ],
+      "line_count": 323
+    },
+    {
+      "name": "mc-rhythm-groove",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-groove/SKILL.md",
+      "description": "Rhythm and groove as musical material (节奏与律动) - what a rhythm is before anyone plays it. Beat feel versus tempo as independent variables, the weight structure of the bar, syncopation and anticipation and the precondition both require, the three ingredients of groove, onbeat versus offbeat feel and bounce, the melody's three possible relationships with the backbeat, and the ways a rhythmic figure can be repeated, displaced, deformed and contrasted. Use when choosing a beat feel or tempo, when a groove is stiff or foursquare, when the melody and the rhythm pattern are fighting, when deciding where accents fall, or when a section needs rhythmic contrast. 节奏、律动、拍子、切分、先现、八beat、十六beat、shuffle、正拍反拍、hemiola。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. 拍、拍子、重量结构",
+        "3. 切分与先现",
+        "4. 律动的三种成分",
+        "5. 正拍感、反拍感与弹跳",
+        "6. 与节奏型的配合",
+        "7. 节奏本身的运动",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "和声换得多快也是律动的一部分",
+        "附：来源"
+      ],
+      "line_count": 269
+    },
+    {
+      "name": "mc-rhythm-section",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-section/SKILL.md",
+      "description": "Rhythm section arranging and MIDI programming (节奏组与打ち込み) - drums, bass and harmony instruments as one unit, and how to make programmed parts sound played. Includes a style-by-style drum pattern and tempo lookup (rock, funk, R&B, hip hop, jazz, blues, Afro-Cuban, Brazilian, country, metal, techno); kick/snare/cymbal roles, tempo ranges, straight/swing/shuffle/half-time feel, signature fills and hi-hat handling; groove classification by feel and subdivision; the order in which to pick a pattern; partial and percentage quantization; push/pull with real magnitudes; linear drumming; ghost notes; the top/bottom/left/right map of a kit; and the three ways a bass sits against the kick (locked / answering / interlocking). Use when choosing a drum pattern or tempo for a style, when programmed drums sound mechanical, when deciding what to quantize, or when filling the tempo/groove/push_pull/fill_policy/bass_kick_relation fields of an ARR-SPEC. 节奏组、各风格鼓型、速度区间、groove 分类、贝司、打ち込み、量化、律动、幽灵音符、线性鼓、抢拍拖拍、过门。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 量化：四种下手方式",
+        "3. 抢拍与拖拍（push / pull）",
+        "4. 线性鼓（Linear Drumming）",
+        "5. 幽灵音符（Ghost Notes）",
+        "6. 鼓组的空间与频率分布：Top / Bottom / Left / Right",
+        "7. 贝司与底鼓：节奏组的另一半",
+        "8. fill 的位置",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 405
+    },
+    {
+      "name": "mc-sound-design",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-sound-design/SKILL.md",
+      "description": "Synth and timbre design as an arrangement decision (音色设计) - deciding what a sound must be before touching a knob. The four-question intent checklist (percussive or pitched / register / envelope shape / bright or dark) and its mapping to oscillator, tune, amp EG and filter; resetting to an unprocessed starting state instead of browsing presets; the sculpting model of subtractive synthesis; filter selection; and why a pure sine bass vanishes on small speakers (difference tones). Use when choosing or designing a patch, when a synth sound is generic or preset-sounding, when a bass disappears on phones or laptops, when a pad has no character, or when writing the timbre descriptors of an ARR-SPEC roster. 音色设计、合成器、滤波器、波封、预设、贝斯消失、差音。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填：四问清单",
+        "2. 回零点：从\"未经修饰的声音\"开始",
+        "3. 四问 → 参数的映射",
+        "4. 雕刻模型：减法合成在干什么",
+        "5. 滤波器选型",
+        "6. ★ 差音：为什么纯正弦贝斯会消失",
+        "7. 与 ARR-SPEC / 各后端的对应",
+        "8. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 271
+    },
+    {
+      "name": "mc-style-chinese-pop",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-chinese-pop/SKILL.md",
+      "description": "Mandarin and Cantonese pop as a style layer (华语流行风格层). What is actually specific to Chinese-language pop rather than borrowed wholesale from J-pop and Anglo-American pop, the transfer table for what may and may not be carried in or out, the tone-melody constraint that shapes Mandarin and Cantonese melody writing and why judging it belongs to the lyricist, what the corpus can currently support and what it cannot, and the declared gaps. Use when writing or arranging Mandarin or Cantonese pop, when deciding whether a J-pop or Western device fits, when a melody fights the words, or when choosing references. 华语流行、中文流行、国语、粤语、倒字、协音、华语编曲。",
+      "headings": [
+        "本 skill 的依据",
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. ★ 倒字：华语最硬的本地约束",
+        "4. 语料现状：能查到什么",
+        "5. 粤语：声明为后加层",
+        "7. 与 ARR-SPEC 的字段对应",
+        "8. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 223
+    },
+    {
+      "name": "mc-style-cinematic",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-cinematic/SKILL.md",
+      "description": "Cinematic and hybrid orchestral music as a style layer (影视管弦与 hybrid 风格层) - the library's landing point for what \"film grade\" actually means. The three colour-configuration principles (pure-timbre layering, juxtaposition, and the mixed use of both), unison-that-is-not-unison and rhythmic heterophony as tension devices, why cinematic harmony is often non-functional and what replaces function, the orchestral-plus-electronic hybrid stack, the difference between scoring to picture and writing a song, and the transfer table. Use when writing orchestral or hybrid cues, when a track needs scale rather than volume, when an orchestral mockup sounds fake, or when borrowing cinematic devices into song-form music. 影视配乐、管弦、hybrid、氛围、电影级、trailer、齐奏不齐。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. ★ 三条配置原则",
+        "4. ★ 齐奏不齐",
+        "5. 和声：常常是非功能的",
+        "6. Hybrid：管弦 + 电子",
+        "7. ★ 配画面 vs 写歌：本库到此为止",
+        "8. 管弦 mockup 听着假的六个成因",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 309
+    },
+    {
+      "name": "mc-style-citypop-rnb",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-citypop-rnb/SKILL.md",
+      "description": "City pop and R&B as a style layer (都会流行与 R&B 风格层) - the sound built on borrowed jazz harmony, a pushed bass, and deliberate space. The harmonic vocabulary that defines it and where it comes from, the rhythm-section signature of a bass ahead of the grid against drums on it, the instrumentation roster with its register discipline, a measured spectrum budget, why R&B is the most subtractive style in the corpus, and the transfer table. Use when writing or arranging city pop, neo-soul, or R&B-adjacent pop, when a track needs that late-night urban sound, when a groove needs to lean forward, or when borrowing these devices elsewhere. 都会流行、city pop、R&B、neo-soul、丸サ进行、抢拍贝司、Rhodes。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. 和声",
+        "4. ★ 律动：抢拍贝司 + 守网格的鼓",
+        "5. 编制",
+        "6. 一份实测的频谱预算",
+        "7. city pop 与 R&B 的分野",
+        "8. ★ \"留白即风格\"",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 276
+    },
+    {
+      "name": "mc-style-edm",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-edm/SKILL.md",
+      "description": "EDM and club music as a style layer (电子舞曲风格层) - a form built on layer addition and subtraction rather than verses and choruses. Why club structure works on the floor and not at home, the long build and the drums-only section that exists for the DJ, layering as form when there is no melody to carry it, the one place where absolute quantization is correct and the one constraint that still applies, sound design as the primary compositional act in this style, and the transfer table. Use when writing or arranging EDM, house, techno or club-oriented tracks, when a build does not build, when a drop lands flat, or when borrowing club devices into song-form music. 电子舞曲、EDM、house、techno、四踩、drop、build、层叠、俱乐部。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. 结构",
+        "4. Build 与 Drop",
+        "5. 层叠即形式",
+        "6. ★ 量化：本 skill 最需要说清的一条",
+        "7. 音色：这个风格里音色就是作曲",
+        "8. 实测：EDM 与别的风格",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 311
+    },
+    {
+      "name": "mc-style-hiphop",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-hiphop/SKILL.md",
+      "description": "Hip-hop and trap as a style layer (嘻哈风格层); beat-first music where the producer is a programmer, not a drummer. Covers the third time-feel from Dilla Time (straight and swung at once) with usable numbers (rushed snare ~65 ms, per-voice swing, shift-timing ticks), the tempo bands for standard / slow / half-time, the 808 as harmony carrier versus the kick, sample-based beat making from Schloss's Making Beats (digging, looping vs chopping, sampling ethics, locking up a beat, sample layers in the roster), and rap vocals from How to Rap 1 & 2 (flow on the grid, rests and breath, delivery dimensions of pitch / volume / timbre / staccato, 16-bar verse and 4- or 8-bar hook, ad-libs, the rap-versus-sung boundary). Use when writing or arranging hip-hop, trap, boom-bap, lo-fi or a rap section inside another style, when a beat sounds stiff, when the 808 fights the kick, or when deciding what to sample and how to chop it. 嘻哈、说唱、trap、boom bap、808、Dilla、半拍、律动、beat、采样、切片、chop、loop、digging、flow、delivery、气口、ad-lib。",
+      "headings": [
+        "本 skill 覆盖什么",
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. ★ 第三种时间感：本 skill 的核心",
+        "4. 速度区间",
+        "5. ★ 低频归谁：808 与底鼓",
+        "6. 编制：采样型的织体",
+        "7. 人声：rap 与唱的分界",
+        "8. ★ 和旋律型风格混合",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 452
+    },
+    {
+      "name": "mc-style-jazz",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-jazz/SKILL.md",
+      "description": "Jazz as a style layer (爵士风格层) - what is specific to jazz and what is merely general music theory wearing a jazz hat. Chord-scale theory and the avoid-note idea, melodic minor harmony and the interchangeability that makes altered dominants work, the diminished and whole-tone resources, comping and voicing conventions, the head-solos-head form, bebop phrasing and accent placement, what a jazz arrangement measurably does differently (smallest roster, fewest entry events in the corpus), and an explicit transfer table saying which of these survive outside jazz. Use when writing or arranging in a jazz idiom, when a progression needs jazz reharmonization, when comping, when adding a solo section, or when deciding whether a jazz device belongs in a pop track. 爵士、bebop、和弦音阶、变化属、二五一、swing、solo、comping。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表：哪些可搬、哪些不可搬",
+        "3. 和弦–音阶",
+        "4. Comping（伴奏）",
+        "5. 曲式：Head–Solos–Head",
+        "6. Bebop 的乐句法",
+        "7. ★ 实测：爵士编曲与流行编曲的差别",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 294
+    },
+    {
+      "name": "mc-style-jpop",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-jpop/SKILL.md",
+      "description": "J-pop as a style layer (日式流行风格层) - the chorus-centred design discipline that distinguishes Japanese pop from Western pop. Why the sabi sounds like the sabi and the first-aid kit when it will not lift, the two maximization strategies (exposure and anticipation) and the boredom trade-off that governs them, the internal structure of a chorus and the two ways to build one, the role and the optional nature of the o-sabi, the B-melo as a genuinely Japanese invention, and the transfer table for what survives outside J-pop. Use when writing or arranging J-pop or anime-adjacent pop, when a chorus does not lift, when deciding whether to add a bridge, or when borrowing a J-pop device into another style. 日式流行、Jpop、サビ、副歌、B メロ、大サビ、落ちサビ、动漫歌。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. 副歌为什么听起来像副歌",
+        "4. ★ 急救包：\"副歌起不来\"",
+        "5. 最大化策略 A：曝光",
+        "6. ★ 最大化策略 B：期待",
+        "7. 副歌的内部结构",
+        "8. ★ 大サビ（C メロ）：默认不加",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 269
+    },
+    {
+      "name": "mc-style-latin",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-latin/SKILL.md",
+      "description": "Latin as a style layer (拉丁风格层) - three families that must never be blended into one \"Latin\" setting; Afro-Cuban, Brazilian and Caribbean. The clave system as the grammar that decides son or rumba and 2-3 or 3-2, the division of labour between conga tumbao, bass tumbao, piano montuno and timbale cascara and which of them actually holds the grid, where the lightness of bossa comes from and why samba never settles, the percussion roster with its register discipline, and a transfer table. Use when writing or arranging salsa, mambo, cha cha, songo, samba, bossa nova, baiao, batucada, reggae, ska or latin rock, when a pop track needs a Latin percussion layer, or when deciding whether a clave-based device belongs in another style. 拉丁、clave、Afro-Cuban、salsa、mambo、cha cha、songo、samba、bossa nova、baiao、reggae、tumbao、montuno、cascara。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. ★ clave：这一层的语法",
+        "4. ★ 律动分工：谁守什么",
+        "5. 巴西那支",
+        "6. 编制与音区纪律",
+        "7. 和声",
+        "8. ★ 三家（加一支）的分野",
+        "9. 与 ARR-SPEC 的字段对应",
+        "10. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 458
+    },
+    {
+      "name": "mc-style-rock-band",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-rock-band/SKILL.md",
+      "description": "Rock and band-format music as a style layer (乐队编制风格层) - what changes when five people in a room have to play it. The band roster as a hard constraint, why rock opens with fewer instruments than any other style, power chords and the harmony rules that stop applying, and riff as the primary hook carrier - Rooksby's 30 riff types (interval / scale / chord based), riff length and the 3+1 repetition pattern, riff vs vocal (alternate, end-of-line, or sustain), where riffs sit in the form, variation devices, riff-drum-bass dovetailing, twin-guitar roles, drop D / open G tuning, and the transfer table. Use when arranging for a band lineup, when a track needs a riff hook, when a riff sounds monotonous or fights the vocal, when a rock arrangement feels thin or muddy, or when borrowing band devices into produced music. 摇滚、乐队、band、riff 写作、riff 类型、power chord、失真吉他、双吉他、drop D、调弦、现场感。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. ★ 移植表",
+        "3. 编制是约束，不是调色板",
+        "4. ★ 实测：摇滚的开场铺得最少",
+        "5. 和声：哪些通用规则在这里失效",
+        "6. Riff 作为 hook",
+        "7. ★ \"听起来像拼出来的\"",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 445
+    },
+    {
+      "name": "mc-symbolic-score",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-symbolic-score/SKILL.md",
+      "description": "Compiling ARR-SPEC into symbolic notation (符号乐谱输出) - ABC, MusicXML and MIDI from one emitter. Why the symbolic path matters (it is the only fully reproducible output and the only way YuE2 executes rather than guesses), the field-by-field mapping from spec to ABC headers and body, roman numerals to letter chords, multi-voice and per-part output, what each target format can and cannot carry, MIDI CC and velocity for expression, and the verification loop that catches a bad emit before it reaches a synth. Use when producing ABC for YuE2, when exporting MIDI or MusicXML for a DAW, when a deterministic reference render is needed for A/B, or when an LLM should write notation directly. 符号乐谱、ABC、MusicXML、MIDI、打ち込み、直出乐谱、确定性渲染。",
+      "headings": [
+        "按任务读哪几节",
+        "边界",
+        "1. 动笔前必填",
+        "2. 为什么要走符号路径",
+        "3. ABC 的映射",
+        "4. MusicXML",
+        "5. MIDI",
+        "6. 四种格式能承载什么",
+        "6b. YuE2 方言：实测出来的四条（2026-09-17）",
+        "7. 给 YuE2 供谱的实操",
+        "8. ★ 发射后的验证回路",
+        "9. 与 ARR-SPEC 的字段对应（四个导出目标）",
+        "10. 发射完必过",
+        "附：来源"
+      ],
+      "line_count": 320
+    },
+    {
+      "name": "mc-texture-layering",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-texture-layering/SKILL.md",
+      "description": "Texture and spectral layering (织体与频谱分层) - arranging as a space budget rather than an instrument list. Foreground/middle-ground/background depth planning, the perceptual cues that decide what a listener hears as lead, rate-of-change discipline per depth layer, the frequency budget and the three ways to resolve a collision (yield / separate registers / alternate), and the maximal-density method for building dense sections. Use when a mix or arrangement sounds muddy, flat, or two-dimensional, when two parts fight, when the wrong element is grabbing attention, when something is written but inaudible, or when filling the spectrum_budget field of an ARR-SPEC. Grounded in critical bands, masking asymmetry (low masks high), temporal masking and auditory grouping. 织体、频段预算、临界频带、掩蔽、前中后景、深度、密度、声部打架。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 深度三层：前景、中景、背景",
+        "3. 深度线索：听众凭什么决定谁是主角",
+        "4. 频谱预算",
+        "5. 变化率纪律",
+        "6. 最大密度法：怎么做一个很密但不乱的段落",
+        "7. 与 ARR-SPEC 的字段对应",
+        "8. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 311
+    },
+    {
+      "name": "mc-vocal-direction",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-vocal-direction/SKILL.md",
+      "description": "Vocal direction and harmony design (演唱指导与和声设计) - specifying how a vocal should be delivered, not just what notes it sings. The two musical criteria, the vocabulary that actually changes a performance (brighter rather than louder, harder consonants rather than louder), consonant/vowel separation and why the beat lives in the vowel, the anti-perfection pitch philosophy that keeps a vocal from sounding machine-made, the four harmony types with their purpose and delivery, double and triple panning, and how all of this maps onto text prompts for Suno / YuE2 / MiniMax. Use when a vocal sounds flat, machine-made, or buried, when planning harmonies or doubles, when writing the vocal block of an ARR-SPEC, or when a generated vocal is too perfectly in tune. 演唱、人声、和声、咬字、音准、双轨、AI 味。",
+      "headings": [
+        "按任务读哪几节",
+        "边界：什么不归这个 skill 管",
+        "1. 动笔前必填",
+        "2. 演唱指导的语汇",
+        "3. 制作链条的类比",
+        "4. ★ 音准哲学：本 skill 最反直觉的一节",
+        "5. 和声四型",
+        "6. Double 与声像",
+        "7. 映射到各后端",
+        "8. 与 ARR-SPEC 的字段对应",
+        "9. 写完后必过",
+        "附：来源"
+      ],
+      "line_count": 307
+    },
+    {
+      "name": "mc-workflow",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-workflow/SKILL.md",
+      "description": "Entry point and router for the music composition library (作曲编曲工作流与路由). The S0-S7 stage table from brief to delivered audio, which skill to load for which task, the full-library boundary table that prevents two skills claiming the same decision, the ARR-SPEC gate rules, and the three checks (boundary tables against style bleed, text-layer A/B, compliance rate). Load this FIRST for any request that will produce or change an ARR-SPEC (a whole track, a section rewrite, a generation run). A single knowledge question or a single-part task goes straight to the owning skill without this one. Use when starting a new track, when unsure which skill owns a question, when a spec fails lint, when a generated result sounds wrong and you need the diagnostic path, or when handing the spec to another department (lyrics, mixing, editing). 作曲、编曲、工作流、路由、该读哪个 skill、ARR-SPEC、出歌流程。",
+      "headings": [
+        "0. 三十秒定位：我该去哪",
+        "1. 阶段表 S0–S7",
+        "2. 全库边界表",
+        "3. ARR-SPEC：本库唯一的交接物",
+        "4. 诊断路径：生成回来不对劲",
+        "5. 对外接口",
+        "6. 三个检验办法",
+        "7. 目录地图",
+        "8. 写完一首歌的自检",
+        "附：这个库为什么这样分层",
+        "附：来源"
+      ],
+      "line_count": 401
+    },
+    {
+      "name": "songsee",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/media/songsee/SKILL.md",
+      "description": "Audio spectrograms/features (mel, chroma, MFCC) via CLI.",
+      "headings": [
+        "Prerequisites",
+        "Quick Start",
+        "Visualization Types",
+        "Common Flags",
+        "Notes"
+      ],
+      "line_count": 83
+    },
+    {
+      "name": "midi-generation",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/midi-agent-skill/SKILL.md",
+      "description": "Generate MIDI files with GM instruments and music theory. Use when creating music, composing melodies, or generating MIDI files.",
+      "headings": [
+        "Important Rules",
+        "Quick Dissonance Rules",
+        "Music Theory Resources (Read When Needed)",
+        "Workflow",
+        "Python Scripts",
+        "Usage Example",
+        "Composition Format",
+        "Duration Notation",
+        "Instrument Aliases",
+        "Notes"
+      ],
+      "line_count": 159
+    },
+    {
+      "name": "music-composer",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/music-composer/SKILL.md",
+      "description": "Use when the user asks to write, compose, make, or generate a song as an actual MIDI/instrumental artifact rather than lyrics or a Suno prompt. Creates original MIDI songs, melodies, chord progressions, website music, game music, ambient loops, and short title-based compositions.",
+      "headings": [
+        "Overview",
+        "When to Use",
+        "Core Protocol",
+        "Default Workflow",
+        "Blind Audition Workflow",
+        "Tool Use",
+        "Research Mode",
+        "Common Pitfalls",
+        "Feedback Loop",
+        "Response Style",
+        "Verification Checklist"
+      ],
+      "line_count": 271
+    },
+    {
+      "name": "music-production",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/music-production/SKILL.md",
+      "description": "Use whenever the user wants original instrumental music, even if they only ask for 'a song' or 'some music': game, film, video or visual novel music, an RPG scene, a horror or anime-opening-style cue, orchestral, baroque, piano, jazz, blues, bossa nova or organ music, pop ballads, rock, metal, EDM, techno, synthwave, chiptune, lo-fi, boom bap or trap beats, an arrangement, a revision of one phrase, editable MIDI, stems or a mix. The agent writes every note into a project file; scripts check the score, play it on sampled instruments (pianos, guitars, basses, drums, orchestra, saxophones, erhu, steel drum, mallets, organ), built-in synthesizers, Surge XT presets and drum machines with player-like timing, dynamics, swing and legato, mix it with buses, sidechain, delays and reverbs, and master it to MIDI, stems, an MP3 and seamless game loops. No audio-generation model: every note can be changed and re-rendered.",
+      "headings": [
+        "What must hold",
+        "What goes wrong without a word",
+        "Workflow",
+        "Commands",
+        "Writing the project",
+        "Performance",
+        "Mixing",
+        "Reference map"
+      ],
+      "line_count": 201
+    },
+    {
+      "name": "fish-s2-local-voice",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/voice/fish-s2-local-voice/SKILL.md",
+      "description": "Use when asked to generate or clone speech locally.",
+      "headings": [
+        "When to Use",
+        "Verified setup (do not reinstall)",
+        "Generate speech",
+        "Clone a voice (reference-conditioned)",
+        "What the model can do (all verified on this machine 2026-11-16)",
+        "Serve it as an API (optional, not running by default)",
+        "License + consent rules"
+      ],
+      "line_count": 86
+    },
+    {
+      "name": "voicestudio",
+      "path": "/Users/jestin/.hermes/profiles/tessa/skills/voicestudio/SKILL.md",
+      "description": "Generate local speech with saved or designed voices, transcribe audio, and automate dubbing or narration workflows through VoiceStudio's REST API or MCP server. Use when the user wants to work with VoiceStudio audio or connect it to an agent or automation.",
+      "headings": [
+        "Connect and discover",
+        "Generate speech",
+        "Transcribe",
+        "Cloning, design, dubbing, and longer workflows",
+        "MCP and automation",
+        "Desktop workflows and readiness"
+      ],
+      "line_count": 87
+    }
+  ],
+  "count": 37
+}
