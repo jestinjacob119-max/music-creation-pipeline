@@ -40,3 +40,7 @@ Listening packets bind expected lyrics and declarations to the rendered receipt,
 `docs/reviews/english-controls-review.md` records the independent review and parent regression fixes. Final snapshot, launcher and local-model evidence lives under `Tests/English-Controls-9252172594/continuation-20261203-*/` below Music-Work, outside the immutable code inventory. The selected software version is determined by the verified `Versions/active.json` pointer, not inferred from this document. Native singing is not rerun by these continuation gates; the separately approved repaint budget stays exhausted.
 
 Research exports remain audition-pending. Commercial rights are not inferred from local availability. Atomic filesystem publication is qualified on this Mac, not claimed cross-platform.
+
+## Whole-session scope and adapter audit
+
+`docs/SESSION-AUDIT.md` reconciles the original human requests, identifies the three-part compiler and partial live-manual integration, and preserves outstanding timbre, automatic-learning, cleanup and musical-acceptance work. It also documents reproduced/fixed long-intake prompt budgeting, repair-context overflow and malformed-response receipt failures. Exact candidate testing, digest, launcher rollback and active-pointer verification are retained under `Tests/Session-Audit-20261203-fa18837a/`; do not substitute historical test totals for that release evidence.
