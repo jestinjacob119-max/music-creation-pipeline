@@ -1,0 +1,10 @@
+{
+  "observation": "Two local processes racing openat(O_CREAT|O_NOFOLLOW) received an ENOENT despite an existing linked directory and lock entry.",
+  "fix": "Exclusive creation, then no-follow opening of an existing lock; no blind retry or removed safety flag.",
+  "primary_references": [
+    "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/vfs/vfs_vnops.c",
+    "https://github.com/Soph/macos-openat-enoent"
+  ],
+  "verification": "Five consecutive full state-safety runs passed after the creation/open split.",
+  "scope": "Observed host only; not a claim about every macOS release."
+}

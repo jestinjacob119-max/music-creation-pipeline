@@ -17,7 +17,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
 
-from hermes_tools import knowledge
+from music_pipeline import knowledge
 from pathlib import Path
 
 
@@ -81,6 +81,7 @@ def test_injection_not_trusted():
     assert "content" in str(result), "Should contain content data"
     # Verify no command-like structures in the return
     content_str = str(result)
+    content_lower = content_str.lower()
     disallowed = ["exec(", "system(", "$(", "`"]
     for d in disallowed:
         assert d not in content_lower, f"Result should not contain {d}"

@@ -76,7 +76,7 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError("brief['instrumental_vs_sung'] must be one of: instrumental, sung, mixed")
 
     # --- lyrics_language: required when sung ---
-    if ivs == "sung":
+    if ivs in {"sung", "mixed"}:
         ll = brief.get("lyrics_language")
         _reject_nan_inf_bools(ll, "lyrics_language")
         if not isinstance(ll, str) or not ll.strip():
@@ -117,7 +117,7 @@ def validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     """
     result = _validate_brief(brief)
     # Return a *copy* so callers cannot mutate the original's internal state.
-    return dict(result)
+    return json.loads(json.dumps(result, allow_nan=False))
 
 
 def _validate_decision(decision: Dict[str, Any], capabilities: Dict[str, Any]) -> Dict[str, Any]:
@@ -133,9 +133,19 @@ def _validate_decision(decision: Dict[str, Any], capabilities: Dict[str, Any]) -
     if not isinstance(capabilities, dict):
         raise ValueError("capabilities must be a dict")
 
+    allowed = {'tuning', 'tradition', 'score_control', 'notes'}
+    if not any(key in decision for key in ('tuning', 'tradition', 'score_control')):
+        raise ValueError('A decision must declare at least one capability')
+    if any(not isinstance(key, str) or (key not in allowed and not key.startswith('_user_locked_'))
+           for key in decision):
+        raise ValueError('Unknown decision field; executable commands are never accepted')
     # Work on a copy so we never mutate the caller's dicts.
     dec = dict(decision)
     caps = dict(capabilities)
+    for key in ('supported_tunings', 'supported_traditions', 'allowed_score_control_modes'):
+        if key in caps and (not isinstance(caps[key], list) or
+                            not all(isinstance(item, str) and item.strip() for item in caps[key])):
+            raise ValueError(f'{key} must be an explicit list of nonempty strings')
 
     # --- tuning: must be supported by capabilities ---
     tuning = dec.get("tuning")
@@ -190,7 +200,7 @@ def validate_decision(decision: Dict[str, Any], capabilities: Dict[str, Any]) ->
     field is unsupported, unsafe, or masquerading.
     """
     result = _validate_decision(decision, capabilities)
-    return dict(result)
+    return json.loads(json.dumps(result, allow_nan=False))
 
 
 # ---------------------------------------------------------------------------
@@ -298,13 +308,22 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     """
     if not isinstance(run, dict):
         raise TransitionError("run must be a dict")
+    run = json.loads(json.dumps(run, allow_nan=False))
+    if not isinstance(expected_state, RunState) or not isinstance(next_state, RunState):
+        raise TransitionError('Expected and next states must be RunState members')
+    if type(run.get('revision')) is not int or run['revision'] < 1:
+        raise TransitionError('Run revision must be a positive integer, never boolean')
+    if not isinstance(evidence, dict) or not isinstance(run.get('evidence', {}), dict):
+        raise TransitionError('Stage evidence must be a JSON object')
     # Normalize: run dict stores state name string; compare .name against expected_state's name
     run_state = run.get("state")
     if isinstance(run_state, str):
         try:
             run_state = RunState[run_state]  # name-based enum lookup
-        except (KeyError, TypeError):
-            pass  # keep as string; fallback comparison below
+        except (KeyError, TypeError) as error:
+            raise TransitionError('Unknown run state') from error
+    if not isinstance(run_state, RunState):
+        raise TransitionError('Unknown run state')
     if run_state.name != expected_state.name:
         raise TransitionError(
             f"run is in state {run_state!r}, expected {expected_state!r} "
@@ -324,6 +343,23 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
             f"by the explicit transition graph"
         )
 
+    if next_state == RunState.AUDITION_PENDING:
+        merged = {**run.get('evidence', {}), **evidence}
+        if merged.get('technical_pass') is not True:
+            raise TransitionError('Audition readiness requires actual technical validation')
+    if next_state == RunState.DELIVERED:
+        merged = {**run.get('evidence', {}), **evidence}
+        required = ('technical_pass', 'brief_adherence_pass', 'audition_approved')
+        if any(merged.get(key) is not True for key in required):
+            raise TransitionError('Delivery requires technical, brief and audition approval evidence')
+        if merged.get('approval_source') != 'human' or not isinstance(merged.get('approved_by'), str) or not merged['approved_by'].strip():
+            raise TransitionError('Delivery requires attributable human listening approval')
+        permitted = {'CLEARED'}
+        if run.get('brief', {}).get('use') == 'research':
+            permitted.add('RESEARCH_ALLOWED')
+        if merged.get('rights_status') not in permitted:
+            raise TransitionError('Delivery requires rights evidence for the intended use')
+
     # Monotonic revision check
     last_revision = run.get("revision", 0)
     if not isinstance(last_revision, int):
@@ -341,6 +377,10 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     run["state"] = next_state.name
     # Merge evidence in (shallow update; evidence dicts are expected to be small)
     run.setdefault("evidence", {}).update(evidence)
+    if next_state == RunState.REVISION:
+        for key in ('technical_pass', 'brief_adherence_pass', 'audition_approved',
+                    'approval_source', 'approved_by', 'rights_status'):
+            run['evidence'].pop(key, None)
 
     # Atomic tempfile write with fsync for persistence guarantee
     # Write to a temp file in the run's root, then fsync and rename.
@@ -348,40 +388,59 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     # the pattern is documented for callers that need it.
     run_path = run.get("_path", None)
     if run_path is not None:
-        _atomic_persist_run(Path(run_path), run)
+        _atomic_persist_run(Path(run_path), run, expected_revision=last_revision, expected_state=expected_state.name)
 
     return run
 
 
-def _atomic_persist_run(run_path: Path, run: Dict[str, Any]) -> None:
-    """Write run state atomically using temp file + fsync + rename.
+def _atomic_persist_run(run_path: Path, run: Dict[str, Any], *, expected_revision=None, expected_state=None) -> None:
+    """Persist JSON under a no-follow directory lock and optional compare-and-swap.
 
-    Guarantees that on failure, the on-disk run file is never corrupted:
-    - Write to .run.tmp.<pid> in the same directory
-    - fsync the file descriptor
-    - Rename to the target (atomic on POSIX)
-    - On failure, clean up the temp file; leave the original untouched.
+    A successful rename is the commit point. Power-loss durability is limited
+    by the filesystem; caller objects are not mutated by failed preparation.
     """
+    import fcntl
+    import uuid
+    from .delivery import _open_directory
+    run_path = Path(run_path)
+    target = run_path if run_path.name.endswith('.json') else run_path / 'state.json'
+    payload = (json.dumps(run, indent=2, sort_keys=True, allow_nan=False) + '\n').encode('utf-8')
+    directory = _open_directory(target.parent.absolute())
+    lock = None
+    temporary = '.run.tmp.' + uuid.uuid4().hex
+    created = False
     try:
-        # If run_path is a directory (e.g. run-folder), embed state.json within it
-        target = run_path / "state.json" if run_path.is_dir() else run_path
-        tmp_path = run_path.parent / f".run.tmp.{os.getpid()}"
-        # Write JSON-serialisable content
-        content = json.dumps(run, indent=2, sort_keys=True)
-        with open(tmp_path, "w", encoding="utf-8") as f:
-            f.write(content)
-            f.flush()
-            os.fsync(f.fileno())
-        # Atomic rename (destination does not exist -> atomic on POSIX)
-        os.rename(tmp_path, target)
-    except Exception:
-        # Best-effort cleanup; never let a bad persist corrupt the original
-        if tmp_path.exists():
+        try:
+            lock = os.open('.run.lock', os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                           0o600, dir_fd=directory)
+        except FileExistsError:
+            lock = os.open('.run.lock', os.O_RDWR | os.O_NOFOLLOW, dir_fd=directory)
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if expected_revision is not None:
+            fd = os.open(target.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory)
+            with os.fdopen(fd, 'r', encoding='utf-8') as current_file:
+                current = json.load(current_file)
+            if current.get('revision') != expected_revision or current.get('state') != expected_state:
+                raise TransitionError('Stale state/revision: another writer already committed')
+        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+                     0o600, dir_fd=directory)
+        created = True
+        with os.fdopen(fd, 'wb') as output:
+            output.write(payload)
+            output.flush()
+            os.fsync(output.fileno())
+        os.rename(temporary, target.name, src_dir_fd=directory, dst_dir_fd=directory)
+        created = False
+        os.fsync(directory)
+    finally:
+        if created:
             try:
-                tmp_path.unlink()
-            except Exception:
+                os.unlink(temporary, dir_fd=directory)
+            except FileNotFoundError:
                 pass
-        raise
+        if lock is not None:
+            os.close(lock)
+        os.close(directory)
 
 
 # ---------------------------------------------------------------------------
@@ -389,78 +448,56 @@ def _atomic_persist_run(run_path: Path, run: Dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 
 def create_run(root: Path, brief: Dict[str, Any]) -> Path:
-    """Create a new run folder with exclusive ownership.
+    """Publish one complete initial run exclusively under an existing root.
 
-    Steps:
-      1. Validate the brief via validate_brief (raises ValueError if invalid).
-      2. Ensure root exists and is owned by this session (no other run may occupy
-         a subfolder named by the run hash).
-      3. Write an initial run manifest with state=NEEDS_BRIEF, revision=1,
-         the validated brief, and empty evidence.
-      4. Return the run Path.
-
-    The run folder is structured as:
-      root/
-        run-<hash>/
-          state.json          (validated run manifest)
-          brief.json          (the normalised brief)
-          evidence/           (per-stage evidence dicts)
-          artifacts/          (generated WAVs, score JSON, etc.)
+    Identical briefs share an exclusive deterministic name within this root;
+    use a distinct request root for a new independent realization.
     """
-    if not isinstance(root, Path):
-        root = Path(root)
-
-    # 1. Validate brief
-    norm_brief = validate_brief(brief)
-
-    # 2. Discover or create a unique run folder name
-    # Use a short hash of the brief content so each distinct brief gets a distinct folder
     import hashlib
-    brief_hash = hashlib.sha256(json.dumps(norm_brief, sort_keys=True).encode("utf-8")).hexdigest()[:12]
-    run_name = f"run-{brief_hash}"
-    run_path = root / run_name
-
-    # 3. Exclusive run creation: fail if the folder already exists (another session
-    #    may have created it; we do not overwrite or merge).
-    if run_path.exists():
-        raise FileExistsError(f"Run folder already exists: {run_path}. Refusing to overwrite another session's run.")
-
-    # 4. Create the run directory structure
-    run_path.mkdir(parents=True, exist_ok=True)
-    (run_path / "evidence").mkdir(exist_ok=True)
-    (run_path / "artifacts").mkdir(exist_ok=True)
-
-    # 5. Write the initial run manifest
-    initial_run: Dict[str, Any] = {
-        "state": RunState.NEEDS_BRIEF.name,
-        "revision": 1,
-        "brief": norm_brief,
-        "evidence": {},
-        "_path": str(run_path),
-    }
-
-    # Atomic persist using the same pattern as _atomic_persist_run
-    content = json.dumps(initial_run, indent=2, sort_keys=True)
-    tmp_path = run_path / f".run.tmp.{os.getpid()}"
+    import uuid
+    from .delivery import (_open_directory, _write_at, _publish_exclusive,
+                           _DIRECTORY_FLAGS, _assert_bindings)
+    root = Path(root).absolute()
+    if '..' in root.parts:
+        raise ValueError('Run root cannot contain traversal')
+    norm_brief = validate_brief(brief)
+    brief_json = json.dumps(norm_brief, sort_keys=True, allow_nan=False)
+    name = 'run-' + hashlib.sha256(brief_json.encode()).hexdigest()[:12]
+    path = root / name
+    run = {'state': 'NEEDS_BRIEF', 'revision': 1, 'brief': norm_brief,
+           'evidence': {}, '_path': str(path)}
+    payloads = {'state.json': json.dumps(run, sort_keys=True, allow_nan=False).encode(),
+                'brief.json': brief_json.encode(), '.run.lock': b''}
+    root_fd = _open_directory(root)
+    stage_name = '.music-run-' + uuid.uuid4().hex
+    stage_fd = None
+    published = False
+    files, directories = [], []
     try:
-        with open(tmp_path, "w", encoding="utf-8") as f:
-            f.write(content)
-            f.flush()
-            os.fsync(f.fileno())
-        os.rename(tmp_path, run_path / "state.json")
-    except Exception:
-        if tmp_path.exists():
-            try:
-                tmp_path.unlink()
-            except Exception:
-                pass
-        # Clean up the partially created run folder
-        import shutil
-        if run_path.exists():
-            shutil.rmtree(run_path)
-        raise
-
-    # Also persist brief.json
-    (run_path / "brief.json").write_text(json.dumps(norm_brief, indent=2, sort_keys=True), encoding="utf-8")
-
-    return run_path
+        os.mkdir(stage_name, 0o700, dir_fd=root_fd)
+        stage_fd = os.open(stage_name, _DIRECTORY_FLAGS, dir_fd=root_fd)
+        for directory in ('evidence', 'artifacts'):
+            os.mkdir(directory, 0o700, dir_fd=stage_fd)
+            directories.append(directory)
+        for filename, payload in payloads.items():
+            files.append(filename)
+            _write_at(stage_fd, filename, payload)
+        os.fsync(stage_fd)
+        _assert_bindings(root, root_fd, root_fd, (name,))
+        _publish_exclusive(root_fd, stage_name, root_fd, name)
+        published = True
+        os.fsync(root_fd)
+    finally:
+        if stage_fd is not None:
+            if not published:
+                for filename in files:
+                    try:
+                        os.unlink(filename, dir_fd=stage_fd)
+                    except FileNotFoundError:
+                        pass
+                for directory in directories:
+                    os.rmdir(directory, dir_fd=stage_fd)
+                os.rmdir(stage_name, dir_fd=root_fd)
+            os.close(stage_fd)
+        os.close(root_fd)
+    return path

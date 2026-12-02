@@ -174,6 +174,7 @@ class TestValidateBrief:
             "subject_emotional_journey": "longing",
             "duration": 180,
             "instrumental_vs_sung": "mixed",
+            "lyrics_language": "English",
             "use": "research",
         }
         result = validate_brief(brief)

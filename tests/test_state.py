@@ -90,7 +90,9 @@ class TestTransitionGraph:
         (run_path / "state.json").write_text(json.dumps(run))
 
         updated = transition(run, RunState.AUDITION_PENDING, RunState.DELIVERED,
-                             {"audition_approved": True})
+                             {"audition_approved": True, "approval_source": "human",
+                              "approved_by": "fixture listener", "technical_pass": True,
+                              "brief_adherence_pass": True, "rights_status": "RESEARCH_ALLOWED"})
         assert updated["state"] == RunState.DELIVERED.name
         assert updated["revision"] == 6
 
@@ -259,12 +261,11 @@ class TestPersistence:
 
         original_rename = os.rename
 
-        def tracking_rename(src, dst):
+        def tracking_rename(src, dst, **kwargs):
             called["rename"] = (src, dst)
-            return original_rename(src, dst)
+            return original_rename(src, dst, **kwargs)
 
         monkeypatch.setattr(os, "rename", tracking_rename)
-        monkeypatch.setattr(os, "fsync", lambda fd: None)
 
         save_run(run)
 

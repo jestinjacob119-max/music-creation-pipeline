@@ -87,8 +87,21 @@ def load_run(path: Path) -> Dict[str, Any]:
     if not state_file.exists():
         raise FileNotFoundError(f"Run manifest not found: {state_file}")
 
-    with open(state_file, "r", encoding="utf-8") as f:
-        raw = json.load(f)
+    import stat
+    from .delivery import _open_directory
+    directory = _open_directory(path.absolute())
+    try:
+        fd = os.open(RUN_STATE_FILENAME, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                     dir_fd=directory)
+        with os.fdopen(fd, 'r', encoding='utf-8') as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ValueError('Run state must be a regular file')
+            content = stream.read(1_048_577)
+            if len(content) > 1_048_576:
+                raise ValueError('Run state exceeds the one-megabyte limit')
+            raw = json.loads(content)
+    finally:
+        os.close(directory)
 
     # Basic schema validation
     if not isinstance(raw, dict):
@@ -104,16 +117,17 @@ def load_run(path: Path) -> Dict[str, Any]:
         raise ValueError(f"Unknown RunState name: {state_name!r}")
 
     revision = raw.get("revision")
-    if not isinstance(revision, int):
+    if type(revision) is not int or revision < 1:
         raise ValueError("run['revision'] must be an integer")
 
     brief = raw.get("brief")
     if not isinstance(brief, dict):
         raise ValueError("run['brief'] must be a dict")
 
-    # Ensure _path is set to the loading path if missing
-    if "_path" not in raw:
-        raw["_path"] = str(path)
+    # Stored paths are untrusted; pin persistence to the actual opened run.
+    raw['_path'] = str(path.absolute())
+    raw['_loaded_revision'] = revision
+    raw['_loaded_state'] = state_name
 
     return raw
 
@@ -128,7 +142,24 @@ def save_run(run: Dict[str, Any]) -> None:
     if not path.exists():
         raise FileNotFoundError(f"Run root does not exist: {path}")
 
-    _atomic_persist_run(path / RUN_STATE_FILENAME, run)
+    from copy import deepcopy
+    candidate = deepcopy(run)
+    expected_revision = candidate.pop('_loaded_revision', candidate['revision'])
+    expected_state = candidate.pop('_loaded_state', candidate['state'])
+    if candidate['state'] != expected_state:
+        prior = {**candidate, 'state': expected_state, 'revision': expected_revision}
+        prior.pop('_path', None)
+        # The general save API cannot bypass the transition/evidence gates.
+        checked = transition(prior, RunState[expected_state], RunState[candidate['state']],
+                             candidate.get('evidence', {}))
+        candidate['revision'] = checked['revision']
+    else:
+        candidate['revision'] = expected_revision + 1
+    _atomic_persist_run(path / RUN_STATE_FILENAME, candidate,
+                        expected_revision=expected_revision, expected_state=expected_state)
+    run.update(candidate)
+    run['_loaded_revision'] = candidate['revision']
+    run['_loaded_state'] = candidate['state']
 
 
 def brief_path(path: Path) -> Path:
@@ -138,18 +169,21 @@ def brief_path(path: Path) -> Path:
 
 def evidence_path(path: Path, stage: str) -> Path:
     """Return the path to the evidence JSON file for a given stage."""
+    import re
+    if not isinstance(stage, str) or not re.fullmatch(r'[a-z][a-z0-9_-]{0,63}', stage):
+        raise ValueError('Evidence stage must be a bounded identifier, never a path')
     ev_dir = path / "evidence"
     ev_dir.mkdir(parents=True, exist_ok=True)
+    from .delivery import _open_directory
+    fd = _open_directory(ev_dir.absolute())
+    os.close(fd)
     return ev_dir / f"{stage}.json"
 
 
 def write_evidence(path: Path, stage: str, envelope: EvidenceEnvelope) -> None:
     """Write an EvidenceEnvelope to the run's evidence folder atomically."""
     p = evidence_path(path, stage)
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(envelope.to_dict(), f, indent=2, sort_keys=True)
-        f.flush()
-        os.fsync(f.fileno())
+    _atomic_persist_run(p, envelope.to_dict())
 
 
 def read_evidence(path: Path, stage: str) -> EvidenceEnvelope:
@@ -231,6 +265,4 @@ def attempt_transition(
     violated.
     """
     run = load_run(run_path)
-    updated = transition(run, expected_state, next_state, evidence)
-    save_run(updated)
-    return updated
+    return transition(run, expected_state, next_state, evidence)
