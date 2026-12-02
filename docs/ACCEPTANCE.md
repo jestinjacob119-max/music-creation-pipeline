@@ -2,6 +2,8 @@
 
 Overall: WORKING RESEARCH BUILD, NOT FULL-SCOPE MUSICAL ACCEPTANCE.
 
+Current long-form duration requirement, amended by Jestin at 21:43:04 IST on December 2, 2026: **4–5 minutes (240–300 seconds), not exactly four minutes**. “Four-minute” entries below describe the retained historical fixtures at the lower end of this range. They do not impose an exact-four-minute requirement on future pieces or waive the unresolved lyric/listening gates. No existing WAV or frozen run brief was changed.
+
 | Requirement | Result | Evidence / boundary |
 |---|---|---|
 | Actual instrumental WAV, not only score/prompt | PASS | Orchestral, jazz, electronic and folk render paths; nine selected packages independently decoded |
@@ -27,6 +29,14 @@ Overall: WORKING RESEARCH BUILD, NOT FULL-SCOPE MUSICAL ACCEPTANCE.
 | Free/local default and private operation | PASS FOR EXECUTED ROUTES | Existing local model/assets reused; no cloud generation, paid fallback, voice clone, public upload or schedule |
 | Exact delivery companions | PASS | music.wav, Description.md (170–190 plain-text words), Tags.md and production.json verified on exact target bytes |
 
-Current complete test inventory was exercised across two memory-bounded runs: audio/model suite 153 passed, 1 native-singing test skipped there, 87 subtests; separate native-singing run 1 passed. That is 154 tests exercised, not a claim that musical requirements all passed.
+The historical qualification test inventory, before the English-controls change, was exercised across two memory-bounded runs: audio/model suite 153 passed, 1 native-singing test skipped there, 87 subtests; separate native-singing run 1 passed. That is 154 tests exercised, not a claim that musical requirements all passed.
+
+## English software controls, December 3, 2026
+
+New requests enforce schema v2 with separate subject/emotion and explicit vocal type. The interactive brief command does not generate audio. Current long-form duration acceptance uses the declared interval; new instrumental receipts also preserve and verify the selected phrase/score clock. Frozen legacy briefs and audio retain their original exact-duration rules.
+
+Listening packets bind expected lyrics and declarations to the rendered receipt, exact audio and take index; changing a take invalidates prior review. A declared listener is not an authenticated identity or a release approval. The retained original packet has no listener, so lyric/voice/phrasing/ending acceptance remains unresolved. Male/female controls in the existing singer are caption-only, not a qualified identity backend.
+
+`docs/reviews/english-controls-review.md` records the independent review and parent regression fixes. Final snapshot, launcher and local-model evidence lives under `Tests/English-Controls-9252172594/continuation-20261203-*/` below Music-Work, outside the immutable code inventory. The selected software version is determined by the verified `Versions/active.json` pointer, not inferred from this document. Native singing is not rerun by these continuation gates; the separately approved repaint budget stays exhausted.
 
 Research exports remain audition-pending. Commercial rights are not inferred from local availability. Atomic filesystem publication is qualified on this Mac, not claimed cross-platform.

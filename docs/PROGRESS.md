@@ -127,3 +127,33 @@ The whole pipeline remains incomplete. Contracts/state and knowledge/manual are 
 The working adapters/coordinator, bounded 9B route, source snapshots, revision/approval and maintenance primitives are exercised. Root Start.command and Test.command run. The final audio/model suite passed 153 tests with one deliberate native-singing skip and 87 subtests; the separate native-singing run passed its technical test in 98.71 seconds, exercising the remaining test. Its repeated 60-second singing take had four ASR word edits. The original retained 60-second qualification had zero edits; exact lyric repeatability is therefore not claimed. Long-form first/repair counts remain 10/90 and that repair budget is exhausted.
 
 The final independent reviewer reported no modifications; parent verification still found and fixed missing final-package resume verification and undeclared snapshot inputs. Parent snapshot migration also isolates old releases from concurrent live skill changes. See final regression evidence. The original requirement for complete musical-quality acceptance remains unmet, rather than being relabelled satisfied by 154 exercised tests.
+
+## Lyric diagnosis checkpoint, December 2, 2026, 21:12 IST
+
+- Remaining task `remaining-musical-acceptance` is still justified: no actual human listening acceptance or word-perfect four-minute singing result exists.
+- Diagnosis artifacts: `Tests/Lyric-Diagnosis-b5bb3d87fa` under Music-Work. Both uncued isolated-vocal opening recognizers returned only "beside the door", while cropped full-mix results were unstable. Both isolated-vocal outro crops returned no text. These are recognizer results, not a definitive human adjudication; the original 10-edit diagnostic remains recorded unchanged.
+- No new generation ran. The original four-minute package was independently decoded and hash-checked unchanged. An isolated 14-second opening crop is available for listener adjudication.
+- Experimental untracked `music_pipeline/engines/regional.py` and `tests/test_regional.py` add request construction and PCM16 window splicing. Two synthetic-file tests pass; current working-tree fast suite: 151 passed, 5 skipped, 87 subtests. This does not qualify native repainting, lyrical improvement, artistic quality, integration into the public CLI, or a release promotion.
+- Ruling: the previously declared full-song repair budget remains exhausted. A one-candidate, 0–12-second local opening repaint is a PROPOSAL ONLY, awaiting explicit new approval. Its declared candidate count is not authorization, and no blind retry or new route is started automatically. Cost: exact lyric acceptance remains pending rather than being manufactured.
+
+## Single approved regional candidate, December 2, 2026
+
+The user explicitly approved one 0–12-second local opening repair at 21:22:45 IST. The installed native repaint API ran once, using the existing verified assets, original full lyrics and 240-second clock. Parent spliced only that region and independently proved every PCM frame after twelve seconds identical to the original. Both source and selected original package remain unchanged.
+
+The candidate decoded successfully but failed unchanged lyric diagnostics: primary ASR edits 10→13; secondary separated-vocal ASR 12→17. It was rejected by those diagnostics, not declared musically worse through nonexistent listening. The original remains selected; no release was promoted. The one new candidate budget is exhausted and no further generation is authorized. Exact lyric fidelity, note-controlled singing and human musical acceptance remain open. Complete evidence: `docs/REGIONAL-REPAIR-REPORT.md` and `Tests/Regional-Opening-f50b8225a6/decision.json` under Music-Work.
+
+## User duration amendment, December 2, 2026, 21:43:04 IST
+
+Jestin changed the long-form duration preference from exactly four minutes to 4–5 minutes. Updated REQUIREMENTS.md, the long-form design criterion and the current acceptance note. Favor complete phrasing and a natural ending within 240–300 seconds; do not stretch, pad or hard-cut merely to hit four minutes. Historical test results, frozen run briefs and all existing WAVs are preserved. This is a requirements update, not a new generation, lyric-fidelity pass or reset of the exhausted repair budget.
+
+## Standing intake rule, December 2, 2026, 21:48:51 IST
+
+Jestin requested three questions before each new piece: subject, intended emotion and male/female singing voice. Updated the active music-production and music-composer skills, and the project requirements/design. Subject and emotion remain distinct; answers already supplied are confirmed rather than invented, and explicit instrumental requests have no vocals. This is intake guidance, not new CLI functionality, voice cloning permission or a new generation budget. Existing recordings and frozen briefs remain unchanged.
+
+## English software controls, December 3, 2026 continuation
+
+The earlier policy-only checkpoint is superseded for new requests by commits 9454145 (explicit v2 intake, interval/phrase timing), b14a351 (exact-take listening), and b6a7d5a (frozen-lyric consistency and selected-score-clock checks). `brief`, `listening-pack` and `adjudicate` are implemented. The independent review and parent RED/GREEN evidence are documented in `docs/reviews/english-controls-review.md`. These are software safeguards, not listener acceptance or a new reliable singer.
+
+Final continuation evidence is retained under `Tests/English-Controls-9252172594/continuation-20261203-*/` below Music-Work. That evidence identifies the exact tested snapshot and whether it was selected through the launcher. It excludes the two untracked experimental regional helper tests from its published source inventory; the worktree still retains those historical files. The original song, frozen state and exhausted regional decision are independently compared before and after the continuation.
+
+Controlled-vocal acquisition and the proposed maximum-two short pilot remain blocked on actual subject/emotion/vocal choice and acquisition approval. No new singing, voice clone, cloud call or multilingual work is part of this continuation.
