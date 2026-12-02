@@ -1,0 +1,34 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "repair",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "target_layer": "motif",
+    "finding_ids": [
+      "example-too-repetitive"
+    ],
+    "proposed_changes": [
+      {
+        "field": "development",
+        "before": [
+          "fragment"
+        ],
+        "after": [
+          "fragment",
+          "augment"
+        ]
+      }
+    ],
+    "preserve": [
+      "locked brief",
+      "existing delivery",
+      "unrelated layers"
+    ],
+    "retry_limit": 2
+  },
+  "source_ids": [],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

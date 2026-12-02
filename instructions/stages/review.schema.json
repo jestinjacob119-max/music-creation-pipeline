@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "brief_ref",
+    "status",
+    "choices",
+    "source_ids",
+    "limitations"
+  ],
+  "properties": {
+    "stage": {
+      "const": "review"
+    },
+    "brief_ref": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "NEEDS_INPUT",
+        "UNSUPPORTED"
+      ]
+    },
+    "choices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "technical_pass",
+        "brief_adherence",
+        "audition_approved",
+        "rights_cleared",
+        "status"
+      ],
+      "properties": {
+        "technical_pass": {
+          "type": "boolean"
+        },
+        "brief_adherence": {
+          "type": "boolean"
+        },
+        "audition_approved": {
+          "type": "boolean"
+        },
+        "rights_cleared": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 10000
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 10000
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

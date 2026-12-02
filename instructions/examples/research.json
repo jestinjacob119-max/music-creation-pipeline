@@ -1,0 +1,18 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "research",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "study_id": "beethoven-op18-no1-opening",
+    "passage": "opening measures 1-8",
+    "evidence_kind": "SCORE_DERIVED_NOT_AUDIO",
+    "application": "use an original short idea with altered support"
+  },
+  "source_ids": [
+    "mc-case-studies"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

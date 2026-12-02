@@ -1,0 +1,20 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "lyrics",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "language": "English",
+    "lyrics": "A paper lantern by the stair\nKeeps one small circle in the air\nI fold the map and take my time\nThe road is yours as much as mine",
+    "delivery": "unhurried verse, lifted chorus",
+    "alignment_status": "APPROXIMATE_FULL_AUDIO_ROUTE"
+  },
+  "source_ids": [
+    "songwriting-and-ai-music",
+    "mc-vocal-direction",
+    "fish-s2-local-voice"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

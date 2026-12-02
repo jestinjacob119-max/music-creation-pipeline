@@ -1,0 +1,48 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "plan",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "sections": [
+      {
+        "name": "opening",
+        "bars": 4,
+        "function": "establish uncertainty"
+      },
+      {
+        "name": "theme",
+        "bars": 8,
+        "function": "make the idea memorable"
+      },
+      {
+        "name": "contrast",
+        "bars": 8,
+        "function": "widen the question"
+      },
+      {
+        "name": "return",
+        "bars": 8,
+        "function": "return with changed support"
+      },
+      {
+        "name": "ending",
+        "bars": 4,
+        "function": "quiet resolve"
+      }
+    ],
+    "high_point": {
+      "section": "return",
+      "means": "register and support, not loudness alone"
+    },
+    "ending_intent": "resolved"
+  },
+  "source_ids": [
+    "mc-arrangement-arch",
+    "mc-form",
+    "mc-style-chinese-pop"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

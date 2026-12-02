@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "mc-harmony",
+  "stage": "harmony",
+  "styles": [
+    "general"
+  ],
+  "disposition": "REFERENCE_INTEGRATED",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-harmony/SKILL.md",
+    "sha256": "7af2f0bff5a0b3a6a366c48f68658723fe34c2ba94a54b68ac71f9ae1aeff32d",
+    "revision": "sha256:7af2f0bff5a0b3a6a366c48f68658723fe34c2ba94a54b68ac71f9ae1aeff32d",
+    "line_start": 46,
+    "line_end": 56
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Set the tonal context, harmonic rhythm, desired color and tension destinations first."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Harmonize one motif twice with different harmonic rhythm; explain deliberate tensions.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

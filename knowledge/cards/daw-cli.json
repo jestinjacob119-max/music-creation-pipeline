@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "daw-cli",
+  "stage": "render",
+  "styles": [
+    "general"
+  ],
+  "disposition": "CONDITIONAL_TOOL",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/daw-cli/SKILL.md",
+    "sha256": "84bfad9f0479e0b191bb94f2e43c3f7e0f600ad94962ac511232e4bd56ecd78b",
+    "revision": "sha256:84bfad9f0479e0b191bb94f2e43c3f7e0f600ad94962ac511232e4bd56ecd78b",
+    "line_start": 28,
+    "line_end": 39
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Stratawright commands require its actual running application and UNIX socket."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Describe a stem-export request, then report missing runtime rather than inventing a session.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "references/command_schema.json",
+      "exists": true
+    },
+    {
+      "path": "references/error_codes.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

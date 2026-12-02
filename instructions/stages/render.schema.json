@@ -1,0 +1,82 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "brief_ref",
+    "status",
+    "choices",
+    "source_ids",
+    "limitations"
+  ],
+  "properties": {
+    "stage": {
+      "const": "render"
+    },
+    "brief_ref": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "NEEDS_INPUT",
+        "UNSUPPORTED"
+      ]
+    },
+    "choices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "route",
+        "tuning",
+        "score_control",
+        "seed",
+        "unsupported"
+      ],
+      "properties": {
+        "route": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "tuning": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "score_control": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "unsupported": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 10000
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

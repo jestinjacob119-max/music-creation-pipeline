@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "id": "mc-case-studies",
+  "stage": "research",
+  "styles": [
+    "general"
+  ],
+  "disposition": "REFERENCE_INTEGRATED",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-case-studies/SKILL.md",
+    "sha256": "e98c7a18d139317b89f4d924dcc1ae3dc379fe47a35bb94ec9ec31c14e8575bb",
+    "revision": "sha256:e98c7a18d139317b89f4d924dcc1ae3dc379fe47a35bb94ec9ec31c14e8575bb",
+    "line_start": 15,
+    "line_end": 25
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Retain measured structural observations with their source context, not copied recordings or lyrics."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Annotate one lawful passage, distinguish observation from inference, and write an original exercise.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "../mc-counterpoint/reference.md",
+      "exists": true
+    },
+    {
+      "path": "../mc-orchestration/reference.md",
+      "exists": true
+    },
+    {
+      "path": "../mc-progressions/reference.md",
+      "exists": true
+    },
+    {
+      "path": "reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

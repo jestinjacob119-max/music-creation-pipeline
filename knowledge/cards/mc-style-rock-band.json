@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "mc-style-rock-band",
+  "stage": "arrangement",
+  "styles": [
+    "rock"
+  ],
+  "disposition": "REFERENCE_INTEGRATED",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-rock-band/SKILL.md",
+    "sha256": "2098fbbb76ad257e4faba119f9060cbab64a83ab48df2a8aa0b59c8c89c9bcad",
+    "revision": "sha256:2098fbbb76ad257e4faba119f9060cbab64a83ab48df2a8aa0b59c8c89c9bcad",
+    "line_start": 46,
+    "line_end": 57
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Fix the band roster, live-playability assumptions, hook owner and riff type."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Write an original riff and assign available parts without inventing extra live performers.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "../mc-counterpoint/reference.md",
+      "exists": true
+    },
+    {
+      "path": "../mc-harmony/reference.md",
+      "exists": true
+    },
+    {
+      "path": "reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

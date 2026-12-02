@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "mc-rhythm-groove",
+  "stage": "performance",
+  "styles": [
+    "general"
+  ],
+  "disposition": "REFERENCE_INTEGRATED",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-groove/SKILL.md",
+    "sha256": "3ea0782c76b996f6d5fc002398f95ba5a0d45ff81abe790bffb0bf8bc876569a",
+    "revision": "sha256:3ea0782c76b996f6d5fc002398f95ba5a0d45ff81abe790bffb0bf8bc876569a",
+    "line_start": 41,
+    "line_end": 51
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Treat BPM, perceived beat, on/offbeat orientation, bounce and melody/backbeat relation separately."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Build two different feels at one BPM using tool-computed event timing.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "../mc-rhythm-section/reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

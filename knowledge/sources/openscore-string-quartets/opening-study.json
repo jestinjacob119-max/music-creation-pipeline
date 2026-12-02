@@ -1,0 +1,724 @@
+{
+  "title": "String Quartet No.1, Op.18 No.1",
+  "composers": [
+    "Ludwig van Beethoven"
+  ],
+  "parts": [
+    {
+      "id": "P1",
+      "measures": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "notes": [
+        {
+          "pitch": 65,
+          "duration_quarters": 1.0,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 64,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 1.0,
+          "measure": "2",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 1.0,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 64,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 62,
+          "duration_quarters": 1.0,
+          "measure": "4",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 77,
+          "duration_quarters": 1.0,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 77,
+          "duration_quarters": 0.5,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 79,
+          "duration_quarters": 0.25,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 77,
+          "duration_quarters": 0.25,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 76,
+          "duration_quarters": 0.5,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 77,
+          "duration_quarters": 0.5,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 79,
+          "duration_quarters": 2.0,
+          "measure": "6",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 70,
+          "duration_quarters": 1.0,
+          "measure": "6",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 69,
+          "duration_quarters": 2.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 74,
+          "duration_quarters": 0.75,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 70,
+          "duration_quarters": 0.25,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 69,
+          "duration_quarters": 2.0,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 1.0,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "measures": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "notes": [
+        {
+          "pitch": 65,
+          "duration_quarters": 1.0,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 64,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 1.0,
+          "measure": "2",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 1.0,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 64,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 62,
+          "duration_quarters": 1.0,
+          "measure": "4",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 70,
+          "duration_quarters": 3.0,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 70,
+          "duration_quarters": 2.0,
+          "measure": "6",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 1.0,
+          "measure": "6",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 2.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 70,
+          "duration_quarters": 0.75,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 67,
+          "duration_quarters": 0.25,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 65,
+          "duration_quarters": 2.0,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 64,
+          "duration_quarters": 1.0,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "measures": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "notes": [
+        {
+          "pitch": 53,
+          "duration_quarters": 1.0,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 55,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 52,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 48,
+          "duration_quarters": 1.0,
+          "measure": "2",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 1.0,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 55,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 52,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 50,
+          "duration_quarters": 1.0,
+          "measure": "4",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 62,
+          "duration_quarters": 3.0,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 3.0,
+          "measure": "6",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 1.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 62,
+          "duration_quarters": 1.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 55,
+          "duration_quarters": 1.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 0.5,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 59,
+          "duration_quarters": 0.5,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 0.5,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 59,
+          "duration_quarters": 0.5,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 60,
+          "duration_quarters": 1.0,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "measures": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "notes": [
+        {
+          "pitch": 53,
+          "duration_quarters": 1.0,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 55,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.25,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 52,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "1",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 48,
+          "duration_quarters": 1.0,
+          "measure": "2",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 1.0,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 55,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.25,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 52,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 0.5,
+          "measure": "3",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 50,
+          "duration_quarters": 1.0,
+          "measure": "4",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 50,
+          "duration_quarters": 3.0,
+          "measure": "5",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 52,
+          "duration_quarters": 3.0,
+          "measure": "6",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 53,
+          "duration_quarters": 1.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 50,
+          "duration_quarters": 1.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 46,
+          "duration_quarters": 1.0,
+          "measure": "7",
+          "voice": "1",
+          "chord": false
+        },
+        {
+          "pitch": 48,
+          "duration_quarters": 3.0,
+          "measure": "8",
+          "voice": "1",
+          "chord": false
+        }
+      ]
+    }
+  ],
+  "evidence_kind": "SCORE_DERIVED_NOT_AUDIO",
+  "limitations": [
+    "Opening measures only; no audio or tempo-performance inference.",
+    "Document order is not onset order across multiple voices; chord flags retained."
+  ]
+}

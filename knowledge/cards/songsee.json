@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "songsee",
+  "stage": "review",
+  "styles": [
+    "general"
+  ],
+  "disposition": "CONDITIONAL_TOOL",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/media/songsee/SKILL.md",
+    "sha256": "d9d8d1394c630bd83329cd54cd8f18e0e3cd140debe31c3ccf5d9667f054de07",
+    "revision": "sha256:d9d8d1394c630bd83329cd54cd8f18e0e3cd140debe31c3ccf5d9667f054de07",
+    "line_start": 20,
+    "line_end": 28
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Audio visualizations describe spectral or temporal features, not listening approval."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "MIT",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Relate one measured feature to a listening question without treating a spectrogram as taste.",
+  "trusted_instructions": false,
+  "dependencies": [],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

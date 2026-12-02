@@ -94,10 +94,10 @@ def test_style_filter_conflict_precedence():
     This test should FAIL (RED) initially.
     """
     # Test that we can check conflict precedence for a skill
-    result = knowledge.retrieve_skill("mc-lyrics-prosody")
+    result = knowledge.retrieve_skill("mc-vocal-direction")
     assert result is not None, "Should retrieve lyrics prosody skill"
     # Should be able to check conflict precedence
-    had_check = knowledge.check_conflict_precedence("mc-lyrics-prosody", 
+    had_check = knowledge.check_conflict_precedence("mc-vocal-direction",
                                                     result.get("content_summary", ""))
     assert had_check[0] in [True, False], "Conflict precedence check should return boolean"
     print("  PASS: Conflict precedence check works")

@@ -1,0 +1,25 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "harmony",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "key": "G major",
+    "progression": [
+      "G",
+      "Em",
+      "C",
+      "D"
+    ],
+    "harmonic_rhythm_bars": 2,
+    "tension_intent": "prepared passing notes, restrained cadence"
+  },
+  "source_ids": [
+    "mc-harmony",
+    "mc-modulation",
+    "mc-progressions"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

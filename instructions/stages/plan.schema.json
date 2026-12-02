@@ -1,0 +1,105 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "brief_ref",
+    "status",
+    "choices",
+    "source_ids",
+    "limitations"
+  ],
+  "properties": {
+    "stage": {
+      "const": "plan"
+    },
+    "brief_ref": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "NEEDS_INPUT",
+        "UNSUPPORTED"
+      ]
+    },
+    "choices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sections",
+        "high_point",
+        "ending_intent"
+      ],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "bars",
+              "function"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "bars": {
+                "type": "integer"
+              },
+              "function": {
+                "type": "string",
+                "maxLength": 10000
+              }
+            }
+          }
+        },
+        "high_point": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "section",
+            "means"
+          ],
+          "properties": {
+            "section": {
+              "type": "string",
+              "maxLength": 10000
+            },
+            "means": {
+              "type": "string",
+              "maxLength": 10000
+            }
+          }
+        },
+        "ending_intent": {
+          "type": "string",
+          "maxLength": 10000
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 10000
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
