@@ -40,4 +40,4 @@ These checks mean source identity, disposition and scoped reference retrieval pa
 - [x] `fish-s2-local-voice`: CONDITIONAL_TOOL; source/hash/registered stage/style retrieval verified.
 - [x] `voicestudio`: CONDITIONAL_TOOL; source/hash/registered stage/style retrieval verified.
 
-Same-model assisted/unassisted rendering remains pending the connected adapter.
+Same-model assisted/unassisted rendering passed for one matched research brief through the actual 9B and renderer. Both 26-second packages have verified hashes, decoded audio and 177-word descriptions. Musical superiority and human audition remain unassessed. See docs/evidence/assisted-unassisted-pair.json.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "count": 37,
-  "status": "SOURCE_AND_RETRIEVAL_VERIFIED_MODEL_COMPARISON_PENDING",
+  "status": "SOURCE_RETRIEVAL_AND_MATCHED_PROBE_VERIFIED_AUDITION_PENDING",
   "styles": [
     "chinese-pop",
     "cinematic",
@@ -734,5 +734,6 @@
       ],
       "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
     }
-  ]
+  ],
+  "matched_probe": "docs/evidence/assisted-unassisted-pair.json"
 }

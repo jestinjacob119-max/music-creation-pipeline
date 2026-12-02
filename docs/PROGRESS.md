@@ -100,3 +100,13 @@ Both workers in `deleg_993b8e19` have returned. Neither handoff is accepted, and
 - Future parallel writers must use isolated worktrees, preserve dirty baselines, and never restore another owner's files from HEAD. The relevant authoring/review skills now state this explicitly.
 
 The whole pipeline remains incomplete. Contracts/state and knowledge/manual are pending repair, not running successfully or accepted. No full-song, exact-lyric, musical audition or rights acceptance is claimed.
+
+## Completion worktree checkpoint: knowledge and actual 9B-to-WAV
+
+- Active linked worktree: `.worktrees/completion`, branch `feature/music-pipeline-completion`.
+- Source/knowledge/manual checkpoint: `53ec288`. Exact 37 source identities and receipts; twelve stage manuals/schemas and thirteen authored examples; one pinned, rights-documented primary score study.
+- New instrumental adapter actually compiled and rendered, then independently decoded real WAV. The local Qwen3.5-9B Q4_K_M path also reached that renderer in an actual integration test.
+- Matched assisted/unassisted experiment: two independently decoded 26-second, 48 kHz stereo, 24-bit WAV packages under `Tests/Qwen9B-Paired-584f227e52/{A,B}`. Same brief, clock, assets, model, seed and candidate/repair budget; both passed on first attempt. Each Description.md contains 177 words. Hashes were read back from exact delivered files. No human preference or quality victory inferred.
+- Whole suite with actual audio and actual served model enabled: **125 passed, 78 subtests passed**, 22.34 seconds. Ordinary fast run deliberately skips two opt-in real-engine tests; it is not the complete integration gate.
+- Running resource: explicitly named `music-pipeline-completion-9b` instance, 8192 context, loopback service started for this task; preserve the Bionic application and stop only task-started model/service after use.
+- Still incomplete: resumable CLI coordinator, singing adapter/verse-chorus and four-minute qualification, four-genre evidence, novelty/feedback/versioning/cleanup and final independent review/handoff.

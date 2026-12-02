@@ -237,5 +237,182 @@
     "output": ".................................................... [ 45%]\n............................... [ 72%]\n...............................                              [100%]\n114 passed, 73 subtests passed in 0.76s",
     "exit_code": 0,
     "error": null
+  },
+  {
+    "label": "note-authored-compiler-tracer-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... FAIL\n\n======================================================================\nFAIL: test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_instrumental.py\", line 12, in test_accepted_bounded_choices_become_a_timed_editable_score\n    from music_pipeline.engines.instrumental import compile_score\nModuleNotFoundError: No module named 'music_pipeline.engines'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_instrumental.py\", line 14, in test_accepted_bounded_choices_become_a_timed_editable_score\n    self.fail('A usable instrumental compiler is missing')\nAssertionError: A usable instrumental compiler is missing\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null,
+    "hint": "Python cannot import 'music_pipeline.engines'. Most often the wrong interpreter is running: activate the project venv (e.g. `source .venv/bin/activate`) or invoke its python directly. Only pip install if the package is genuinely absent from that venv."
+  },
+  {
+    "label": "note-authored-compiler-tracer-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.033s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "untrusted-musical-choice-fields-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... FAIL\n\n======================================================================\nFAIL: test_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_instrumental.py\", line 14, in test_model_choices_with_executable_extra_fields_are_rejected\n    with self.assertRaises(ValueError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 0.031s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "untrusted-musical-choice-fields-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.015s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "locked-tuning-capability-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted) ... FAIL\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\n\n======================================================================\nFAIL: test_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_instrumental.py\", line 14, in test_locked_unsupported_tuning_is_not_silently_reinterpreted\n    with self.assertRaisesRegex(ValueError,'tuning'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 3 tests in 0.013s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "locked-tuning-capability-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.015s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "whole-suite-after-compiler",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "output": ".................................................... [ 44%]\n............................... [ 70%]\n..................................                           [100%]\n117 passed, 73 subtests passed in 0.76s",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "actual-renderer-adapter-tracer-RED",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_real_audio.py -v",
+    "output": "test_actual_instrumental_adapter_produces_a_decoded_wav (test_real_audio.RealAudioTests.test_actual_instrumental_adapter_produces_a_decoded_wav) ... FAIL\n\n======================================================================\nFAIL: test_actual_instrumental_adapter_produces_a_decoded_wav (test_real_audio.RealAudioTests.test_actual_instrumental_adapter_produces_a_decoded_wav)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_real_audio.py\", line 13, in test_actual_instrumental_adapter_produces_a_decoded_wav\n    self.assertTrue(callable(getattr(instrumental,'render_choices',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.047s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "actual-renderer-adapter-tracer-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_real_audio.py -v",
+    "output": "test_actual_instrumental_adapter_produces_a_decoded_wav (test_real_audio.RealAudioTests.test_actual_instrumental_adapter_produces_a_decoded_wav) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 8.888s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "bounded-local-model-parser-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... FAIL\n\n======================================================================\nFAIL: test_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_local_llm.py\", line 10, in test_valid_model_json_is_validated_as_musical_data\n    from music_pipeline.engines.local_llm import parse_choice\nModuleNotFoundError: No module named 'music_pipeline.engines.local_llm'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_local_llm.py\", line 12, in test_valid_model_json_is_validated_as_musical_data\n    self.fail('A usable bounded local-model adapter is missing')\nAssertionError: A usable bounded local-model adapter is missing\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null,
+    "hint": "Python cannot import 'music_pipeline.engines.local_llm'. Most often the wrong interpreter is running: activate the project venv (e.g. `source .venv/bin/activate`) or invoke its python directly. Only pip install if the package is genuinely absent from that venv."
+  },
+  {
+    "label": "bounded-local-model-parser-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.029s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "duplicate-model-json-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value) ... FAIL\ntest_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n======================================================================\nFAIL: test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_local_llm.py\", line 11, in test_duplicate_json_fields_cannot_override_an_earlier_value\n    with self.assertRaises(ValueError):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 0.012s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "duplicate-model-json-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value) ... ok\ntest_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.012s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "loopback-endpoint-boundary-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value) ... ok\ntest_remote_or_credential_bearing_endpoint_is_rejected_before_io (test_local_llm.LocalModelTests.test_remote_or_credential_bearing_endpoint_is_rejected_before_io) ... FAIL\ntest_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n======================================================================\nFAIL: test_remote_or_credential_bearing_endpoint_is_rejected_before_io (test_local_llm.LocalModelTests.test_remote_or_credential_bearing_endpoint_is_rejected_before_io)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_local_llm.py\", line 10, in test_remote_or_credential_bearing_endpoint_is_rejected_before_io\n    self.assertTrue(callable(getattr(local_llm,'validate_endpoint',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 3 tests in 0.012s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "loopback-endpoint-boundary-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value) ... ok\ntest_remote_or_credential_bearing_endpoint_is_rejected_before_io (test_local_llm.LocalModelTests.test_remote_or_credential_bearing_endpoint_is_rejected_before_io) ... ok\ntest_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.012s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "actual-9b-to-wav-tracer-RED",
+    "command": "MUSIC_REAL_AUDIO=1 MUSIC_REAL_MODEL=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_real_audio.py -v",
+    "output": "test_actual_9b_choice_reaches_the_decoded_wav_adapter (test_real_audio.RealAudioTests.test_actual_9b_choice_reaches_the_decoded_wav_adapter) ... FAIL\ntest_actual_instrumental_adapter_produces_a_decoded_wav (test_real_audio.RealAudioTests.test_actual_instrumental_adapter_produces_a_decoded_wav) ... ok\n\n======================================================================\nFAIL: test_actual_9b_choice_reaches_the_decoded_wav_adapter (test_real_audio.RealAudioTests.test_actual_9b_choice_reaches_the_decoded_wav_adapter)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_real_audio.py\", line 14, in test_actual_9b_choice_reaches_the_decoded_wav_adapter\n    self.assertTrue(callable(getattr(local_llm,'request_choice',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 2 tests in 8.943s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "actual-9b-to-wav-tracer-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 MUSIC_REAL_MODEL=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_real_audio.py -v",
+    "output": "test_actual_9b_choice_reaches_the_decoded_wav_adapter (test_real_audio.RealAudioTests.test_actual_9b_choice_reaches_the_decoded_wav_adapter) ... ok\ntest_actual_instrumental_adapter_produces_a_decoded_wav (test_real_audio.RealAudioTests.test_actual_instrumental_adapter_produces_a_decoded_wav) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 24.204s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "immutable-model-wire-evidence-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value) ... ok\ntest_remote_or_credential_bearing_endpoint_is_rejected_before_io (test_local_llm.LocalModelTests.test_remote_or_credential_bearing_endpoint_is_rejected_before_io) ... ok\ntest_repair_cannot_rewrite_the_recorded_first_wire_request (test_local_llm.LocalModelTests.test_repair_cannot_rewrite_the_recorded_first_wire_request) ... FAIL\ntest_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n======================================================================\nFAIL: test_repair_cannot_rewrite_the_recorded_first_wire_request (test_local_llm.LocalModelTests.test_repair_cannot_rewrite_the_recorded_first_wire_request)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_local_llm.py\", line 35, in test_repair_cannot_rewrite_the_recorded_first_wire_request\n    self.assertEqual(report['attempts'][0]['request'],sent[0])\nAssertionError: {'mod[1141 chars]ll}'}, {'role': 'user', 'content': 'Repair onl[1199 chars]}}}}} != {'mod[1141 chars]ll}'}], 'temperature': 0.65, 'seed': 20261202,[989 chars]}}}}}\nDiff is 6920 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 4 tests in 0.569s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "immutable-model-wire-evidence-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_local_llm.py -v",
+    "output": "test_duplicate_json_fields_cannot_override_an_earlier_value (test_local_llm.LocalModelTests.test_duplicate_json_fields_cannot_override_an_earlier_value) ... ok\ntest_remote_or_credential_bearing_endpoint_is_rejected_before_io (test_local_llm.LocalModelTests.test_remote_or_credential_bearing_endpoint_is_rejected_before_io) ... ok\ntest_repair_cannot_rewrite_the_recorded_first_wire_request (test_local_llm.LocalModelTests.test_repair_cannot_rewrite_the_recorded_first_wire_request) ... ok\ntest_valid_model_json_is_validated_as_musical_data (test_local_llm.LocalModelTests.test_valid_model_json_is_validated_as_musical_data) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.537s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "full-suite-before-paired-evidence",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "output": ".................................................... [ 42%]\n.......................... [ 63%]\n..ss.........................................                [100%]\n121 passed, 2 skipped, 78 subtests passed in 1.32s",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "locked-tempo-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_locked_tempo_is_preserved_when_it_fits_the_requested_duration (test_instrumental.InstrumentalTests.test_locked_tempo_is_preserved_when_it_fits_the_requested_duration) ... FAIL\ntest_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\n\n======================================================================\nFAIL: test_locked_tempo_is_preserved_when_it_fits_the_requested_duration (test_instrumental.InstrumentalTests.test_locked_tempo_is_preserved_when_it_fits_the_requested_duration)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_instrumental.py\", line 16, in test_locked_tempo_is_preserved_when_it_fits_the_requested_duration\n    self.assertEqual(score['clock']['tempo'][0][1],80)\nAssertionError: 100.0 != 80\n\n----------------------------------------------------------------------\nRan 4 tests in 0.035s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "locked-tempo-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_locked_tempo_is_preserved_when_it_fits_the_requested_duration (test_instrumental.InstrumentalTests.test_locked_tempo_is_preserved_when_it_fits_the_requested_duration) ... ok\ntest_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.016s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "unknown-locked-control-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_locked_tempo_is_preserved_when_it_fits_the_requested_duration (test_instrumental.InstrumentalTests.test_locked_tempo_is_preserved_when_it_fits_the_requested_duration) ... ok\ntest_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\ntest_unknown_locked_control_is_reported_instead_of_ignored (test_instrumental.InstrumentalTests.test_unknown_locked_control_is_reported_instead_of_ignored) ... FAIL\n\n======================================================================\nFAIL: test_unknown_locked_control_is_reported_instead_of_ignored (test_instrumental.InstrumentalTests.test_unknown_locked_control_is_reported_instead_of_ignored)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_instrumental.py\", line 14, in test_unknown_locked_control_is_reported_instead_of_ignored\n    with self.assertRaisesRegex(ValueError,'Locked'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "unknown-locked-control-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_instrumental.py -v",
+    "output": "test_accepted_bounded_choices_become_a_timed_editable_score (test_instrumental.InstrumentalTests.test_accepted_bounded_choices_become_a_timed_editable_score) ... ok\ntest_locked_tempo_is_preserved_when_it_fits_the_requested_duration (test_instrumental.InstrumentalTests.test_locked_tempo_is_preserved_when_it_fits_the_requested_duration) ... ok\ntest_locked_unsupported_tuning_is_not_silently_reinterpreted (test_instrumental.InstrumentalTests.test_locked_unsupported_tuning_is_not_silently_reinterpreted) ... ok\ntest_model_choices_with_executable_extra_fields_are_rejected (test_instrumental.InstrumentalTests.test_model_choices_with_executable_extra_fields_are_rejected) ... ok\ntest_unknown_locked_control_is_reported_instead_of_ignored (test_instrumental.InstrumentalTests.test_unknown_locked_control_is_reported_instead_of_ignored) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.017s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "full-suite-before-pair",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "output": ".................................................... [ 41%]\n..............................ss.........................................              [100%]\n123 passed, 2 skipped, 78 subtests passed in 1.41s",
+    "exit_code": 0,
+    "error": null
   }
 ]
