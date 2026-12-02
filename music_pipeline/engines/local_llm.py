@@ -45,7 +45,6 @@ class ModelDecisionError(ValueError):
 def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:1234/v1',
                    model='music-pipeline-completion-9b',seed=20261202,max_repairs=2):
     """Ask only the already served local model for bounded, schema-validated choices."""
-    import hashlib
     import http.client
     import time
     from pathlib import Path
@@ -61,15 +60,6 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
         raise ValueError('Explicit local model identifier required')
     directory=Path(workdir).absolute()
     directory.mkdir(mode=0o700,exist_ok=False)
-    packet=build_context('motif',brief['genre_or_tradition'],max_chars=3600,max_bytes=3600,max_cards=3) if assisted else None
-    sources=packet['source_ids'] if packet else []
-    source_schema={'type':'array','items':{'type':'string','enum':sources},'maxItems':8} if sources else {'type':'array','items':{'type':'string'},'maxItems':0}
-    schema={'type':'object','additionalProperties':False,'required':sorted(CHOICE_FIELDS),
-            'properties':{'title':{'type':'string'},'tempo_hint':{'type':'number','minimum':30,'maximum':240},
-            'motif':{'type':'array','items':{'type':'integer','minimum':60,'maximum':84},'minItems':8,'maxItems':8},
-            'chords':{'type':'array','items':{'type':'string','enum':list(CHORDS)},'minItems':4,'maxItems':8},
-            'rhythm_id':{'type':'string','enum':list(RHYTHMS)},
-            'development':{'type':'string','enum':['fragment','augment','octave_return']},'source_ids':source_schema}}
     system=('Choose an original musical idea for the locked research brief. Return exactly the compact JSON schema, not a stage envelope. '
             'Choose eight MIDI pitches in 60..84, 4..8 supported chord identifiers, a qualified rhythm, development and a short title. '
             'Tools calculate event timing and actual duration; tempo_hint is not a locked tempo. '
@@ -80,9 +70,33 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
         system+=(' Preserve a recognizable idea, plan phrase breathing and deliberate contrast. '
                  'Select harmony/groove for the stated direction; purposeful simplicity, quantization, tensions and doubling are valid. '
                  'Keep ranges playable and distinguish interpretation from evidence. Do not copy a known tune.')
-    user={'locked_brief':brief,'allowed_chords':list(CHORDS),'rhythm_patterns':list(RHYTHMS),
-          'reference_data':json.loads(packet['content']) if packet else None}
-    messages=[{'role':'system','content':system},{'role':'user','content':json.dumps(user,ensure_ascii=False)}]
+    # V2 stores this legacy field as an exact derivation, not another user choice.
+    # Keep the frozen brief intact; avoid sending subject/emotion twice on the wire.
+    wire_brief=dict(brief)
+    if wire_brief.get('schema_version')==2:
+        wire_brief.pop('subject_emotional_journey',None)
+    user={'locked_brief':wire_brief,'allowed_chords':list(CHORDS),'rhythm_patterns':list(RHYTHMS),
+          'reference_data':None}
+    def encode_user():
+        return json.dumps(user,ensure_ascii=False,separators=(',',':'))
+    base_bytes=len(system.encode())+len(encode_user().encode())
+    # Omit whole reference cards first. Never trim a locked user field or raise
+    # the conservative prompt cap merely because valid intake is longer.
+    reference_budget=min(3600,max(512,7000-base_bytes+4-512))
+    packet=build_context('motif',brief['genre_or_tradition'],max_chars=reference_budget,
+                         max_bytes=reference_budget,max_cards=3) if assisted else None
+    sources=packet['source_ids'] if packet else []
+    user['reference_data']=json.loads(packet['content']) if packet else None
+    messages=[{'role':'system','content':system},{'role':'user','content':encode_user()}]
+    source_schema={'type':'array','items':{'type':'string','enum':sources},'maxItems':8} if sources else {'type':'array','items':{'type':'string'},'maxItems':0}
+    schema={'type':'object','additionalProperties':False,'required':sorted(CHOICE_FIELDS),
+            'properties':{'title':{'type':'string'},'tempo_hint':{'type':'number','minimum':30,'maximum':240},
+            'motif':{'type':'array','items':{'type':'integer','minimum':60,'maximum':84},'minItems':8,'maxItems':8},
+            'chords':{'type':'array','items':{'type':'string','enum':list(CHORDS)},'minItems':4,'maxItems':8},
+            'rhythm_id':{'type':'string','enum':list(RHYTHMS)},
+            'development':{'type':'string','enum':['fragment','augment','octave_return']},'source_ids':source_schema}}
+    base_messages=list(messages)
+    base_prompt_bytes=sum(len(message['content'].encode()) for message in base_messages)
     attempts=[]
     report={'status':'FAILED','model':model,'endpoint':endpoint,'assisted':assisted,
             'seed':seed,'temperature':.65,'max_tokens':512,'max_repairs':max_repairs,
@@ -102,6 +116,7 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
         started=time.monotonic()
         assert parsed.hostname is not None  # established by the loopback URL validator
         connection=http.client.HTTPConnection(parsed.hostname,parsed.port or 80,timeout=120)
+        content=None
         try:
             connection.request('POST',parsed.path.rstrip('/')+'/chat/completions',json.dumps(payload).encode(),{'Content-Type':'application/json'})
             response=connection.getresponse()
@@ -110,18 +125,34 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
                 raise ValueError('Local inference response rejected: HTTP '+str(response.status)+' '+raw[:500].decode(errors='replace'))
             data=json.loads(raw)
             attempt['response']=data
+            if not isinstance(data,dict):
+                raise ValueError('Local response must be a JSON object')
             if data.get('model')!=model:
                 raise ValueError('Response model differs from explicitly requested model')
-            content=data['choices'][0]['message'].get('content')
+            choices=data.get('choices')
+            if (not isinstance(choices,list) or not choices or not isinstance(choices[0],dict)
+                    or not isinstance(choices[0].get('message'),dict)):
+                raise ValueError('Local response choices/message is malformed')
+            content=choices[0]['message'].get('content')
             choice=parse_choice(content,allowed_source_ids=sources)
             report['choice']=choice
             report['status']='VALIDATED_BOUNDED_CHOICES'
         except (ValueError,KeyError,IndexError,TypeError,OSError,http.client.HTTPException) as error:
             attempt['error']=str(error)
-            if 'response' in attempt:
-                previous=attempt['response'].get('choices',[{}])[0].get('message',{}).get('content')
-                if isinstance(previous,str):messages.append({'role':'assistant','content':previous[:16000]})
-            messages.append({'role':'user','content':'Repair only these validation findings; preserve the locked brief and schema: '+str(error)[:1500]})
+            prefix='Repair only these validation findings; preserve the locked brief and schema: '
+            room=max(0,min(1500,7000-base_prompt_bytes-len(prefix.encode())))
+            feedback=str(error).encode()[:room].decode('utf-8',errors='ignore')
+            repair={'role':'user','content':prefix+feedback}
+            # Keep full failed outputs in receipts, not in an ever-growing prompt.
+            messages=list(base_messages)
+            previous=content
+            include_previous=(isinstance(previous,str) and base_prompt_bytes+
+                              len(previous.encode())+len(repair['content'].encode())<=7000)
+            if include_previous and isinstance(previous,str):
+                messages.append({'role':'assistant','content':previous})
+            messages.append(repair)
+            attempt['repair_context']={'previous_response_included':include_previous,
+                                       'feedback_excerpted':feedback!=str(error)}
         finally:
             connection.close()
             attempt['latency_seconds']=time.monotonic()-started
