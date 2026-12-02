@@ -10,6 +10,8 @@ from .state import load_run
 def main(argv=None):
     parser=argparse.ArgumentParser(description='Offline music research pipeline')
     sub=parser.add_subparsers(dest='command',required=True)
+    listening=sub.add_parser('listening-pack');listening.add_argument('--run',type=Path,required=True);listening.add_argument('--output',type=Path,required=True)
+    adjudicate=sub.add_parser('adjudicate');adjudicate.add_argument('--run',type=Path,required=True);adjudicate.add_argument('--event',type=Path,required=True)
     intake=sub.add_parser('brief');intake.add_argument('--output',type=Path,required=True)
     new=sub.add_parser('new');new.add_argument('--brief',type=Path,required=True)
     new.add_argument('--root',type=Path,default=OUTPUT_ROOT/'Runs')
@@ -30,6 +32,12 @@ def main(argv=None):
     approved=sub.add_parser('approve');approved.add_argument('--run',type=Path,required=True);approved.add_argument('--evidence',type=Path,required=True)
     args=parser.parse_args(argv)
     try:
+        if args.command=='listening-pack':
+            from .listening import prepare_review
+            print(json.dumps(prepare_review(args.run,args.output),indent=2));return 0
+        if args.command=='adjudicate':
+            from .listening import record_review
+            print(json.dumps(record_review(args.run,json.loads(args.event.read_text())),indent=2));return 0
         if args.command=='brief':
             import os
             from .intake import collect_brief

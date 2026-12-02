@@ -96,6 +96,15 @@ All 27 pinned runtime assets and helper identities are checked before native ini
 
 A changed take uses `preview-r2`, etc., while preserving the first take and invalidating its acceptance gates. A lyric revision uses `--lyrics` instead. Do not change frozen user controls to make a failed take pass.
 
+Prepare a local exact-take lyric packet without generating new music:
+
+```sh
+./Start.command listening-pack --run /absolute/path/to/run --output /Users/jestin/Desktop/OutPut/Music-Work/my-listening-review
+./Start.command adjudicate --run /absolute/path/to/run --event /absolute/path/to/actual-listening-declaration.json
+```
+
+The packet keeps the full original lyrics, numbered lines and raw ASR failures. The template contains no reviewer or pre-approved verdicts. The operator supplies only actual listening, bound to the exact audio/lyrics hashes and take. `asr_error` is distinct from `singing_error` and `uncertain`; incomplete lines never count as a complete lyric pass. New version-2 sung releases require complete matching lyric, voice, phrasing and ending declarations before separate final approval. A review is an operator attestation, not authenticated identity or automatic delivery. Revisions invalidate its pointer. Legacy packages use retained qualification hashes rather than rewriting their frozen state.
+
 Only after an actual attributable human review, complete a copy of `configs/approval-template.json` with the review decision and applicable rights status:
 
 ```sh

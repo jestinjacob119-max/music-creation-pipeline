@@ -236,7 +236,7 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
         history=run['evidence'].setdefault('prior_takes',[])
         if len(history)>=99:raise ValueError('Explicit revision budget exhausted')
         history.append(prior)
-        for key in ('active_job','engine_receipt','engine_receipt_sha256','preview','preview_files','last_error','novelty'):
+        for key in ('active_job','engine_receipt','engine_receipt_sha256','preview','preview_files','last_error','novelty','listening_review'):
             run['evidence'].pop(key,None)
         run['evidence']['take_index']=len(history)+1
         if choices is not None:run['evidence']['choice']=choices
@@ -251,6 +251,9 @@ def approve_run(path,approval):
     with _lease(path):
         run=load_run(path)
         if run['state']!='AUDITION_PENDING':raise ValueError('Only the exact pending take can be approved')
+        if run['brief'].get('schema_version') == 2 and run['brief']['instrumental_vs_sung'] != 'instrumental':
+            from .listening import require_lyric_review
+            require_lyric_review(run)
         # Validate the real evidence gates before any final publication.
         detached={key:value for key,value in run.items() if key!='_path'}
         transition(detached,RunState.AUDITION_PENDING,RunState.DELIVERED,approval)
