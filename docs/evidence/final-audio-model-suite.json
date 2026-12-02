@@ -1,0 +1,9 @@
+{
+  "command": "MUSIC_REAL_AUDIO=1 MUSIC_REAL_MODEL=1 ./Test.command",
+  "result": {
+    "output": "........................................................................................................s.................................................                                                [100%]\n153 passed, 1 skipped, 87 subtests passed in 58.70s",
+    "exit_code": 0,
+    "error": null
+  },
+  "native_singing_gate": "Run separately with the task-owned 9B model unloaded to keep memory bounded."
+}

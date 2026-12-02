@@ -1,0 +1,30 @@
+{
+  "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Final-CLI-9B/request-adca69b0cbf54d9eb8d091be5891a1ec/run-bd5f42a5740e/preview",
+  "decoded": true,
+  "finite_samples": true,
+  "duration_seconds": 26.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "codec": "pcm_s24le",
+  "decoded_frames": 1248000,
+  "peak_amplitude": 0.36696040630340576,
+  "rms_amplitude": 0.08597223600104589,
+  "last_50ms_peak": 2.0742416381835938e-05,
+  "description_words": 178,
+  "tags": [
+    "folk",
+    "instrumental",
+    "local generation",
+    "research",
+    "audition pending"
+  ],
+  "files": {
+    "music.wav": "84d1e0f3df93e305112ec9f3b82371d24eae422b4d51dfc6a7f5f3c054fd5e8a",
+    "Description.md": "6e35bd83df82257d8483731f1c0be896460232798475b4332b7ce746a9717ac0",
+    "Tags.md": "e0e4f1bdab5e351e97160b2052126e3a3eea17508eb2f82c44576fb24e707856",
+    "production.json": "918262090e8ca4b724f00ea960f40f407d5201f510da23a74cf176a8ff83e44f"
+  },
+  "bytes": 7488102,
+  "audition_approved": false,
+  "scope": "Actual delivered bytes and diagnostics only; no human listening or genre-quality inference."
+}

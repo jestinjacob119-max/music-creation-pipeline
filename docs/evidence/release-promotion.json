@@ -1,0 +1,29 @@
+{
+  "version": "research-20261202-v1",
+  "candidate": "/Users/jestin/Desktop/OutPut/Music-Work/Versions/research-20261202-v1",
+  "component_count": 218,
+  "digest": "a9fc90513d04d5c293c3069f4888e7202d6851cf08740c6205a7d7e96d71cd15",
+  "gate": {
+    "output": "s.......s.............................................................................................sss.................................................                                                [100%]\n149 passed, 5 skipped, 87 subtests passed in 2.80s",
+    "exit_code": 0,
+    "error": null
+  },
+  "active_readback": {
+    "digest": "a9fc90513d04d5c293c3069f4888e7202d6851cf08740c6205a7d7e96d71cd15",
+    "gate_report": {
+      "candidate_digest": "a9fc90513d04d5c293c3069f4888e7202d6851cf08740c6205a7d7e96d71cd15",
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+      "output": "s.......s.............................................................................................sss.................................................                                                [100%]\n149 passed, 5 skipped, 87 subtests passed in 2.80s",
+      "scope": "Exact research-code/data snapshot fast regressions; separate full model/audio/native evidence retained. No artistic-improvement claim.",
+      "test_exit_code": 0
+    },
+    "musical_improvement_established": false,
+    "version": "research-20261202-v1"
+  },
+  "root_launch": {
+    "output": "usage: music_pipeline [-h]\n                      {new,resume,status,feedback,cleanup,revise,approve} ...\n\nOffline music research pipeline\n\npositional arguments:\n  {new,resume,status,feedback,cleanup,revise,approve}\n\noptions:\n  -h, --help            show this help message and exit",
+    "exit_code": 0,
+    "error": null
+  },
+  "musical_improvement_established": false
+}

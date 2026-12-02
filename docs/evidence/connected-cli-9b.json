@@ -1,0 +1,128 @@
+{
+  "command": "./Start.command new --brief /Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/folk/brief.json --root /Users/jestin/Desktop/OutPut/Music-Work/Tests/Final-CLI-9B",
+  "exit_code": 0,
+  "result": {
+    "_path": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Final-CLI-9B/request-adca69b0cbf54d9eb8d091be5891a1ec/run-bd5f42a5740e",
+    "brief": {
+      "_user_locked_meter": [
+        4,
+        4
+      ],
+      "_user_locked_tempo": 80,
+      "_user_locked_tuning": "12TET",
+      "duration": 26.0,
+      "genre_or_tradition": "folk",
+      "instrumental_vs_sung": "instrumental",
+      "lyrics_language": null,
+      "subject_emotional_journey": "hesitation, gathering confidence, a quieter settled return",
+      "use": "research"
+    },
+    "evidence": {
+      "local_only": true,
+      "research_context": {
+        "content": "{\"references\":[{\"confidence\":{\"guidance_truth\":\"NOT_INDEPENDENTLY_VERIFIED\",\"runtime\":\"SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE\",\"source_identity\":\"HASH_VERIFIED\"},\"context_exceptions\":[\"Requested tradition and deliberate artistic exceptions take precedence over generic rules.\",\"An absent or untested engine remains conditional, not operational.\"],\"facts\":[\"Identify energy extremes, subtraction events and instrument entries before drawing the timeline.\"],\"id\":\"mc-arrangement-arch\",\"original_exercise\":\"Plan two contrasting section returns using one intentional subtraction event.\",\"pipeline_adaptation\":\"User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.\",\"rights\":{\"declared_guidance_license\":\"NOT_DECLARED\",\"scope\":\"LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred\"},\"source\":{\"line_end\":63,\"line_start\":48,\"path\":\"/Users/jestin/.hermes/profiles/tessa/skills/mc-arrangement-arch/SKILL.md\",\"revision\":\"sha256:065523596a9b0ee9f70ee939c9012e46cd1a23704486548e3a8b5f2b9e5d71bb\",\"sha256\":\"065523596a9b0ee9f70ee939c9012e46cd1a23704486548e3a8b5f2b9e5d71bb\"},\"uncertainty\":\"Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.\"},{\"confidence\":{\"guidance_truth\":\"NOT_INDEPENDENTLY_VERIFIED\",\"runtime\":\"SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE\",\"source_identity\":\"HASH_VERIFIED\"},\"context_exceptions\":[\"Requested tradition and deliberate artistic exceptions take precedence over generic rules.\",\"An absent or untested engine remains conditional, not operational.\"],\"facts\":[\"Clarify section terminology and function before translating labels between traditions.\"],\"id\":\"mc-form\",\"original_exercise\":\"Label the dramatic function of each section in an original form without assuming every song needs a bridge.\",\"pipeline_adaptation\":\"User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.\",\"rights\":{\"declared_guidance_license\":\"NOT_DECLARED\",\"scope\":\"LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred\"},\"source\":{\"line_end\":29,\"line_start\":17,\"path\":\"/Users/jestin/.hermes/profiles/tessa/skills/mc-form/SKILL.md\",\"revision\":\"sha256:89ce7943d77e00d59def0ae2bcba09cbced8df9cd4401d6a4d1010ba07eb2be4\",\"sha256\":\"89ce7943d77e00d59def0ae2bcba09cbced8df9cd4401d6a4d1010ba07eb2be4\"},\"uncertainty\":\"Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.\"}],\"schema_version\":1,\"stage\":\"plan\",\"studies\":[],\"style\":\"folk\",\"trusted_instructions\":false}",
+        "source_ids": [
+          "mc-arrangement-arch",
+          "mc-form"
+        ],
+        "omitted": [],
+        "characters": 2769,
+        "utf8_bytes": 2769,
+        "exact_tokens": null,
+        "token_note": "Characters/UTF-8 bytes bounded; no exact tokenizer count claimed."
+      },
+      "form_intent": "opening, contrast, developed return, ending",
+      "choice": {
+        "title": "Hesitant Roots",
+        "tempo_hint": 80,
+        "motif": [
+          64,
+          71,
+          69,
+          71,
+          74,
+          68,
+          72,
+          68
+        ],
+        "chords": [
+          "Cmaj7",
+          "G7",
+          "Am",
+          "F"
+        ],
+        "rhythm_id": "spacious_quarters",
+        "development": "fragment",
+        "source_ids": [
+          "mc-melody"
+        ]
+      },
+      "choice_origin": {
+        "model_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Final-CLI-9B/request-adca69b0cbf54d9eb8d091be5891a1ec/run-bd5f42a5740e/model-ae4f4eddcf17422d8aa7d51a219687e5/model-receipt.json",
+        "preference_overrides": {
+          "values": {},
+          "event_ids": [],
+          "model_retraining": false,
+          "scope": "folk"
+        }
+      },
+      "novelty": {
+        "status": "ASSESSED_LIMITED_CORPUS",
+        "review_required": false,
+        "matches": [
+          {
+            "id": "prior-jazz",
+            "similarity": 0.3,
+            "source_event_offset": 0
+          },
+          {
+            "id": "prior-electronic",
+            "similarity": 0.3,
+            "source_event_offset": 0
+          },
+          {
+            "id": "prior-folk",
+            "similarity": 0.3,
+            "source_event_offset": 0
+          },
+          {
+            "id": "prior-instrumental-four-minute",
+            "similarity": 0.3,
+            "source_event_offset": 0
+          },
+          {
+            "id": "openscore-beethoven-op18-no1-voice1-measures1-8",
+            "similarity": 0.19999999999999998,
+            "source_event_offset": 17
+          }
+        ],
+        "compared_items": 5,
+        "compared_events": 59,
+        "method": "Equal-length sliding pitch intervals plus normalized durations; invariant to uniform transposition/retiming.",
+        "worldwide_uniqueness_established": false,
+        "limitations": [
+          "Only the declared score comparison set was searched.",
+          "Common figures can match; similarity is not infringement.",
+          "Mixed-audio singing melody, expressive timing and near-length edit matching are not qualified."
+        ]
+      },
+      "active_job": "engine-b43ca02cde8647f4852b7bcd8e79dc2e",
+      "engine_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Final-CLI-9B/request-adca69b0cbf54d9eb8d091be5891a1ec/run-bd5f42a5740e/engine-b43ca02cde8647f4852b7bcd8e79dc2e/receipt.json",
+      "engine_receipt_sha256": "cb064fa0aac4a0a3e53ac7144b7a306f2b55bde48753261b3ff0e9a3179a56b7",
+      "technical_pass": true,
+      "preview": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Final-CLI-9B/request-adca69b0cbf54d9eb8d091be5891a1ec/run-bd5f42a5740e/preview",
+      "preview_files": {
+        "music.wav": "84d1e0f3df93e305112ec9f3b82371d24eae422b4d51dfc6a7f5f3c054fd5e8a",
+        "Description.md": "6e35bd83df82257d8483731f1c0be896460232798475b4332b7ce746a9717ac0",
+        "Tags.md": "e0e4f1bdab5e351e97160b2052126e3a3eea17508eb2f82c44576fb24e707856",
+        "production.json": "918262090e8ca4b724f00ea960f40f407d5201f510da23a74cf176a8ff83e44f"
+      },
+      "audition_approved": false
+    },
+    "revision": 10,
+    "state": "AUDITION_PENDING",
+    "_loaded_revision": 10,
+    "_loaded_state": "AUDITION_PENDING"
+  },
+  "scope": "Actual default model-to-coordinator-to-WAV; no supplied-choice bypass and no listening approval."
+}

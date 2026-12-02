@@ -72,6 +72,23 @@ def load_inventory():
     return inventory
 
 
+def _source_bytes(entry,*,project_root=None):
+    """Read reviewed source bytes, independent of later installed-skill edits."""
+    from .versions import _read
+    root=Path(project_root) if project_root is not None else Path(__file__).resolve().parents[1]
+    snapshot=entry.get('source_snapshot')
+    if snapshot is not None:
+        import re
+        name=entry.get('name')
+        if not isinstance(name,str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,99}',name):raise ValueError('Invalid pinned source identity')
+        if snapshot!='knowledge/sources/installed-skills/'+name+'.md':raise ValueError('Invalid pinned source snapshot path')
+        path=root/snapshot
+    else:path=Path(entry['source_path'])
+    raw=_read(path)
+    if hashlib.sha256(raw).hexdigest()!=entry['source_sha256']:raise ValueError('Pinned source hash changed')
+    return raw
+
+
 # Validate a card has required fields
 def validate_card(card_data):
     """Validate meaningful source receipts, not the presence of field labels."""
@@ -96,14 +113,14 @@ def validate_card(card_data):
         errors.append('pinned source revision')
     if not errors:
         try:
-            raw = Path(source['path']).read_bytes()
+            raw = _source_bytes(entry)
             if hashlib.sha256(raw).hexdigest() != source['sha256']:
                 errors.append('source hash changed')
             start, end = source.get('line_start'), source.get('line_end')
             if type(start) is not int or type(end) is not int or not 1 <= start <= end <= len(raw.decode('utf-8').splitlines()):
                 errors.append('source line range')
-        except (OSError, UnicodeError):
-            errors.append('source unavailable')
+        except (OSError, UnicodeError, ValueError):
+            errors.append('pinned source unavailable or changed')
     for key in ('facts', 'context_exceptions', 'styles'):
         value = data[key]
         if not isinstance(value, list) or not value or not all(isinstance(item, str) and item.strip() for item in value):

@@ -4,7 +4,7 @@ Plan: docs/IMPLEMENTATION-PLAN.md. Design: docs/DESIGN.md. User approved on Dece
 
 ## Current completion state
 
-The overall pipeline is NOT complete. Local instrumental and narrow sung-vocal feasibility are demonstrated, and the delivery slice passes 28 targeted regressions. Returned contracts/state and knowledge/manual work is rejected pending repair. See the latest review section before continuing; do not report the whole scope finished.
+The overall scope is NOT fully accepted. The rejected contracts/state and knowledge returns were repaired in the completion worktree. Local instrumental, actual default 9B-to-WAV, verse/chorus singing, resumable/revision/approval mechanics and lifecycle tests now execute. Current parent audio/model suite: 151 passed, 1 deliberately skipped native-singing test, 87 subtests. The separate real native-singing integration passed in 100.469 seconds. Long sung lyric fidelity remains UNMET; no actual human audition approval exists. Whole-project independent review is pending. See the latest checkpoint, not historical rejected handoffs, for current state.
 
 - Approved exact output root: /Users/jestin/Desktop/OutPut/Music-Work.
 - Approved exact metadata: UTF-8 plain-text Description.md,170–190words; UTF-8 plain-text Tags.md. No appended.txt.
@@ -110,3 +110,20 @@ The whole pipeline remains incomplete. Contracts/state and knowledge/manual are 
 - Whole suite with actual audio and actual served model enabled: **125 passed, 78 subtests passed**, 22.34 seconds. Ordinary fast run deliberately skips two opt-in real-engine tests; it is not the complete integration gate.
 - Running resource: explicitly named `music-pipeline-completion-9b` instance, 8192 context, loopback service started for this task; preserve the Bionic application and stop only task-started model/service after use.
 - Still incomplete: resumable CLI coordinator, singing adapter/verse-chorus and four-minute qualification, four-genre evidence, novelty/feedback/versioning/cleanup and final independent review/handoff.
+
+## Completion checkpoint, December 2, 2026, 17:30 IST onward
+
+- `Start.command` and `Test.command` were exercised. The version-aware launcher really executed fixture A, promoted B, rolled back to A, and refused a modified staged component. No default model/provider or unrelated profile changed.
+- Actual default `Start.command new`, with no supplied-choice bypass, called the existing 9B model, compiled and rendered a 26-second WAV, and returned AUDITION_PENDING. Source/run/output identities are in `docs/evidence/connected-cli-9b.json`; exact target checks are in `connected-cli-target-verification.json`.
+- The new default comparison set contains four retained authored choices and one rights-documented OpenScore passage. Its finite scope is explicit; worldwide uniqueness is never established.
+- The exact-target collector independently decoded all nine selected qualification WAV packages and verified their hashes, finite samples, rate/channels/duration and 177–180-word plain-text metadata. This includes both four-minute singing attempts, not just the better one. The retained first take has 10 ASR word edits; the repair has 90. The native verse/chorus fixture had zero ASR edits in 55 supplied words.
+- Ruling: the declared long-song repair budget is exhausted. Preserve the first take and the rejected repair, leave long-form lyric adherence unmet, and do not substitute spoken TTS or claim listening approval. Cost: full-song lyric accuracy remains unresolved rather than hidden behind more random generations.
+- Targeted revision actually produced a different second WAV while preserving the original and frozen brief. Approval mechanics were tested only with explicitly synthetic unit fixtures; no real qualification output is human approved.
+- All owned test model/server resources were returned to their previously stopped state. The last shell probe's exit 1 is from `lsof` finding no listener, not a failed model unload or server stop.
+- The final whole-project reviewer is read-only and runs no heavy models. Important findings must be reproduced and fixed RED/GREEN before the research handoff is finalized. No whole-scope completion claim is authorized by a passing test count.
+
+## Research handoff checkpoint, December 2, 2026, evening
+
+The working adapters/coordinator, bounded 9B route, source snapshots, revision/approval and maintenance primitives are exercised. Root Start.command and Test.command run. The final audio/model suite passed 153 tests with one deliberate native-singing skip and 87 subtests; the separate native-singing run passed its technical test in 98.71 seconds, exercising the remaining test. Its repeated 60-second singing take had four ASR word edits. The original retained 60-second qualification had zero edits; exact lyric repeatability is therefore not claimed. Long-form first/repair counts remain 10/90 and that repair budget is exhausted.
+
+The final independent reviewer reported no modifications; parent verification still found and fixed missing final-package resume verification and undeclared snapshot inputs. Parent snapshot migration also isolates old releases from concurrent live skill changes. See final regression evidence. The original requirement for complete musical-quality acceptance remains unmet, rather than being relabelled satisfied by 154 exercised tests.

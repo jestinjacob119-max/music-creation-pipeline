@@ -1,0 +1,11 @@
+{
+  "command": "MUSIC_REAL_SINGING=1 ./Test.command tests/test_real_singing.py -s",
+  "process_session": "proc_aedc9c0d4fed",
+  "exit_code": 0,
+  "observed_test_output": "1 passed in 98.71s (0:01:38)",
+  "receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Singing-a0ea714a35/job/receipt.json",
+  "receipt_sha256": "e98061d15e2c18d6c292ed4da0f9da2d2f550593d907275809ced84eb93ce3dd",
+  "lyric_fidelity": "ASR_MISMATCH_REQUIRES_REPAIR",
+  "asr_word_edits": 4,
+  "scope": "Actual native singing integration, separate from the audio/model test run; no listener or exact-note acceptance."
+}

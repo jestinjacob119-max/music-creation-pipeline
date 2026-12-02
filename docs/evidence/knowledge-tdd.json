@@ -414,5 +414,62 @@
     "output": ".................................................... [ 41%]\n..............................ss.........................................              [100%]\n123 passed, 2 skipped, 78 subtests passed in 1.41s",
     "exit_code": 0,
     "error": null
+  },
+  {
+    "label": "singing-request-contract-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... FAIL\n\n======================================================================\nFAIL: test_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_singing.py\", line 12, in test_request_preserves_original_lyrics_and_discloses_approximate_control\n    from music_pipeline.engines.singing import build_singing_request\nModuleNotFoundError: No module named 'music_pipeline.engines.singing'\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_singing.py\", line 14, in test_request_preserves_original_lyrics_and_discloses_approximate_control\n    self.fail('A usable singing adapter contract is missing')\nAssertionError: A usable singing adapter contract is missing\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null,
+    "hint": "Python cannot import 'music_pipeline.engines.singing'. Most often the wrong interpreter is running: activate the project venv (e.g. `source .venv/bin/activate`) or invoke its python directly. Only pip install if the package is genuinely absent from that venv."
+  },
+  {
+    "label": "singing-request-contract-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.034s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "exact-singing-control-capability-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... ok\ntest_unavailable_exact_note_control_is_not_a_tts_fallback (test_singing.SingingContractTests.test_unavailable_exact_note_control_is_not_a_tts_fallback) ... FAIL\n\n======================================================================\nFAIL: test_unavailable_exact_note_control_is_not_a_tts_fallback (test_singing.SingingContractTests.test_unavailable_exact_note_control_is_not_a_tts_fallback)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_singing.py\", line 13, in test_unavailable_exact_note_control_is_not_a_tts_fallback\n    with self.assertRaisesRegex(ValueError,'alignment'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 2 tests in 0.013s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "exact-singing-control-capability-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... ok\ntest_unavailable_exact_note_control_is_not_a_tts_fallback (test_singing.SingingContractTests.test_unavailable_exact_note_control_is_not_a_tts_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.013s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "pinned-singing-assets-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_missing_or_modified_runtime_asset_fails_without_a_download (test_singing.SingingContractTests.test_missing_or_modified_runtime_asset_fails_without_a_download) ... FAIL\ntest_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... ok\ntest_unavailable_exact_note_control_is_not_a_tts_fallback (test_singing.SingingContractTests.test_unavailable_exact_note_control_is_not_a_tts_fallback) ... ok\n\n======================================================================\nFAIL: test_missing_or_modified_runtime_asset_fails_without_a_download (test_singing.SingingContractTests.test_missing_or_modified_runtime_asset_fails_without_a_download)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_singing.py\", line 14, in test_missing_or_modified_runtime_asset_fails_without_a_download\n    self.assertTrue(callable(getattr(singing,'verify_asset',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 3 tests in 0.016s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "pinned-singing-assets-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_missing_or_modified_runtime_asset_fails_without_a_download (test_singing.SingingContractTests.test_missing_or_modified_runtime_asset_fails_without_a_download) ... ok\ntest_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... ok\ntest_unavailable_exact_note_control_is_not_a_tts_fallback (test_singing.SingingContractTests.test_unavailable_exact_note_control_is_not_a_tts_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.017s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  {
+    "label": "real-singing-adapter-RED",
+    "command": "MUSIC_REAL_SINGING=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_real_singing.py -v",
+    "output": "test_original_verse_and_chorus_reach_an_independently_decoded_wav (test_real_singing.RealSingingTests.test_original_verse_and_chorus_reach_an_independently_decoded_wav) ... FAIL\n\n======================================================================\nFAIL: test_original_verse_and_chorus_reach_an_independently_decoded_wav (test_real_singing.RealSingingTests.test_original_verse_and_chorus_reach_an_independently_decoded_wav)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_real_singing.py\", line 11, in test_original_verse_and_chorus_reach_an_independently_decoded_wav\n    self.assertTrue(callable(getattr(singing,'render_singing',None)), 'A usable singing render adapter is missing')\nAssertionError: False is not true : A usable singing render adapter is missing\n\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  {
+    "label": "singing-unit-regression-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_singing.py -v",
+    "output": "test_missing_or_modified_runtime_asset_fails_without_a_download (test_singing.SingingContractTests.test_missing_or_modified_runtime_asset_fails_without_a_download) ... ok\ntest_request_preserves_original_lyrics_and_discloses_approximate_control (test_singing.SingingContractTests.test_request_preserves_original_lyrics_and_discloses_approximate_control) ... ok\ntest_unavailable_exact_note_control_is_not_a_tts_fallback (test_singing.SingingContractTests.test_unavailable_exact_note_control_is_not_a_tts_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.040s\n\nOK",
+    "exit_code": 0,
+    "error": null
   }
 ]

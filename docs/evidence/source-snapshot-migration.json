@@ -1,0 +1,199 @@
+{
+  "count": 37,
+  "live_source_updates_reviewed": [
+    {
+      "name": "music-production",
+      "previous_sha256": "c25846beaafc71fbe4a57b980e9c0bca94cea0663715b830f769a60193546331",
+      "reviewed_current_sha256": "b13ed1468492ad127e1664cc8605908d71d4b22571325243ea6ca5ef5bc0f76c",
+      "reason": "Live guidance changed during final verification. Reviewed actual text; preserve the external update rather than reverting it."
+    }
+  ],
+  "scope": "Pinned local text snapshots with original registered identities; no external installed skill was reverted or changed by this migration.",
+  "files": [
+    {
+      "name": "songwriting-and-ai-music",
+      "snapshot": "knowledge/sources/installed-skills/songwriting-and-ai-music.md",
+      "sha256": "41bed5d028d21a18b388f87e9f004f5f195afe3ff8b2df35732c300cc0f9aff9"
+    },
+    {
+      "name": "daw-cli",
+      "snapshot": "knowledge/sources/installed-skills/daw-cli.md",
+      "sha256": "84bfad9f0479e0b191bb94f2e43c3f7e0f600ad94962ac511232e4bd56ecd78b"
+    },
+    {
+      "name": "mc-ai-tell-audit",
+      "snapshot": "knowledge/sources/installed-skills/mc-ai-tell-audit.md",
+      "sha256": "a5de7f5772ee8bdcd2692e82cb25f2392891f010ed11a9b5bd006d37bf20e69f"
+    },
+    {
+      "name": "mc-arrangement-arch",
+      "snapshot": "knowledge/sources/installed-skills/mc-arrangement-arch.md",
+      "sha256": "065523596a9b0ee9f70ee939c9012e46cd1a23704486548e3a8b5f2b9e5d71bb"
+    },
+    {
+      "name": "mc-case-studies",
+      "snapshot": "knowledge/sources/installed-skills/mc-case-studies.md",
+      "sha256": "e98c7a18d139317b89f4d924dcc1ae3dc379fe47a35bb94ec9ec31c14e8575bb"
+    },
+    {
+      "name": "mc-counterpoint",
+      "snapshot": "knowledge/sources/installed-skills/mc-counterpoint.md",
+      "sha256": "54caf1d58d49ae1e49a1d94da142c742f747b23589414ac3be498ea5c04b2de8"
+    },
+    {
+      "name": "mc-development",
+      "snapshot": "knowledge/sources/installed-skills/mc-development.md",
+      "sha256": "76f6b25b32f6a8ae72d0caf9c9f9301291b3986d0d2b8223f98f91a68763b201"
+    },
+    {
+      "name": "mc-form",
+      "snapshot": "knowledge/sources/installed-skills/mc-form.md",
+      "sha256": "89ce7943d77e00d59def0ae2bcba09cbced8df9cd4401d6a4d1010ba07eb2be4"
+    },
+    {
+      "name": "mc-harmony",
+      "snapshot": "knowledge/sources/installed-skills/mc-harmony.md",
+      "sha256": "7af2f0bff5a0b3a6a366c48f68658723fe34c2ba94a54b68ac71f9ae1aeff32d"
+    },
+    {
+      "name": "mc-melody",
+      "snapshot": "knowledge/sources/installed-skills/mc-melody.md",
+      "sha256": "cfa4ec9b32ff17f94b880ded46b1b358c39895844745320ca62f25e8a903617d"
+    },
+    {
+      "name": "mc-mix-intent",
+      "snapshot": "knowledge/sources/installed-skills/mc-mix-intent.md",
+      "sha256": "ebcc3bf4b653b0023965e114eeecb3d0f58ce3ef6e591c6090dbfde67d5543a4"
+    },
+    {
+      "name": "mc-modulation",
+      "snapshot": "knowledge/sources/installed-skills/mc-modulation.md",
+      "sha256": "2112a493b01e5de7fe676148a3e72d56186150f47b5bc3aecf41605dae0154b4"
+    },
+    {
+      "name": "mc-orchestration",
+      "snapshot": "knowledge/sources/installed-skills/mc-orchestration.md",
+      "sha256": "3a01e3e75740ba5c09a6849b375032322715f4f052e36ce113448a5bd9c37835"
+    },
+    {
+      "name": "mc-progressions",
+      "snapshot": "knowledge/sources/installed-skills/mc-progressions.md",
+      "sha256": "9f7dc53fd7001b0eab4dac691f32b309ceba28d9a086e7f11e206faef28f59e0"
+    },
+    {
+      "name": "mc-render-compile",
+      "snapshot": "knowledge/sources/installed-skills/mc-render-compile.md",
+      "sha256": "350a1af8d767b28d9c464087a38874734920f43db25e53523285e5db3690ef61"
+    },
+    {
+      "name": "mc-rhythm-groove",
+      "snapshot": "knowledge/sources/installed-skills/mc-rhythm-groove.md",
+      "sha256": "3ea0782c76b996f6d5fc002398f95ba5a0d45ff81abe790bffb0bf8bc876569a"
+    },
+    {
+      "name": "mc-rhythm-section",
+      "snapshot": "knowledge/sources/installed-skills/mc-rhythm-section.md",
+      "sha256": "beac557eb5125c40c1d6011841ed7b8a68a0c1c1e70edc6a4225c94440aa1c69"
+    },
+    {
+      "name": "mc-sound-design",
+      "snapshot": "knowledge/sources/installed-skills/mc-sound-design.md",
+      "sha256": "e3bbcaa67eaec1bf9d9401034564a0453b06f848d286e342dabaf4428be44dd2"
+    },
+    {
+      "name": "mc-style-chinese-pop",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-chinese-pop.md",
+      "sha256": "ad86345f1f854a911ea977d883ec8c07a796af0829a0283c8ea5dcc447541dde"
+    },
+    {
+      "name": "mc-style-cinematic",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-cinematic.md",
+      "sha256": "755dfb5641710fa125c66b0a9bfcd851546feb9adf16e3d9d6babe23a3fed789"
+    },
+    {
+      "name": "mc-style-citypop-rnb",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-citypop-rnb.md",
+      "sha256": "f2caaf9d95be01b8d300a222c55283d9d308324989df9083d6d02397ff89bf38"
+    },
+    {
+      "name": "mc-style-edm",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-edm.md",
+      "sha256": "8723e71df930b45b34fba377c604fe55bbfe282b188160995646fdce89973d6f"
+    },
+    {
+      "name": "mc-style-hiphop",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-hiphop.md",
+      "sha256": "8976c2b09f0409a4a0e17017d55bcd31b1729f229b45642c6428651fc2fcc3e7"
+    },
+    {
+      "name": "mc-style-jazz",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-jazz.md",
+      "sha256": "f21b848dd4e9d1a373a592322d79b8c8473cbfe0c34bf2f1271c945edf144614"
+    },
+    {
+      "name": "mc-style-jpop",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-jpop.md",
+      "sha256": "f94e15eab2f4bd1e9b5824754586306e9b0fdb24405e16b446698f8a3a32a275"
+    },
+    {
+      "name": "mc-style-latin",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-latin.md",
+      "sha256": "11ca9d38d9bd7a116ca4b9a85083e78ddf4b2d1c65732c1b410e77c1e909f096"
+    },
+    {
+      "name": "mc-style-rock-band",
+      "snapshot": "knowledge/sources/installed-skills/mc-style-rock-band.md",
+      "sha256": "2098fbbb76ad257e4faba119f9060cbab64a83ab48df2a8aa0b59c8c89c9bcad"
+    },
+    {
+      "name": "mc-symbolic-score",
+      "snapshot": "knowledge/sources/installed-skills/mc-symbolic-score.md",
+      "sha256": "2e802aa8e0467be214e10e1843e41f2147a8b4dc06e61c6a58026e46e8f88b0e"
+    },
+    {
+      "name": "mc-texture-layering",
+      "snapshot": "knowledge/sources/installed-skills/mc-texture-layering.md",
+      "sha256": "ba1628d0b724ebf7e28d884af3fea7b9a1195733483c54f96676151f8627e4ef"
+    },
+    {
+      "name": "mc-vocal-direction",
+      "snapshot": "knowledge/sources/installed-skills/mc-vocal-direction.md",
+      "sha256": "68254f6c6c23eceabe8d23850aaf9ace4174c331211a4a5e8ab51fa324056d08"
+    },
+    {
+      "name": "mc-workflow",
+      "snapshot": "knowledge/sources/installed-skills/mc-workflow.md",
+      "sha256": "0cacb929b309b22ed9fc55260faac6c6fb2db4fbf78a93177e19880199ff0ff1"
+    },
+    {
+      "name": "songsee",
+      "snapshot": "knowledge/sources/installed-skills/songsee.md",
+      "sha256": "d9d8d1394c630bd83329cd54cd8f18e0e3cd140debe31c3ccf5d9667f054de07"
+    },
+    {
+      "name": "midi-generation",
+      "snapshot": "knowledge/sources/installed-skills/midi-generation.md",
+      "sha256": "a19c5131bb605e510bcdcbebb28f1442ca42a5cdef9c0b402ad78360948439bd"
+    },
+    {
+      "name": "music-composer",
+      "snapshot": "knowledge/sources/installed-skills/music-composer.md",
+      "sha256": "30992b7b2b6eb33057b7d88e2de4f8f29116e17292d11d9906cc092e766701a1"
+    },
+    {
+      "name": "music-production",
+      "snapshot": "knowledge/sources/installed-skills/music-production.md",
+      "sha256": "b13ed1468492ad127e1664cc8605908d71d4b22571325243ea6ca5ef5bc0f76c"
+    },
+    {
+      "name": "fish-s2-local-voice",
+      "snapshot": "knowledge/sources/installed-skills/fish-s2-local-voice.md",
+      "sha256": "f1f7f298350160d4950fb835e9f4b8b0ae92cc1a94733d5d6ea70c33fae612df"
+    },
+    {
+      "name": "voicestudio",
+      "snapshot": "knowledge/sources/installed-skills/voicestudio.md",
+      "sha256": "619b1c90992d453f23a402f4847d86bcd33eb6621d3182056ef2c9ec34cd0d1e"
+    }
+  ]
+}

@@ -107,9 +107,12 @@ def compile_score(brief, choice):
         if programs is None:track['synth']={'preset':['pluck','trance_pad','sub_bass'][index]}
         score['tracks'].append(track)
     lead,harmony,bass=score['tracks']
+    performance_end=bars*4-4 if genre=='orchestral' and duration>=120 else bars*4
+    if performance_end<bars*4:
+        score['decisions'].append('Reserve the final written bar for the long orchestral samples and reverb to release; total clock and locked tempo remain unchanged.')
     def add(track,on,pitch,length,velocity,phrase):
-        if on>=bars*4:return
-        length=min(length,bars*4-on)
+        if on>=performance_end:return
+        length=min(length,performance_end-on)
         ident=track['id']+'_'+str(len(track['notes']))
         track['notes'].append({'id':ident,'on':on,'duration':length,'pitch':int(pitch),'phrase':phrase})
         track['performance']['notes'][ident]={'velocity':int(velocity),'timing_ms':0,'gate':.9}

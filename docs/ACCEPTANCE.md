@@ -1,0 +1,32 @@
+# Acceptance matrix, December 2, 2026
+
+Overall: WORKING RESEARCH BUILD, NOT FULL-SCOPE MUSICAL ACCEPTANCE.
+
+| Requirement | Result | Evidence / boundary |
+|---|---|---|
+| Actual instrumental WAV, not only score/prompt | PASS | Orchestral, jazz, electronic and folk render paths; nine selected packages independently decoded |
+| Actual sung verse and chorus | PASS, NARROW | English research route; original 60s fixture: zero ASR edits / 55 supplied words; fresh native repeat: four ASR edits, so repeatable exact lyrics are not established |
+| Four-minute instrumental | TECHNICAL PASS | 240.0s delivered WAV; the first tail-release failure was preserved and a real resumed render passed |
+| Four-minute sung audio | TECHNICAL PASS ONLY | Both 240.0s files decode; this is not lyric or musical acceptance |
+| Four-minute exact lyric fidelity | UNMET | First take: 10 ASR edits; bounded repair: 90. Retain the first, reject the repair |
+| Exact supplied-note/syllable singing | UNSUPPORTED | Explicit capability failure; no TTS replacement |
+| All genres, traditions, languages and tunings | PARTIAL | Any declared direction can be captured; only four compiler routes and English approximate singing were exercised |
+| Originality, emotional effect and meaningful musical complexity | NOT ESTABLISHED | Score decisions/development exist, but no genuine human listening feedback or worldwide originality test |
+| Existing expertise integrated | PASS AS REFERENCE | Exact 37-source inventory, bounded cards, pinned local source versions, explicit dispositions; not 37 operational engines |
+| Small-model assistance | PASS, BOUNDED CHOICES | Actual loopback 9B default CLI to verified WAV, plus matched assisted/unassisted experiment. No superiority or arbitrary-note competence claim |
+| Sourced study | PASS, NARROW | Rights-documented OpenScore passage and retained observations; no automatic research daemon |
+| Feedback learning | VERIFIED MECHANISM | Attributable approved genre-scoped values change a compiled score. Synthetic test events excluded by default; no fabricated user feedback |
+| Audience-interest learning | NOT ESTABLISHED | No live audience feed or public engagement measurement was acquired |
+| Novelty screening | LIMITED CORPUS ONLY | Four prior authored choices plus one OpenScore phrase set; transposition/retiming tests. Not worldwide or mixed-vocal originality clearance |
+| Resumable workflow and distinct new requests | PASS | Real CLI resume; independent identical requests get unique owned folders |
+| Targeted revision | PASS | Different second WAV, preserved original bytes and frozen brief; acceptance gates reset |
+| Human acceptance and rights | PENDING FOR REAL OUTPUTS | Explicit approval interface tested with disposable synthetic fixtures only; no real example was self-approved |
+| Complete-package integrity | PASS | Preview and final-file tampering rejected; canonical owned receipt paths checked |
+| Upgrade and rollback | PASS AS ENGINEERING | Launcher executes baseline, candidate and restored baseline; undeclared code/bytecode and altered components rejected. No subjective-improvement claim |
+| Safe cleanup | VERIFIED PRIMITIVE | Real-filesystem dry-run/apply/interruption/staleness tests; automatic manifest issuance and broad cache scavenging are not claimed |
+| Free/local default and private operation | PASS FOR EXECUTED ROUTES | Existing local model/assets reused; no cloud generation, paid fallback, voice clone, public upload or schedule |
+| Exact delivery companions | PASS | music.wav, Description.md (170–190 plain-text words), Tags.md and production.json verified on exact target bytes |
+
+Current complete test inventory was exercised across two memory-bounded runs: audio/model suite 153 passed, 1 native-singing test skipped there, 87 subtests; separate native-singing run 1 passed. That is 154 tests exercised, not a claim that musical requirements all passed.
+
+Research exports remain audition-pending. Commercial rights are not inferred from local availability. Atomic filesystem publication is qualified on this Mac, not claimed cross-platform.

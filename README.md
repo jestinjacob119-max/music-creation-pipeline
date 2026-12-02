@@ -1,0 +1,116 @@
+# Local Music Creation Pipeline
+
+Research release candidate for Jestin's existing Mac. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
+
+## What works, and what does not
+
+- Instrumentals: qualified compiler routes for `orchestral`, `jazz`, `electronic` and `folk`; 12TET, 4/4, 48 kHz stereo. These are limited arrangements using the installed bank or synths, not claims of genre mastery. Other traditions and locked controls fail explicitly rather than being silently approximated.
+- Vocals: an offline English, research-only ACE-Step route generated actual verse/chorus singing. The 60-second fixture had zero ASR word edits across 55 supplied words. Both four-minute WAVs decoded, but exact long-form lyrics failed: 10 edits in the first take, 90 in the repair. Keep the first take; the bounded repair is rejected. ASR and pitched-vocal corroboration are diagnostics, not listening approval.
+- Exact note/syllable-controlled singing, commercial clearance, arbitrary languages/tunings and human-certified musical quality are not qualified. Fish speech is optional and is never a substitute for singing.
+- Context retrieval, validated choices, run resume, targeted revisions, explicit operator approval, attributable preferences, a declared five-item score comparison corpus, version snapshots/rollback and manifest-only cleanup are implemented. Preferences are workflow choices, not model retraining. The comparison set is finite and not a worldwide copyright search.
+- No cloud generation, paid fallback, public upload, voice cloning, provider-default change or scheduled service is performed.
+
+## Entry points
+
+Working checkout:
+
+`/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion`
+
+Run these from that directory. `Start.command` uses a verified active snapshot in `Music-Work/Versions` if one has been explicitly activated; otherwise it uses this checkout. No-argument launch prints help and starts no service.
+
+```sh
+./Start.command --help
+./Test.command
+```
+
+Tests are deliberately offline/fast by default. Real integrations are explicit:
+
+```sh
+MUSIC_REAL_AUDIO=1 ./Test.command
+MUSIC_REAL_AUDIO=1 MUSIC_REAL_MODEL=1 ./Test.command
+MUSIC_REAL_SINGING=1 ./Test.command tests/test_real_singing.py
+```
+
+The model test needs the already installed local model served first. Do not download another one. These exact local CLI commands were exercised; a full GGUF pathname was not accepted as a load key by this installed CLI, so use the actual catalogue key:
+
+```sh
+lms load qwen3.5-9b-uncensored-hauhaucs-aggressive --identifier music-pipeline-completion-9b --context-length 8192 --gpu max --ttl 900 -y
+lms server start --port 1234 --bind 127.0.0.1
+lms ps
+```
+
+Stop only resources started for the task, after the model-dependent phase and before a large singing job:
+
+```sh
+lms unload music-pipeline-completion-9b
+lms server stop
+```
+
+The pipeline itself owns no persistent daemon. No Stop.command is needed for its CLI. Leave unrelated LM Studio models/services alone.
+
+## New instrumental and resume
+
+Use a settled brief, not a genre guessed from the title. Example fixtures are research demonstrations, not an assumed new user commission.
+
+```sh
+./Start.command new --brief configs/example-brief.json --stop-after plan
+./Start.command new --brief configs/example-brief.json
+./Start.command status --run /absolute/path/to/the/returned/run
+./Start.command resume --run /absolute/path/to/the/returned/run
+```
+
+`--choices path.json` accepts an explicitly supplied, validated musical choice instead of calling 9B. Its receipt labels that fact; it is not evidence of a model round-trip. Supplied choices are eight MIDI pitches in 60..84, 4..8 allowed chords, a qualified rhythm identifier, and a development operation. Tools compute timing and pitch spelling. Frozen brief/choices cannot be silently changed on resume.
+
+Every normal run ends at `AUDITION_PENDING`, never automatically at `DELIVERED`. Its review folder contains exact `music.wav`, `Description.md` (170–190 plain-text words), `Tags.md` (plain comma-separated descriptors), and `production.json`. Scores, MIDI, lyrics, source receipts and relevant stems remain available for revision.
+
+## Singing
+
+Set `instrumental_vs_sung` to `sung`, `lyrics_language` to `English` and `use` to `research` in a separate brief. Supply original written lyrics with section labels. The coordinator does not silently invent missing lyrics or use a reference identity.
+
+```sh
+./Start.command new --brief /absolute/path/to/sung-brief.json --lyrics /absolute/path/to/original-lyrics.txt
+```
+
+All 27 pinned runtime assets and helper identities are checked before native initialization. A missing/changed asset fails without acquisition or fallback. Caption/lyrics conditioning is approximate; `lyric_fidelity` and unsupported exact alignment remain in the receipt.
+
+## Targeted revision and listening approval
+
+```sh
+./Start.command revise --run /absolute/path/to/run --choices /absolute/path/to/revised-choice.json --reason 'Replace only the motif after listening feedback'
+./Start.command resume --run /absolute/path/to/run
+```
+
+A changed take uses `preview-r2`, etc., while preserving the first take and invalidating its acceptance gates. A lyric revision uses `--lyrics` instead. Do not change frozen user controls to make a failed take pass.
+
+Only after an actual attributable human review, complete a copy of `configs/approval-template.json` with the review decision and applicable rights status:
+
+```sh
+./Start.command approve --run /absolute/path/to/run --evidence /absolute/path/to/actual-human-approval.json
+```
+
+The template is intentionally not approval. Never fill it with a model judgment, ASR result or invented listener. The operator interface records a declared attestation; it does not independently authenticate a person's identity. Successful approval creates a separate final package and does not overwrite the review copy. A unit test's synthetic approval event is only a contract fixture, not Jestin's listening approval.
+
+## Feedback, comparison and maintenance
+
+```sh
+./Start.command feedback --event /absolute/path/to/attributable-feedback.json
+./Start.command cleanup --run /absolute/path/to/owned-manifest-root
+./Start.command cleanup --run /absolute/path/to/owned-manifest-root --apply
+```
+
+Feedback fields are illustrated in `configs/feedback-template.json`. Only approved, matching-genre, qualified values may affect the next model-generated choice. Test events are excluded by default, and user locks take precedence. No actual human feedback has been invented for qualification.
+
+Cleanup requires a verified ownership manifest, unchanged retained files, no references, inactivity and a matching dry-run plan. Without that manifest, it refuses; it is not a recursive disk cleaner. Shared Hugging Face stores, canonical assets, sources, licenses and revisions are not disposable.
+
+Version primitives live in `music_pipeline.versions`: `stage_version`, `verify_version`, `promote`, `rollback`, `active_root`. Promotion binds a real passing test report to the staged digest. The launcher test actually executes A, B and rolled-back A, and rejects a modified snapshot. Promotion does not establish artistic improvement; compare a preserved baseline and held-out briefs before recommending an upgrade.
+
+## Evidence and operating manual
+
+- `instructions/MANUAL.md`, `instructions/stages/`, `instructions/examples/`: bounded model-agnostic stage instructions and examples.
+- `docs/skill-integration.json`: exact 37-source disposition and runtime caveats, not 37 installed audio engines.
+- `docs/evidence/connected-cli-9b.json`: actual default 9B-to-coordinator result.
+- `docs/evidence/current-audio-model-suite.json`: actual audio/model regression output.
+- `scripts/verify_qualification.py`: independently decode/hash the selected nine qualification packages; it performs no inference or audition.
+- `docs/ACCEPTANCE.md` and `docs/FINAL-REPORT.md`: reconciled acceptance, review, remaining limitations and delivery paths when the final handoff is written.
+
+The canonical renderer config is `~/.music-skill/local-config.json`; the existing libraries are reused. Mac-only atomic publication was qualified on this host. Never infer Windows/Linux support from the use of Python.

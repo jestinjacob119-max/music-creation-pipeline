@@ -1,0 +1,6 @@
+{
+  "command": "MUSIC_REAL_AUDIO=1 MUSIC_REAL_MODEL=1 ./Test.command",
+  "exit_code": 0,
+  "output": "........................................................................................................s...............................................                                                  [100%]\n151 passed, 1 skipped, 87 subtests passed in 82.97s (0:01:22)",
+  "singing_note": "The separate 100.469s original verse/chorus native singing integration ran successfully; its retained source receipt is reported independently."
+}

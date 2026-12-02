@@ -1,0 +1,23 @@
+{
+  "sung": {
+    "run": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2",
+    "receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2/engine-df78297da2f945b1950e2f9cb4fe22c3/receipt.json",
+    "audio": {
+      "duration": 240.0,
+      "sample_rate": 48000,
+      "channels": 2,
+      "codec": "pcm_s16le",
+      "decoded": true,
+      "sha256": "f49f8036aa05faad7269c28598701cea1a276bb5f7ca584b0cf29652cf2aa54f",
+      "bytes": 46080044
+    },
+    "lyric_fidelity": "ASR_MISMATCH_REQUIRES_REPAIR",
+    "word_edit_distance": 10,
+    "audition_approved": false
+  },
+  "instrumental": {
+    "state": "REPAIR_PENDING_REAL_RERENDER",
+    "failed_job": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/runs/run-8458d9354726/engine-e11a4d7f968b4c779da096d27a283425",
+    "reason": "Actual renderer tail_quiet check failed. A final release bar is now authored; requested 240-second clock and 120 BPM remain unchanged."
+  }
+}

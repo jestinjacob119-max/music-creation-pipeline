@@ -1,0 +1,284 @@
+"""Resumable local orchestration; technical readiness never means human approval."""
+from pathlib import Path
+from contextlib import contextmanager
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess
+import uuid
+from .contracts import RunState,validate_brief,create_run,transition,_atomic_persist_run
+from .state import load_run,save_run
+from .knowledge import build_context
+from .delivery import _open_directory,export_piece
+from .engines.instrumental import compile_score,validate_choice,render_choices,CANONICAL_CONFIG
+from .engines.local_llm import request_choice
+
+OUTPUT_ROOT=Path('/Users/jestin/Desktop/OutPut/Music-Work')
+
+
+def _owned(path):
+    path=Path(path).absolute()
+    if '..' in path.parts or not path.is_relative_to(OUTPUT_ROOT) or path==OUTPUT_ROOT:
+        raise ValueError('Run paths must stay inside Music-Work without traversal')
+    return path
+
+
+def _mkdir(path):
+    fd=_open_directory(OUTPUT_ROOT)
+    try:
+        for part in path.relative_to(OUTPUT_ROOT).parts:
+            try:os.mkdir(part,0o700,dir_fd=fd)
+            except FileExistsError:pass
+            child=os.open(part,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW,dir_fd=fd)
+            os.close(fd);fd=child
+    finally:os.close(fd)
+
+
+@contextmanager
+def _lease(path):
+    directory=_open_directory(path)
+    try:
+        try:fd=os.open('.pipeline.lock',os.O_RDWR|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=directory)
+        except FileExistsError:fd=os.open('.pipeline.lock',os.O_RDWR|os.O_NOFOLLOW,dir_fd=directory)
+        try:
+            try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError as exc:raise ValueError('Another coordinator owns this active run') from exc
+            yield
+        finally:os.close(fd)
+    finally:os.close(directory)
+
+
+def metadata_for(brief,receipt):
+    mode=brief['instrumental_vs_sung']
+    route=('Validated bounded musical choices were compiled into an editable score and rendered through the configured sampled or synthesized instruments.'
+        if mode=='instrumental' else 'Original English lyrics conditioned a native local full-audio singing model; exact note alignment is unsupported and automatic word discrepancies remain explicit.')
+    description=DESCRIPTION.format(genre=brief['genre_or_tradition'],mode=mode,duration=receipt['audio']['duration'],rate=receipt['audio']['sample_rate'],route=route)
+    if not 170<=len(description.split())<=190:raise ValueError('Generated description exceeds its explicit word contract')
+    genre=brief['genre_or_tradition']
+    tags=[genre if ',' not in genre else 'genre blend',mode,'local generation','research','audition pending']
+    return description,tags
+
+
+def verify_render(receipt,brief,run_path):
+    wav=Path(receipt['wav']).absolute()
+    if '..' in wav.parts or not wav.is_relative_to(run_path) or wav.is_symlink():
+        raise ValueError('Render receipt points outside its run')
+    fd=_open_directory(wav.parent);os.close(fd)
+    config=json.loads(CANONICAL_CONFIG.read_text())
+    ffmpeg=config['ffmpeg']['path'];ffprobe=str(Path(ffmpeg).with_name('ffprobe'))
+    details=json.loads(subprocess.run([ffprobe,'-v','error','-show_format','-show_streams','-of','json',str(wav)],check=True,capture_output=True,text=True,timeout=60).stdout)
+    audio=[row for row in details['streams'] if row['codec_type']=='audio']
+    if len(audio)!=1 or audio[0]['channels']!=2 or audio[0]['sample_rate']!='48000' or abs(float(details['format']['duration'])-brief['duration'])>.01:
+        raise ValueError('Actual render differs from frozen format/duration')
+    subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],check=True,capture_output=True,timeout=180)
+    if hashlib.sha256(wav.read_bytes()).hexdigest()!=receipt['audio']['sha256']:
+        raise ValueError('Render changed after engine verification')
+    if receipt.get('status')!='TECHNICAL_PASS_AUDITION_PENDING' or receipt['audio'].get('decoded') is not True:
+        raise ValueError('Engine technical evidence is incomplete')
+    return True
+
+
+def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
+    root=_owned(root);_mkdir(root)
+    request_root=root/("request-"+uuid.uuid4().hex)
+    _mkdir(request_root)
+    path=create_run(request_root,validate_brief(brief))
+    return resume(path,stop_after=stop_after,**options)
+
+
+def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,endpoint='http://127.0.0.1:1234/v1',model='music-pipeline-completion-9b'):
+    path=_owned(path)
+    with _lease(path):
+        run=load_run(path);brief=run['brief']
+        if choices is not None:
+            choices=validate_choice(choices)
+            if 'choice' in run['evidence'] and choices!=run['evidence']['choice']:
+                raise ValueError('Frozen choices changed; request an explicit revision')
+        if lyrics is not None and 'lyrics' in run['evidence'] and lyrics!=run['evidence']['lyrics']:
+            raise ValueError('Frozen lyrics changed; request an explicit revision')
+        try:
+            while True:
+                state=RunState[run['state']]
+                if stop_after=='plan' and state==RunState.PLAN:return run
+                if state in {RunState.AUDITION_PENDING,RunState.DELIVERED,RunState.CLEANED}:
+                    if run['evidence'].get('preview_files'):
+                        _verify_preview(path,run['evidence']['preview_files'],take_index=run['evidence'].get('take_index',1))
+                    if state in {RunState.DELIVERED,RunState.CLEANED}:
+                        final=Path(run['evidence'].get('final_package',''))
+                        expected=run['evidence'].get('final_files')
+                        if final.parent!=path or not re.fullmatch(r'delivery-[0-9a-f]{32}',final.name) or not expected:
+                            raise ValueError('Missing canonical final package evidence')
+                        if _preview_hashes(final)!=expected:raise ValueError('Verified final package changed')
+                    return run
+                if state==RunState.BLOCKED:return run
+                if state==RunState.NEEDS_BRIEF:
+                    run=transition(run,state,RunState.CAPABILITY_CHECK,{})
+                elif state==RunState.CAPABILITY_CHECK:
+                    if brief['instrumental_vs_sung']=='instrumental':
+                        probe={'title':'capability probe only','tempo_hint':96,'motif':[60]*8,'chords':['C']*4,'rhythm_id':'spacious_quarters','development':'fragment','source_ids':[]}
+                        compile_score(brief,probe)
+                    else:
+                        from .engines.singing import build_singing_request
+                        build_singing_request(brief,lyrics or run['evidence'].get('lyrics',''))
+                    run=transition(run,state,RunState.RESEARCH,{'local_only':True})
+                elif state==RunState.RESEARCH:
+                    packet=build_context('plan',brief['genre_or_tradition'],max_chars=3600,max_bytes=3600,max_cards=3)
+                    run=transition(run,state,RunState.PLAN,{'research_context':packet})
+                elif state==RunState.PLAN:
+                    run=transition(run,state,RunState.CANDIDATES,{'form_intent':'opening, contrast, developed return, ending'})
+                elif state==RunState.CANDIDATES:
+                    if brief['instrumental_vs_sung']=='instrumental':
+                        if choices is None:
+                            name='model-'+uuid.uuid4().hex
+                            report=request_choice(brief,path/name,assisted=assisted,endpoint=endpoint,model=model)
+                            choices=report['choice'];origin={'model_receipt':str(path/name/'model-receipt.json')}
+                            from .learning import load_history,choose_preferences,apply_preferences
+                            preferences=choose_preferences(brief,load_history(OUTPUT_ROOT/'Feedback'))
+                            choices=apply_preferences(choices,preferences)
+                            origin['preference_overrides']=preferences
+                        else:origin={'source':'explicit supplied validated choices; not a model claim'}
+                        from .novelty import motif_similarity
+                        from .engines.instrumental import RHYTHMS
+                        corpus_file=Path(__file__).resolve().parents[1]/'knowledge/novelty-corpus.json'
+                        collection=json.loads(corpus_file.read_text()) if corpus_file.exists() else []
+                        phrase={'pitches':choices['motif'],'durations':[length for _,length in RHYTHMS[choices['rhythm_id']][1]]}
+                        novelty=motif_similarity(phrase,collection)
+                        run=transition(run,state,RunState.ARRANGE,{'choice':choices,'choice_origin':origin,'novelty':novelty})
+                    else:
+                        words=lyrics or run['evidence'].get('lyrics')
+                        if not words:raise ValueError('Supply the original frozen lyrics')
+                        run=transition(run,state,RunState.ARRANGE,{'lyrics':words,'exact_note_alignment':False})
+                elif state==RunState.ARRANGE:
+                    if brief['instrumental_vs_sung']=='instrumental':compile_score(brief,run['evidence']['choice'])
+                    run=transition(run,state,RunState.RENDER,{})
+                elif state==RunState.RENDER:
+                    name=run['evidence'].get('active_job')
+                    if name is not None and not re.fullmatch(r'engine-[0-9a-f]{32}',name):
+                        raise ValueError('Invalid run-owned engine job identifier')
+                    existing=path/name/'receipt.json' if name else None
+                    if existing is not None and existing.is_file():
+                        receipt=_load_receipt(path,run);verify_render(receipt,brief,path)
+                    else:
+                        name='engine-'+uuid.uuid4().hex
+                        run['evidence']['active_job']=name;save_run(run)
+                        if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name)
+                        else:
+                            from .engines.singing import render_singing
+                            receipt=render_singing(brief,run['evidence']['lyrics'],path/name)
+                    assert isinstance(name,str)
+                    from .versions import _read
+                    receipt_hash=hashlib.sha256(_read(path/name/'receipt.json')).hexdigest()
+                    run=transition(run,state,RunState.TECHNICAL_REVIEW,{'engine_receipt':str(path/name/'receipt.json'),'engine_receipt_sha256':receipt_hash})
+                elif state==RunState.TECHNICAL_REVIEW:
+                    receipt=_load_receipt(path,run)
+                    verify_render(receipt,brief,path)
+                    description,tags=metadata_for(brief,receipt)
+                    preview=path/_preview_name(run['evidence'].get('take_index',1))
+                    if preview.exists():
+                        fd=_open_directory(preview);os.close(fd)
+                        if hashlib.sha256((preview/'music.wav').read_bytes()).hexdigest()!=receipt['audio']['sha256']:
+                            raise ValueError('Existing review package differs; never overwrite it')
+                    else:
+                        export_piece(Path(receipt['wav']),preview,description,tags,
+                            {'tag_vocabulary':tags,'engine_receipt':run['evidence']['engine_receipt'],
+                             'audition_status':'PENDING','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW'},output_root=OUTPUT_ROOT)
+                    files=_preview_hashes(preview)
+                    run=transition(run,state,RunState.AUDITION_PENDING,{'technical_pass':True,'preview':str(preview),'preview_files':files,'audition_approved':False})
+                else:raise ValueError('This run requires an explicit revision or approval action')
+        except Exception as exc:
+            run['evidence']['last_error']={'type':type(exc).__name__,'message':str(exc)}
+            save_run(run)
+            raise
+
+DESCRIPTION='This {genre} {mode} is a local research output created from a frozen musical brief. The supplied intent is recorded beside the editable inputs rather than presented as a listener response. The packaged WAV lasts {duration:.3f} seconds at {rate} samples per second, with two audio channels. {route} The exact output was independently decoded and checked against the requested duration and format. The receipt retains source identity, engine settings, input provenance and limitations needed for inspection. This package is a review copy, not a claim of finished artistic quality. No human approval has been recorded for coherence, memorability, emotional impact, genre authenticity or the ending. Automatic analysis describes measurable properties and can miss musical problems. Reference knowledge supplies contextual guidance, not permission to imitate a recognizable work. No private reference voice was used. The next step is a full listening review against the frozen brief, followed by a targeted revision where necessary. Worldwide originality and public release clearance have not been established.'
+
+def _preview_hashes(path):
+    import stat
+    files={}
+    directory=_open_directory(path)
+    try:
+        if set(os.listdir(directory))!={'music.wav','Description.md','Tags.md','production.json'}:
+            raise ValueError('Review package file set changed')
+        for name in ('music.wav','Description.md','Tags.md','production.json'):
+            fd=os.open(name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=directory)
+            with os.fdopen(fd,'rb') as stream:
+                if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):raise ValueError('Review file is not regular')
+                files[name]=hashlib.file_digest(stream,'sha256').hexdigest()
+    finally:os.close(directory)
+    return files
+
+
+def _preview_name(index):
+    if type(index) is not int or not 1<=index<=100:raise ValueError('Invalid take index')
+    return 'preview' if index==1 else 'preview-r'+str(index)
+
+
+def _verify_preview(run_path,expected,*,take_index=1):
+    if _preview_hashes(run_path/_preview_name(take_index))!=expected:
+        raise ValueError('Research review package changed after verification')
+
+def revise_run(path,*,reason,choices=None,lyrics=None):
+    path=_owned(path)
+    if not isinstance(reason,str) or not 1<=len(reason)<=2000:raise ValueError('A bounded explicit revision reason is required')
+    if choices is None and lyrics is None:raise ValueError('An actual targeted change is required')
+    with _lease(path):
+        run=load_run(path)
+        if run['state']!='AUDITION_PENDING':raise ValueError('Only an audition-pending take may be revised here')
+        if choices is not None:choices=validate_choice(choices);compile_score(run['brief'],choices)
+        if lyrics is not None:
+            from .engines.singing import build_singing_request
+            build_singing_request(run['brief'],lyrics)
+        prior={key:run['evidence'].get(key) for key in ('choice','lyrics','engine_receipt','preview','preview_files')}
+        run=transition(run,RunState.AUDITION_PENDING,RunState.REVISION,{'revision_reason':reason})
+        history=run['evidence'].setdefault('prior_takes',[])
+        if len(history)>=99:raise ValueError('Explicit revision budget exhausted')
+        history.append(prior)
+        for key in ('active_job','engine_receipt','engine_receipt_sha256','preview','preview_files','last_error','novelty'):
+            run['evidence'].pop(key,None)
+        run['evidence']['take_index']=len(history)+1
+        if choices is not None:run['evidence']['choice']=choices
+        if lyrics is not None:run['evidence']['lyrics']=lyrics
+        return transition(run,RunState.REVISION,RunState.ARRANGE,{})
+
+def approve_run(path,approval):
+    path=_owned(path)
+    required={'audition_approved','approval_source','approved_by','brief_adherence_pass','rights_status'}
+    if not isinstance(approval,dict) or set(approval)!=required:
+        raise ValueError('Explicit scoped approval fields are required')
+    with _lease(path):
+        run=load_run(path)
+        if run['state']!='AUDITION_PENDING':raise ValueError('Only the exact pending take can be approved')
+        # Validate the real evidence gates before any final publication.
+        detached={key:value for key,value in run.items() if key!='_path'}
+        transition(detached,RunState.AUDITION_PENDING,RunState.DELIVERED,approval)
+        _verify_preview(path,run['evidence']['preview_files'],take_index=run['evidence'].get('take_index',1))
+        receipt=_load_receipt(path,run)
+        verify_render(receipt,run['brief'],path)
+        description,tags=metadata_for(run['brief'],receipt)
+        description=description.replace('This package is a review copy, not a claim of finished artistic quality.',
+            'This package preserves the reviewed take and its attributable approval without claiming universal artistic quality.')
+        description=description.replace('No human approval has been recorded for coherence, memorability, emotional impact, genre authenticity or the ending.',
+            'Listening approval for this exact take and brief is recorded in the receipt. This scoped judgment is not a universal quality guarantee.')
+        if not 170<=len(description.split())<=190:raise ValueError('Approved metadata exceeds the exact word contract')
+        destination=path/('delivery-'+uuid.uuid4().hex)
+        export_piece(Path(receipt['wav']),destination,description,tags,
+            {'tag_vocabulary':tags,'approval':approval,'engine_receipt':run['evidence']['engine_receipt'],
+             'rights_status':approval['rights_status'],'audition_status':'EXPLICIT_HUMAN_APPROVAL_RECORDED'},output_root=OUTPUT_ROOT)
+        verify_render({**receipt,'wav':str(destination/'music.wav')},run['brief'],path)
+        return transition(run,RunState.AUDITION_PENDING,RunState.DELIVERED,
+                          {**approval,'final_package':str(destination),'final_files':_preview_hashes(destination)})
+
+def _load_receipt(path,run):
+    from .versions import _read
+    name=run['evidence'].get('active_job')
+    if not isinstance(name,str) or not re.fullmatch(r'engine-[0-9a-f]{32}',name):
+        raise ValueError('Invalid canonical engine receipt owner')
+    expected=path/name/'receipt.json'
+    declared=run['evidence'].get('engine_receipt',str(expected))
+    if declared!=str(expected):raise ValueError('Engine receipt path is not canonical for this run')
+    raw=_read(expected)
+    checksum=run['evidence'].get('engine_receipt_sha256')
+    if checksum and hashlib.sha256(raw).hexdigest()!=checksum:raise ValueError('Engine receipt changed after validation')
+    return json.loads(raw)

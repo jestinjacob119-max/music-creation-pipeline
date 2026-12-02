@@ -1,0 +1,58 @@
+"""Local command surface; JSON inputs are data, never executable instructions."""
+import argparse
+import json
+from pathlib import Path
+import sys
+from .coordinator import new_run,resume,OUTPUT_ROOT
+from .state import load_run
+
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(description='Offline music research pipeline')
+    sub=parser.add_subparsers(dest='command',required=True)
+    new=sub.add_parser('new');new.add_argument('--brief',type=Path,required=True)
+    new.add_argument('--root',type=Path,default=OUTPUT_ROOT/'Runs')
+    new.add_argument('--stop-after',choices=['plan','audition'],default='audition')
+    for name in ('resume','status'):
+        cmd=sub.add_parser(name);cmd.add_argument('--run',type=Path,required=True)
+        if name=='resume':cmd.add_argument('--stop-after',choices=['plan','audition'],default='audition')
+    for cmd in (new,sub.choices['resume']):
+        cmd.add_argument('--choices',type=Path)
+        cmd.add_argument('--lyrics',type=Path)
+        cmd.add_argument('--endpoint',default='http://127.0.0.1:1234/v1')
+        cmd.add_argument('--model',default='music-pipeline-completion-9b')
+    feedback=sub.add_parser('feedback');feedback.add_argument('--event',type=Path,required=True)
+    feedback.add_argument('--store',type=Path,default=OUTPUT_ROOT/'Feedback')
+    cleanup=sub.add_parser('cleanup');cleanup.add_argument('--run',type=Path,required=True);cleanup.add_argument('--apply',action='store_true')
+    revised=sub.add_parser('revise');revised.add_argument('--run',type=Path,required=True)
+    revised.add_argument('--choices',type=Path);revised.add_argument('--lyrics',type=Path);revised.add_argument('--reason',required=True)
+    approved=sub.add_parser('approve');approved.add_argument('--run',type=Path,required=True);approved.add_argument('--evidence',type=Path,required=True)
+    args=parser.parse_args(argv)
+    try:
+        if args.command=='approve':
+            from .coordinator import approve_run
+            result=approve_run(args.run,json.loads(args.evidence.read_text()))
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='revise':
+            from .coordinator import revise_run
+            result=revise_run(args.run,reason=args.reason,choices=json.loads(args.choices.read_text()) if args.choices else None,
+                              lyrics=args.lyrics.read_text() if args.lyrics else None)
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='feedback':
+            from .learning import record_feedback
+            result=record_feedback(args.store,json.loads(args.event.read_text()))
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='cleanup':
+            from .cleanup import cleanup_plan,apply_cleanup
+            result=apply_cleanup(cleanup_plan(args.run),dry_run=not args.apply)
+            print(json.dumps(result,indent=2));return 0
+        options={} if args.command=='status' else {
+            'choices':json.loads(args.choices.read_text()) if args.choices else None,
+            'lyrics':args.lyrics.read_text() if args.lyrics else None,
+            'endpoint':args.endpoint,'model':args.model}
+        if args.command=='new':result=new_run(json.loads(args.brief.read_text()),args.root,stop_after=args.stop_after,**options)
+        elif args.command=='resume':result=resume(args.run,stop_after=args.stop_after,**options)
+        else:result=load_run(args.run)
+        print(json.dumps(result,indent=2,ensure_ascii=False));return 0
+    except (ValueError,OSError,RuntimeError) as error:
+        print(json.dumps({'status':'FAILED','error':str(error)}),file=sys.stderr);return 2

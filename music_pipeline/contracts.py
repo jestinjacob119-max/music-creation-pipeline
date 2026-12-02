@@ -387,8 +387,12 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     # This is a no-op if the run root is not set up for persistence in this call;
     # the pattern is documented for callers that need it.
     run_path = run.get("_path", None)
+    run.pop('_loaded_revision', None)
+    run.pop('_loaded_state', None)
     if run_path is not None:
         _atomic_persist_run(Path(run_path), run, expected_revision=last_revision, expected_state=expected_state.name)
+        run['_loaded_revision'] = run['revision']
+        run['_loaded_state'] = run['state']
 
     return run
 

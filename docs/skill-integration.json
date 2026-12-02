@@ -41,7 +41,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/songwriting-and-ai-music.md"
     },
     {
       "name": "daw-cli",
@@ -60,7 +61,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/daw-cli.md"
     },
     {
       "name": "mc-ai-tell-audit",
@@ -79,7 +81,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. No universal numerical artistic threshold or AI-authorship certification is accepted."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. No universal numerical artistic threshold or AI-authorship certification is accepted.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-ai-tell-audit.md"
     },
     {
       "name": "mc-arrangement-arch",
@@ -98,7 +101,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-arrangement-arch.md"
     },
     {
       "name": "mc-case-studies",
@@ -117,7 +121,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-case-studies.md"
     },
     {
       "name": "mc-counterpoint",
@@ -136,7 +141,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-counterpoint.md"
     },
     {
       "name": "mc-development",
@@ -155,7 +161,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-development.md"
     },
     {
       "name": "mc-form",
@@ -174,7 +181,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-form.md"
     },
     {
       "name": "mc-harmony",
@@ -193,7 +201,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-harmony.md"
     },
     {
       "name": "mc-melody",
@@ -212,7 +221,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Climax positions and phrase shapes are contextual, not mandatory fractions of every piece."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Climax positions and phrase shapes are contextual, not mandatory fractions of every piece.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-melody.md"
     },
     {
       "name": "mc-mix-intent",
@@ -231,7 +241,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-mix-intent.md"
     },
     {
       "name": "mc-modulation",
@@ -250,7 +261,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-modulation.md"
     },
     {
       "name": "mc-orchestration",
@@ -270,7 +282,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-orchestration.md"
     },
     {
       "name": "mc-progressions",
@@ -289,7 +302,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-progressions.md"
     },
     {
       "name": "mc-render-compile",
@@ -308,7 +322,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-render-compile.md"
     },
     {
       "name": "mc-rhythm-groove",
@@ -327,7 +342,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-rhythm-groove.md"
     },
     {
       "name": "mc-rhythm-section",
@@ -346,7 +362,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-rhythm-section.md"
     },
     {
       "name": "mc-sound-design",
@@ -366,7 +383,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-sound-design.md"
     },
     {
       "name": "mc-style-chinese-pop",
@@ -385,7 +403,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-chinese-pop.md"
     },
     {
       "name": "mc-style-cinematic",
@@ -405,7 +424,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-cinematic.md"
     },
     {
       "name": "mc-style-citypop-rnb",
@@ -424,7 +444,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-citypop-rnb.md"
     },
     {
       "name": "mc-style-edm",
@@ -443,7 +464,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Fully quantized performance can be intentional; no compulsory off-grid part."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Fully quantized performance can be intentional; no compulsory off-grid part.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-edm.md"
     },
     {
       "name": "mc-style-hiphop",
@@ -462,7 +484,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-hiphop.md"
     },
     {
       "name": "mc-style-jazz",
@@ -481,7 +504,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-jazz.md"
     },
     {
       "name": "mc-style-jpop",
@@ -500,7 +524,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-jpop.md"
     },
     {
       "name": "mc-style-latin",
@@ -519,7 +544,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-latin.md"
     },
     {
       "name": "mc-style-rock-band",
@@ -538,7 +564,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-rock-band.md"
     },
     {
       "name": "mc-symbolic-score",
@@ -557,7 +584,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-symbolic-score.md"
     },
     {
       "name": "mc-texture-layering",
@@ -576,7 +604,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-texture-layering.md"
     },
     {
       "name": "mc-vocal-direction",
@@ -595,7 +624,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-vocal-direction.md"
     },
     {
       "name": "mc-workflow",
@@ -614,7 +644,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not force asymmetric section lengths or a chromatic chord into every tradition."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not force asymmetric section lengths or a chromatic chord into every tradition.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-workflow.md"
     },
     {
       "name": "songsee",
@@ -633,7 +664,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/songsee.md"
     },
     {
       "name": "midi-generation",
@@ -652,7 +684,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not enforce the blanket semitone ban or root/fifth-only bass rule; use the qualified renderer MIDI export without enabling MCP."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not enforce the blanket semitone ban or root/fifth-only bass rule; use the qualified renderer MIDI export without enabling MCP.",
+      "source_snapshot": "knowledge/sources/installed-skills/midi-generation.md"
     },
     {
       "name": "music-composer",
@@ -671,12 +704,13 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/music-composer.md"
     },
     {
       "name": "music-production",
       "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/music-production/SKILL.md",
-      "source_sha256": "c25846beaafc71fbe4a57b980e9c0bca94cea0663715b830f769a60193546331",
+      "source_sha256": "b13ed1468492ad127e1664cc8605908d71d4b22571325243ea6ca5ef5bc0f76c",
       "card": "knowledge/cards/music-production.json",
       "stage": "render",
       "styles": [
@@ -694,7 +728,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/music-production.md"
     },
     {
       "name": "fish-s2-local-voice",
@@ -713,7 +748,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/fish-s2-local-voice.md"
     },
     {
       "name": "voicestudio",
@@ -732,7 +768,8 @@
         "source_hash_integrity",
         "scoped_retrieval"
       ],
-      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws."
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/voicestudio.md"
     }
   ],
   "matched_probe": "docs/evidence/assisted-unassisted-pair.json"
