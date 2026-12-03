@@ -1,4 +1,5 @@
 """Loopback-only model decisions. No model-produced code is executed."""
+import hashlib
 import json
 from typing import Any
 from .instrumental import validate_choice
@@ -97,7 +98,9 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
             'chords':{'type':'array','items':{'type':'string','enum':list(CHORDS)},'minItems':4,'maxItems':8},
             'rhythm_id':{'type':'string','enum':list(RHYTHMS)},
             'development':{'type':'string','enum':['fragment','augment','octave_return']},'source_ids':source_schema}}
-    report={'status':'FAILED','model':model,'endpoint':endpoint,'assisted':assisted,
+    brief_digest=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+    report={'status':'FAILED','stage':'motif','schema_version':1,'brief_sha256':brief_digest,
+            'model':model,'endpoint':endpoint,'assisted':assisted,
             'seed':seed,'temperature':.65,'max_tokens':512,'max_repairs':max_repairs,
             'source_ids_supplied':sources,'packet':packet,
             'limitations':['Bounded choice route, not arbitrary event-score competence.','No subjective quality victory inferred.']}

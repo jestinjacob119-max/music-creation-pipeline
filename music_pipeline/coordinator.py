@@ -102,6 +102,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
     with _lease(path):
         run=load_run(path);brief=run['brief']
         if 'bounded_plan' in run['evidence']:_load_bounded_plan(path,run)
+        if 'motif_receipt_sha256' in run['evidence']:_load_motif(path,run)
         if choices is not None:
             choices=validate_choice(choices)
             if 'choice' in run['evidence'] and choices!=run['evidence']['choice']:
@@ -142,9 +143,8 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                 elif state==RunState.CANDIDATES:
                     if brief['instrumental_vs_sung']=='instrumental':
                         if choices is None:
-                            name='model-'+uuid.uuid4().hex
-                            report=request_choice(brief,path/name,assisted=assisted,endpoint=endpoint,model=model)
-                            choices=report['choice'];origin={'model_receipt':str(path/name/'model-receipt.json')}
+                            report=_ensure_motif(path,run,assisted=assisted,endpoint=endpoint,model=model)
+                            choices=report['choice'];origin={'model_receipt':str(_motif_receipt_path(path,run))}
                             from .learning import load_history,choose_preferences,apply_preferences
                             preferences=choose_preferences(brief,load_history(OUTPUT_ROOT/'Feedback'))
                             choices=apply_preferences(choices,preferences)
@@ -354,3 +354,72 @@ def _ensure_bounded_plan(path,run,*,assisted,endpoint,model):
                            plan_origin_choice_sha256=report['choice_sha256'])
     save_run(run)
     return plan
+
+
+def _motif_receipt_path(path,run):
+    job=run['evidence'].get('motif_job')
+    if not isinstance(job,str) or not re.fullmatch(r'model-[0-9a-f]{32}',job):
+        raise ValueError('Invalid canonical motif receipt owner')
+    return path/job/'model-receipt.json'
+
+
+def _motif_settings(*,assisted,endpoint,model):
+    from .engines.local_llm import validate_endpoint
+    endpoint=validate_endpoint(endpoint)
+    if type(assisted) is not bool or not isinstance(model,str) or not model.strip() or len(model)>128:
+        raise ValueError('Explicit bounded motif settings required')
+    return {'assisted':assisted,'endpoint':endpoint,'model':model,'seed':20261202,'max_repairs':2}
+
+
+def _validate_motif_report(report,run):
+    settings=run['evidence'].get('motif_settings')
+    if (not isinstance(report,dict) or report.get('stage')!='motif' or
+            report.get('status')!='VALIDATED_BOUNDED_CHOICES' or
+            report.get('brief_sha256')!=_data_digest(run['brief'])):
+        raise ValueError('Motif receipt input identity mismatch')
+    if not isinstance(settings,dict) or any(report.get(key)!=value for key,value in settings.items()):
+        raise ValueError('Motif receipt settings mismatch')
+    choice=validate_choice(report.get('choice'),allowed_source_ids=report.get('source_ids_supplied',[]))
+    original=run['evidence'].get('motif_original_choice')
+    if original is not None and choice!=original:
+        raise ValueError('Motif receipt differs from original validated choices')
+    return report
+
+
+def _load_motif(path,run):
+    from .versions import _read
+    raw=_read(_motif_receipt_path(path,run))
+    expected=run['evidence'].get('motif_receipt_sha256')
+    if not expected or hashlib.sha256(raw).hexdigest()!=expected:
+        raise ValueError('Motif receipt changed after validation')
+    return _validate_motif_report(json.loads(raw),run)
+
+
+def _ensure_motif(path,run,*,assisted,endpoint,model):
+    from .versions import _read
+    settings=_motif_settings(assisted=assisted,endpoint=endpoint,model=model)
+    existing='motif_job' in run['evidence']
+    if existing and run['evidence'].get('motif_settings')!=settings:
+        raise ValueError('Motif settings changed; no implicit new job or budget')
+    if 'motif_receipt_sha256' in run['evidence']:return _load_motif(path,run)
+    if not existing:
+        directory=_open_directory(path)
+        try:legacy=any(re.fullmatch(r'model-[0-9a-f]{32}',name) for name in os.listdir(directory))
+        finally:os.close(directory)
+        if legacy:raise ValueError('Legacy unreserved motif jobs require operator review; no automatic reroll')
+        run['evidence'].update(motif_job='model-'+uuid.uuid4().hex,motif_settings=settings)
+        save_run(run)  # durable reservation precedes every possible inference request
+    target=_motif_receipt_path(path,run)
+    if existing:
+        if not target.is_file():
+            raise ValueError('Motif budget interrupted; operator review required, no automatic reroll')
+        report=json.loads(_read(target))
+        if not isinstance(report,dict) or report.get('status')!='VALIDATED_BOUNDED_CHOICES':
+            raise ValueError('Motif budget exhausted; retained failure, no automatic reroll')
+    else:
+        report=request_choice(run['brief'],target.parent,**settings)
+    report=_validate_motif_report(report,run)
+    run['evidence'].update(motif_receipt_sha256=hashlib.sha256(_read(target)).hexdigest(),
+                           motif_original_choice=report['choice'])
+    save_run(run)
+    return report
