@@ -36,4 +36,5 @@ runs/
 .planning/
 /task_plan.md
 /findings.md
-/progress.md!research/unreleased-regional-repair/source-files.zip
+/progress.md
+!research/unreleased-regional-repair/source-files.zip
