@@ -110,8 +110,25 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
                          result_key='choice', success_status='VALIDATED_BOUNDED_CHOICES', report=report)
 
 
+def _write_json_receipt(directory, name, value):
+    """Resolve every directory component no-follow, then write exclusively at fd.
+
+    Re-open for each write: a replaced symlink parent fails closed instead of
+    redirecting retained attempts/receipts outside the requested job directory.
+    """
+    import os
+    from pathlib import Path
+    from ..delivery import _open_directory, _write_at
+    descriptor = _open_directory(Path(directory).absolute())
+    try:
+        _write_at(descriptor, name, json.dumps(value, indent=2, ensure_ascii=False).encode('utf-8'))
+    finally:
+        os.close(descriptor)
+
+
 def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, schema,
-                  schema_name, parse_value, result_key, success_status, report, prompt_limit=7000):
+                  schema_name, parse_value, result_key, success_status, report, prompt_limit=7000,
+                  prompt_reserve=0):
     """Shared loopback transport with fixed attempts and retained raw failures."""
     import http.client
     import time
@@ -121,7 +138,14 @@ def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, sc
     attempts: list[dict[str, Any]]=[]
     report['attempts']=attempts
     parsed=urlsplit(endpoint)
-    for index in range(max_repairs+1):
+    # Opt-in preflight headroom only; legacy callers and the immutable-base
+    # repair algorithm retain their exact budgets and behavior.
+    attempt_budget=max_repairs+1
+    if prompt_reserve and base_prompt_bytes+prompt_reserve>prompt_limit:
+        report['failure']=('Conservative '+str(prompt_limit)+'-byte prompt budget exceeded '
+                           'including '+str(prompt_reserve)+' reserved repair bytes; no silent truncation')
+        attempt_budget=0
+    for index in range(attempt_budget):
         prompt_bytes=sum(len(message['content'].encode()) for message in messages)
         if prompt_bytes>prompt_limit:
             report['failure']='Conservative '+str(prompt_limit)+'-byte prompt budget exceeded; no silent truncation'
@@ -139,6 +163,7 @@ def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, sc
             connection.request('POST',parsed.path.rstrip('/')+'/chat/completions',json.dumps(payload).encode(),{'Content-Type':'application/json'})
             response=connection.getresponse()
             raw=response.read(1_048_577)
+            attempt['response_raw_utf8']=raw.decode('utf-8',errors='replace')
             if len(raw)>1_048_576 or response.status!=200:
                 raise ValueError('Local inference response rejected: HTTP '+str(response.status)+' '+raw[:500].decode(errors='replace'))
             data=json.loads(raw)
@@ -174,9 +199,9 @@ def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, sc
         finally:
             connection.close()
             attempt['latency_seconds']=time.monotonic()-started
-            with (directory/('attempt-'+str(index+1)+'.json')).open('x',encoding='utf-8') as stream:json.dump(attempt,stream,indent=2,ensure_ascii=False)
+            _write_json_receipt(directory, 'attempt-'+str(index+1)+'.json', attempt)
         if report['status']==success_status:break
-    with (directory/'model-receipt.json').open('x',encoding='utf-8') as stream:json.dump(report,stream,indent=2,ensure_ascii=False)
+    _write_json_receipt(directory, 'model-receipt.json', report)
     if report['status']!=success_status:raise ModelDecisionError(report)
     return report
 
