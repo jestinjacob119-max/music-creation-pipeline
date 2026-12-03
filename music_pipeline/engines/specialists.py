@@ -1,6 +1,6 @@
 """Bounded specialist requests over the shared loopback transport, not approval.
 
-This foundation does not integrate controls into the coordinator or score compiler.
+The versioned coordinator separately binds these receipts to compiler consumption.
 Teaching/reference bytes are untrusted data. No model output is executed.
 """
 from __future__ import annotations
@@ -248,7 +248,7 @@ def request_specialist(stage, brief, choice, plan, workdir, *, prior=None,
               'repair_reserve_utf8_bytes': REPAIR_RESERVE,
               'prompt_omissions': omitted,
               'limitations': ['Untrusted bounded machine controls, not listening or rights approval.',
-                              'No coordinator/compiler integration or native model/audio qualification.',
+                              'Adapter receipt alone proves neither compiler consumption nor native model/audio qualification.',
                               'UTF-8 byte budget is not an exact token count; server usage is retained.',
                               'No new vocal generation budget or user acceptance inferred.']}
     return _request_json(directory, endpoint=endpoint, model=model, seed=seed, max_repairs=max_repairs,

@@ -17,6 +17,16 @@ from test_local_model_reliability import local_http_fixture, response
 from test_plan_stage import PLAN, ROOT
 
 
+def legacy_plan_run(brief, root, **options):
+    """Keep historical PLAN reuse assertions on their unmarked legacy semantics."""
+    root.mkdir()
+    path=create_run(root,brief)
+    run=load_run(path)
+    run['evidence']['plan_stage_version']=1
+    save_run(run)
+    return coordinator.resume(path,**options)
+
+
 def test_canonical_identity_survives_key_order_and_persistence():
     with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as tmp:
         path = create_run(Path(tmp), BRIEF)
@@ -41,7 +51,7 @@ def test_section_allocator_revalidates_loaded_weights():
 def test_recovered_receipt_rejects_changed_choice_before_acceptance():
     with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as tmp:
         with local_http_fixture([response(json.dumps(CHOICE)), response(json.dumps(PLAN))]) as (endpoint, sent):
-            run = coordinator.new_run(BRIEF, Path(tmp) / 'runs', stop_after='render', endpoint=endpoint)
+            run = legacy_plan_run(BRIEF, Path(tmp) / 'runs', stop_after='render', endpoint=endpoint)
             path = Path(run['_path'])
             # Simulate interruption after the receipt was written, before controls were persisted.
             for key in ('bounded_plan', 'plan_receipt_sha256', 'plan_origin_choice_sha256'):
@@ -87,7 +97,7 @@ def test_stop_after_plan_has_no_inference_or_plan_job():
 def test_targeted_revision_reuses_relative_plan_without_reclaiming_inference():
     with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as tmp:
         with local_http_fixture([response(json.dumps(CHOICE)), response(json.dumps(PLAN))]) as (endpoint, sent):
-            run = coordinator.new_run(BRIEF, Path(tmp) / 'runs', stop_after='render', endpoint=endpoint)
+            run = legacy_plan_run(BRIEF, Path(tmp) / 'runs', stop_after='render', endpoint=endpoint)
             path = Path(run['_path'])
             original_identity = run['evidence']['plan_origin_choice_sha256']
             # Focus on the documented reuse contract, not a fabricated audio approval.

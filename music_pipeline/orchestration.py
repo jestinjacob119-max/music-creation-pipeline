@@ -28,9 +28,11 @@ def _fit(pitch, limits):
     return pitch
 
 
-def orchestrate(score, *, high_point='return'):
+def orchestrate(score, *, high_point='return', lead_handoff=None):
     """Change actual roles/entry/exit while retaining the accepted clock and pitches' classes."""
     catalogue = load_catalogue()
+    if lead_handoff not in (None,'none','flute_contrast','viola_return'):
+        raise ValueError('Unknown melodic handoff')
     probed = {(r['patch']['bank'], r['patch']['program']) for r in catalogue['presets']
               if r['evidence_status'] == 'representative_raw_render_measured'}
     if high_point not in {s['id'] for s in score['sections']}:
@@ -75,12 +77,16 @@ def orchestrate(score, *, high_point='return'):
 
     for n in original['lead']['notes']:
         p = original['lead']['performance']['notes'][n['id']]
-        if n['phrase'] == 'contrast':
+        if n['phrase'] == 'contrast' and lead_handoff in (None,'flute_contrast'):
             add('flute', n, p)
+        elif n['phrase'] == 'return' and lead_handoff == 'viola_return':
+            add('viola', n, p)
         else:
             add('lead', n, p)
             if n['phrase'] == 'return' and int(n['on']) % 4 == 2:
-                add('flute', n, p, delay=.5, duration=min(1., n['duration']), velocity=p['velocity'] - 12)
+                supporting=copy.deepcopy(n)
+                supporting.pop('melodic_owner',None)
+                add('flute', supporting, p, delay=.5, duration=min(1., n['duration']), velocity=p['velocity'] - 12)
     by_on: dict[float, list[dict[str, Any]]] = {}
     for n in original['harmony']['notes']:
         by_on.setdefault(n['on'], []).append(n)
@@ -104,11 +110,12 @@ def orchestrate(score, *, high_point='return'):
             add('timpani', n, p, duration=.8, velocity=p['velocity'] - 7)
     result['tracks'] = [t for t in tracks.values() if t['notes']]
     for section in result['plan']['sections']:
-        section['leads'] = 'flute' if section['section'] == 'contrast' else 'lead'
+        section['leads'] = ('flute' if section['section']=='contrast' and lead_handoff in (None,'flute_contrast') else
+                            'viola' if section['section']=='return' and lead_handoff=='viola_return' else 'lead')
     result['plan']['high_point']['means'] = 'section velocity plus measured-palette support and accent roles'
     result['decisions'].extend([
         'Deterministic measured-palette orchestration v1, not independent arrangement-model inference.',
-        'Contrast hands the motif to flute and subtracts harp/violin; the return adds middle strings. Horn/timpani accents follow the selected high-point section: ' + high_point + '.',
+        'Melodic handoff: '+str(lead_handoff or 'legacy flute contrast')+'. Conservative octave/range resolution preserves pitch classes; high-point support: '+high_point+'.',
         'Writing ranges are conservative operator choices. Sampler key coverage and raw probes do not establish acoustic realism or articulation fidelity.',
         'All notes checked against exact paired sample key/velocity zones. No crossfade-legato or dynamic-layer claim.',
     ])

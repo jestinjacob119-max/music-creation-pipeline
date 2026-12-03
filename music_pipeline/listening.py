@@ -89,6 +89,9 @@ def _verified_packet(path):
     from .state import load_run
     from .coordinator import _verify_preview, _load_receipt, verify_render
     run = load_run(path)
+    if run['evidence'].get('specialist_workflow_version')==1:
+        from .specialist_workflow import validate_existing
+        validate_existing(run)
     if run['state'] != 'AUDITION_PENDING':
         raise ValueError('Listening review requires the exact audition-pending take')
     packet_run = run
@@ -204,5 +207,7 @@ def _packet(run, receipt):
             'requested_vocal_type': run['brief'].get('vocal_type'),
             'raw_asr': copy.deepcopy(receipt.get('asr')),
             'lines': lines, 'status': 'AWAITING_HUMAN_LISTENING',
+            'machine_review': copy.deepcopy(evidence.get('machine_review')),
+            'machine_checklist': copy.deepcopy(evidence.get('machine_checklist', [])),
             'reviewer': None, 'audition_approved': False,
             'notes': 'Raw transcription errors remain unchanged. Stable omissions are suspicion, not acoustic truth. No listener has approved this packet.'}

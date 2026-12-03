@@ -13,6 +13,7 @@ from typing import TypedDict
 
 class _ProjectionOptions(TypedDict, total=False):
     orchestration: bool
+    controls: dict
 from .contracts import RunState,validate_brief,require_current_brief,duration_matches,create_run,transition
 from .state import load_run,save_run
 from .knowledge import build_context
@@ -97,23 +98,56 @@ def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
     path=create_run(request_root,validate_brief(brief))
     run=load_run(path)
     run['evidence']['plan_stage_version']=1
+    if (brief['instrumental_vs_sung']=='instrumental' and brief['genre_or_tradition'] in {'folk','orchestral','jazz','electronic'}
+            and brief.get('_user_locked_tuning','12TET')=='12TET' and brief.get('_user_locked_meter',[4,4])==[4,4]):
+        run['evidence']['specialist_workflow_version']=1
+        run['evidence']['specialist_mode']='native'
     if brief['instrumental_vs_sung']=='instrumental' and brief['genre_or_tradition']=='orchestral':
         run['evidence']['orchestration_version']=1
     save_run(run)
     return resume(path,stop_after=stop_after,**options)
 
 
-def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,endpoint='http://127.0.0.1:1234/v1',model='music-pipeline-completion-9b'):
+def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,endpoint=None,model=None,seed=None,max_repairs=None):
     if stop_after not in {'plan','render','audition'}:raise ValueError('Unsupported stop_after checkpoint')
     path=_owned(path)
     with _lease(path):
         run=load_run(path);brief=run['brief']
+        from . import specialist_workflow as workflow
+        workflow_marker=run['evidence'].get('specialist_workflow_version')
+        if workflow_marker is not None and (type(workflow_marker) is not int or workflow_marker!=1 or
+                brief['instrumental_vs_sung']!='instrumental' or brief['genre_or_tradition'] not in {'folk','orchestral','jazz','electronic'}):
+            raise ValueError('Unsupported specialist workflow version or route')
+        if workflow_marker is None and any(k in run['evidence'] for k in ('specialist_jobs','specialist_mode','workflow_settings')):
+            raise ValueError('Specialist workflow marker missing from recorded workflow')
+        if workflow_marker==1:
+            mode=run['evidence'].get('specialist_mode')
+            if mode not in {'native','native_revision_explicit_choice','supplied_offline_bypass_native_qualification'}:
+                raise ValueError('Invalid recorded specialist mode')
+            if mode=='supplied_offline_bypass_native_qualification' and run['evidence'].get('specialist_jobs'):
+                raise ValueError('Supplied mode cannot erase reserved model jobs')
+            if choices is not None and not run['evidence'].get('specialist_jobs') and not run['evidence'].get('motif_job') and mode=='native':
+                run['evidence']['specialist_mode']='supplied_offline_bypass_native_qualification'
+                save_run(run)
+            settings=workflow.settings_for(run,assisted=assisted,endpoint=endpoint,model=model,seed=seed,max_repairs=max_repairs)
+            assisted,endpoint,model=(settings[k] for k in ('assisted','endpoint','model'))
+            workflow.validate_existing(run)
+        else:
+            recorded=run['evidence'].get('motif_settings',{})
+            assisted=recorded.get('assisted',True) if assisted is None else assisted
+            endpoint=recorded.get('endpoint',workflow.DEFAULTS['endpoint']) if endpoint is None else endpoint
+            model=recorded.get('model',workflow.DEFAULTS['model']) if model is None else model
+            if recorded and _motif_settings(assisted=assisted,endpoint=endpoint,model=model)!=recorded:
+                raise ValueError('Frozen motif settings changed; no implicit inference')
         marker=run['evidence'].get('orchestration_version')
         if marker is not None and (type(marker) is not int or marker!=1 or brief['genre_or_tradition']!='orchestral' or brief['instrumental_vs_sung']!='instrumental'):
             raise ValueError('Unsupported recorded orchestration version or route')
         projection_options: _ProjectionOptions={'orchestration':True} if marker==1 else {}
-        if 'bounded_plan' in run['evidence']:_load_bounded_plan(path,run)
-        if 'motif_receipt_sha256' in run['evidence']:_load_motif(path,run)
+        if workflow_marker!=1:
+            if 'bounded_plan' in run['evidence']:_load_bounded_plan(path,run)
+            if 'motif_receipt_sha256' in run['evidence']:_load_motif(path,run)
+        if run['evidence'].get('specialist_controls'):
+            projection_options['controls']=run['evidence']['specialist_controls']
         if choices is not None:
             choices=validate_choice(choices)
             if 'choice' in run['evidence'] and choices!=run['evidence']['choice']:
@@ -153,13 +187,23 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     run=transition(run,state,RunState.CANDIDATES,{'form_intent':'opening, contrast, developed return, ending'})
                 elif state==RunState.CANDIDATES:
                     if brief['instrumental_vs_sung']=='instrumental':
+                        if workflow_marker==1 and 'motif' in run['evidence'].get('specialist_jobs',{}) and choices is not None:
+                            original=workflow.ensure(run,'motif')['choice']
+                            if choices!=original:
+                                raise ValueError('Supplied choices cannot replace a reserved model decision')
+                            choices=None  # retain native origin even after receipt-only interruption
                         if choices is None:
+                            if workflow_marker==1 and run['evidence']['specialist_mode']=='supplied_offline_bypass_native_qualification':
+                                raise ValueError('Supplied offline mode requires its explicit choice; no inference')
                             report=_ensure_motif(path,run,assisted=assisted,endpoint=endpoint,model=model)
                             choices=report['choice'];origin={'model_receipt':str(_motif_receipt_path(path,run))}
                             from .learning import load_history,choose_preferences,apply_preferences
                             preferences=choose_preferences(brief,load_history(OUTPUT_ROOT/'Feedback'))
                             choices=apply_preferences(choices,preferences)
                             origin['preference_overrides']=preferences
+                            if workflow_marker==1:
+                                origin['base_choice_sha256']=_data_digest(report['choice'])
+                                origin['effective_choice_sha256']=_data_digest(choices)
                         else:origin={'source':'explicit supplied validated choices; not a model claim'}
                         from .novelty import motif_similarity
                         from .engines.instrumental import RHYTHMS
@@ -176,6 +220,10 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     if brief['instrumental_vs_sung']=='instrumental':
                         eligible=(run['evidence'].get('plan_stage_version')==1 and 'model_receipt' in run['evidence'].get('choice_origin',{}))
                         if eligible:_ensure_bounded_plan(path,run,assisted=assisted,endpoint=endpoint,model=model)
+                        if workflow_marker==1 and run['evidence']['specialist_mode']!='supplied_offline_bypass_native_qualification':
+                            for specialist in ('harmony','arrangement','performance'):
+                                workflow.ensure(run,specialist)
+                            projection_options['controls']=run['evidence']['specialist_controls']
                         compile_score(brief,run['evidence']['choice'],plan=run['evidence'].get('bounded_plan'),**projection_options)
                     run=transition(run,state,RunState.RENDER,{})
                 elif state==RunState.RENDER:
@@ -186,6 +234,8 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     if existing is not None and existing.is_file():
                         receipt=_load_receipt(path,run);verify_render(receipt,brief,path)
                     else:
+                        if name is not None:
+                            raise ValueError('Reserved engine job interrupted or receipt missing; no implicit reroll')
                         name='engine-'+uuid.uuid4().hex
                         run['evidence']['active_job']=name;save_run(run)
                         if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name,plan=run['evidence'].get('bounded_plan'),**projection_options)
@@ -199,6 +249,10 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                 elif state==RunState.TECHNICAL_REVIEW:
                     receipt=_load_receipt(path,run)
                     verify_render(receipt,brief,path)
+                    if workflow_marker==1 and run['evidence']['specialist_mode']!='supplied_offline_bypass_native_qualification':
+                        workflow.ensure(run,'review')
+                        run['evidence']['machine_checklist']=workflow.review_checklist(run)
+                        save_run(run)
                     description,tags=metadata_for(brief,receipt)
                     preview=path/_preview_name(run['evidence'].get('take_index',1))
                     if preview.exists():
@@ -208,7 +262,9 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     else:
                         export_piece(Path(receipt['wav']),preview,description,tags,
                             {'tag_vocabulary':tags,'engine_receipt':run['evidence']['engine_receipt'],
-                             'audition_status':'PENDING','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW'},output_root=OUTPUT_ROOT)
+                             'audition_status':'PENDING','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
+                             **({'specialist_evidence':{'workflow_version':1,'jobs':run['evidence']['specialist_jobs'],
+                                  'machine_checklist':run['evidence']['machine_checklist']}} if 'machine_review' in run['evidence'] else {})},output_root=OUTPUT_ROOT)
                     files=_preview_hashes(preview)
                     run=transition(run,state,RunState.AUDITION_PENDING,{'technical_pass':True,'preview':str(preview),'preview_files':files,'audition_approved':False})
                 else:raise ValueError('This run requires an explicit revision or approval action')
@@ -251,11 +307,18 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
     with _lease(path):
         run=load_run(path)
         if run['state']!='AUDITION_PENDING':raise ValueError('Only an audition-pending take may be revised here')
+        if run['brief']['instrumental_vs_sung']!='instrumental' and run['evidence'].get('active_job'):
+            raise ValueError('Vocal budget cannot be renewed by revision; explicit operator ruling required')
+        if run['evidence'].get('specialist_workflow_version')==1:
+            from .specialist_workflow import validate_existing
+            validate_existing(run)
         if choices is not None:choices=validate_choice(choices);compile_score(run['brief'],choices)
         if lyrics is not None:
             from .engines.singing import build_singing_request
             build_singing_request(run['brief'],lyrics)
-        prior={key:run['evidence'].get(key) for key in ('choice','lyrics','engine_receipt','preview','preview_files')}
+        from copy import deepcopy
+        prior=deepcopy(run['evidence'])
+        prior.pop('prior_takes',None)
         run=transition(run,RunState.AUDITION_PENDING,RunState.REVISION,{'revision_reason':reason})
         history=run['evidence'].setdefault('prior_takes',[])
         if len(history)>=99:raise ValueError('Explicit revision budget exhausted')
@@ -263,7 +326,19 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
         for key in ('active_job','engine_receipt','engine_receipt_sha256','preview','preview_files','last_error','novelty','listening_review'):
             run['evidence'].pop(key,None)
         run['evidence']['take_index']=len(history)+1
+        if run['evidence'].get('specialist_workflow_version')==1 and run['evidence'].get('specialist_jobs'):
+            # Explicit revision invalidates the entire downstream chain, not motif origin.
+            jobs=run['evidence']['specialist_jobs']
+            run['evidence']['specialist_jobs']={'motif':jobs['motif']} if 'motif' in jobs else {}
+            run['evidence']['specialist_order']=['motif'] if 'motif' in jobs else []
+            run['evidence']['specialist_mode']='native_revision_explicit_choice'
+            for key in ('plan_job','bounded_plan','plan_receipt_sha256','plan_origin_choice_sha256','specialist_controls','machine_review','machine_checklist'):
+                run['evidence'].pop(key,None)
         if choices is not None:run['evidence']['choice']=choices
+        if choices is not None and run['evidence'].get('specialist_mode')=='native_revision_explicit_choice':
+            run['evidence']['choice_origin']={**run['evidence']['choice_origin'],
+                'revision_source':'explicit supplied targeted revision; not model-authored',
+                'effective_choice_sha256':_data_digest(choices)}
         if lyrics is not None:run['evidence']['lyrics']=lyrics
         return transition(run,RunState.REVISION,RunState.ARRANGE,{})
 
@@ -323,6 +398,9 @@ def _plan_receipt_path(path,run):
 
 
 def _load_bounded_plan(path,run):
+    if run['evidence'].get('specialist_workflow_version')==1:
+        from .specialist_workflow import ensure
+        return ensure(run,'plan')['plan']
     from .versions import _read
     from .planning import validate_plan
     raw=_read(_plan_receipt_path(path,run))
@@ -340,6 +418,10 @@ def _load_bounded_plan(path,run):
 
 
 def _ensure_bounded_plan(path,run,*,assisted,endpoint,model):
+    if run['evidence'].get('specialist_workflow_version')==1:
+        from .specialist_workflow import ensure,settings_for
+        settings_for(run,assisted=assisted,endpoint=endpoint,model=model)
+        return ensure(run,'plan')['plan']
     from .engines.local_llm import request_plan
     from .planning import validate_plan
     from .versions import _read
@@ -398,6 +480,9 @@ def _validate_motif_report(report,run):
 
 
 def _load_motif(path,run):
+    if run['evidence'].get('specialist_workflow_version')==1:
+        from .specialist_workflow import ensure
+        return ensure(run,'motif')
     from .versions import _read
     raw=_read(_motif_receipt_path(path,run))
     expected=run['evidence'].get('motif_receipt_sha256')
@@ -407,6 +492,10 @@ def _load_motif(path,run):
 
 
 def _ensure_motif(path,run,*,assisted,endpoint,model):
+    if run['evidence'].get('specialist_workflow_version')==1:
+        from .specialist_workflow import ensure,settings_for
+        settings_for(run,assisted=assisted,endpoint=endpoint,model=model)
+        return ensure(run,'motif')
     from .versions import _read
     settings=_motif_settings(assisted=assisted,endpoint=endpoint,model=model)
     existing='motif_job' in run['evidence']

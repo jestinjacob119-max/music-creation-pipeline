@@ -22,8 +22,13 @@ def main(argv=None):
     for cmd in (new,sub.choices['resume']):
         cmd.add_argument('--choices',type=Path)
         cmd.add_argument('--lyrics',type=Path)
-        cmd.add_argument('--endpoint',default='http://127.0.0.1:1234/v1')
-        cmd.add_argument('--model',default='music-pipeline-completion-9b')
+        cmd.add_argument('--endpoint',default=None)
+        cmd.add_argument('--model',default=None)
+        condition=cmd.add_mutually_exclusive_group()
+        condition.add_argument('--assisted',dest='assisted',action='store_true',default=None)
+        condition.add_argument('--unassisted',dest='assisted',action='store_false')
+        cmd.add_argument('--seed',type=int,default=None)
+        cmd.add_argument('--max-repairs',type=int,choices=range(3),default=None)
     feedback=sub.add_parser('feedback');feedback.add_argument('--event',type=Path,required=True)
     feedback.add_argument('--store',type=Path,default=OUTPUT_ROOT/'Feedback')
     cleanup=sub.add_parser('cleanup');cleanup.add_argument('--run',type=Path,required=True);cleanup.add_argument('--apply',action='store_true')
@@ -75,7 +80,8 @@ def main(argv=None):
         options={} if args.command=='status' else {
             'choices':json.loads(args.choices.read_text()) if args.choices else None,
             'lyrics':args.lyrics.read_text() if args.lyrics else None,
-            'endpoint':args.endpoint,'model':args.model}
+            'endpoint':args.endpoint,'model':args.model,'assisted':args.assisted,
+            'seed':args.seed,'max_repairs':args.max_repairs}
         if args.command=='new':result=new_run(json.loads(args.brief.read_text()),args.root,stop_after=args.stop_after,**options)
         elif args.command=='resume':result=resume(args.run,stop_after=args.stop_after,**options)
         else:result=load_run(args.run)

@@ -102,15 +102,16 @@ def test_unknown_sources_and_duplicate_fields_are_not_accepted_from_a_model(tmp_
 def test_ordinary_coordinator_uses_plan_and_resume_does_not_repeat_inference():
     import tempfile
     from music_pipeline.coordinator import new_run, resume
+    from test_specialist_contracts import DECISIONS
     with tempfile.TemporaryDirectory(dir=ROOT / 'tests') as tmp:
-        with local_http_fixture([response(json.dumps(CHOICE)), response(json.dumps(PLAN))]) as (endpoint, sent):
+        with local_http_fixture([response(json.dumps(v)) for v in (CHOICE, PLAN, *list(DECISIONS.values())[:3])]) as (endpoint, sent):
             run = new_run(BRIEF, Path(tmp) / 'runs', stop_after='render', endpoint=endpoint)
             assert run['state'] == 'RENDER'
             assert run['evidence']['bounded_plan'] == PLAN
-            assert len(sent) == 2
+            assert len(sent) == 5
             again = resume(Path(run['_path']), stop_after='render', endpoint=endpoint)
             assert again['revision'] == run['revision']
-            assert len(sent) == 2
+            assert len(sent) == 5
             assert again['brief'] == BRIEF
             job = Path(run['_path']) / run['evidence']['plan_job']
             receipt = json.loads((job / 'model-receipt.json').read_text())

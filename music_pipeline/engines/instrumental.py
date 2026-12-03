@@ -56,7 +56,7 @@ def validate_choice(choice, *, allowed_source_ids=None):
     return copy.deepcopy(choice)
 
 
-def compile_score(brief, choice, *, plan=None, orchestration=False):
+def compile_score(brief, choice, *, plan=None, orchestration=False, controls=None):
     """Choose notes musically; compute all event arithmetic in tools, not an LLM."""
     brief = validate_brief(brief)
     if type(orchestration) is not bool:
@@ -75,6 +75,10 @@ def compile_score(brief, choice, *, plan=None, orchestration=False):
     if brief.get('_user_locked_meter',[4,4]) != [4,4]:
         raise ValueError('Requested meter is not yet qualified by this compiler')
     genre = brief['genre_or_tradition']
+    from ..specialist_controls import validate_controls
+    controls = validate_controls(controls, genre)
+    if controls and controls['arrangement']['lead_handoff'] != 'none' and not orchestration:
+        raise ValueError('Specialist handoff requires qualified orchestral projection')
     duration = brief['duration']
     if genre not in INSTRUMENTS:
         raise ValueError('Tradition is not qualified by this instrumental compiler')
@@ -155,6 +159,7 @@ def compile_score(brief, choice, *, plan=None, orchestration=False):
             velocity=max(1,min(127,velocity))
         ident=track['id']+'_'+str(len(track['notes']))
         track['notes'].append({'id':ident,'on':on,'duration':length,'pitch':int(pitch),'phrase':phrase})
+        if controls and track['id']=='lead':track['notes'][-1]['melodic_owner']=True
         track['performance']['notes'][ident]={'velocity':int(velocity),'timing_ms':0,'gate':.9}
     phrase_bars,pattern=RHYTHMS[choice['rhythm_id']]
     starts = ([(bar,s) for s in sections for bar in range(s['start_bar'],s['start_bar']+s['bars'],phrase_bars)]
@@ -180,8 +185,10 @@ def compile_score(brief, choice, *, plan=None, orchestration=False):
                 length=min(length,section_end-on)
             add(lead,on,pitch,length,velocity,section['id'])
     for bar in range(bars):
-        symbol=choice['chords'][(bar//2)%len(choice['chords'])]
-        notes=CHORDS[symbol]
+        selected=controls['harmony'] if controls else {'chords':choice['chords'],'change_every_bars':2,'voicing':'close'}
+        symbol=selected['chords'][(bar//selected['change_every_bars'])%len(selected['chords'])]
+        notes=list(CHORDS[symbol])
+        if selected['voicing']=='open':notes=[pitch+(12 if index%2 else 0) for index,pitch in enumerate(notes)]
         score['harmony'].append({'bar':bar+1,'beat':0,'symbol':symbol})
         section=next(s for s in sections if s['start_bar']<=bar<s['start_bar']+s['bars'])
         if genre in {'folk','electronic'}:
@@ -195,7 +202,13 @@ def compile_score(brief, choice, *, plan=None, orchestration=False):
         for track in score['tracks']:track['performance']['swing']={'ratio':.6,'unit':.5}
     if orchestration:
         from ..orchestration import orchestrate
-        score = orchestrate(score, high_point=plan['high_point'] if plan else 'return')
+        score = orchestrate(score, high_point=plan['high_point'] if plan else 'return',
+                            lead_handoff=controls['arrangement']['lead_handoff'] if controls else None)
+    if controls:
+        from ..specialist_controls import apply_controls
+        score = apply_controls(score, controls)
+        reached=min(len(controls['harmony']['chords']),math.ceil(bars/controls['harmony']['change_every_bars']))
+        score['specialist_resolutions']['unreached_harmonic_cells']=list(range(reached,len(controls['harmony']['chords'])))
     return copy.deepcopy(score)
 
 # Trusted operator/runtime configuration, never supplied by model output.
@@ -205,7 +218,7 @@ RUNTIME_PYTHON = Path('/opt/anaconda3/bin/python3')
 CANONICAL_CONFIG = Path('/Users/jestin/.music-skill/local-config.json')
 
 
-def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None, orchestration=False):
+def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None, orchestration=False, controls=None):
     """Compile, validate and render in a fresh job, independently decoding its WAV."""
     import hashlib
     import json
@@ -213,7 +226,7 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
     import subprocess
     import time
     from ..delivery import _open_directory
-    score = compile_score(brief,choice,plan=plan,orchestration=orchestration)
+    score = compile_score(brief,choice,plan=plan,orchestration=orchestration,controls=controls)
     workdir = Path(workdir).absolute()
     parent_fd = _open_directory(workdir.parent)
     try:
@@ -271,6 +284,10 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
                         'config_path':str(config_path),'config_sha256':hashlib.sha256(config_path.read_bytes()).hexdigest(),
                         'soundfont_sha256':config['soundfont']['sha256']},
              'limitations':['General-MIDI/builtin synth fixture; timbre and genre adherence require listening.','No score-controlled singing.']}
+    if controls is not None:
+        receipt['specialist_controls']=score['specialist_controls']
+        receipt['specialist_resolutions']=score['specialist_resolutions']
+        receipt['score_sha256']=hashlib.sha256((workdir/'score.json').read_bytes()).hexdigest()
     if orchestration:
         from ..sounds import CATALOGUE
         receipt['runtime']['sounds_catalogue_path'] = str(CATALOGUE)
