@@ -8,6 +8,11 @@ import os
 import re
 import subprocess
 import uuid
+from typing import TypedDict
+
+
+class _ProjectionOptions(TypedDict, total=False):
+    orchestration: bool
 from .contracts import RunState,validate_brief,require_current_brief,duration_matches,create_run,transition
 from .state import load_run,save_run
 from .knowledge import build_context
@@ -92,6 +97,8 @@ def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
     path=create_run(request_root,validate_brief(brief))
     run=load_run(path)
     run['evidence']['plan_stage_version']=1
+    if brief['instrumental_vs_sung']=='instrumental' and brief['genre_or_tradition']=='orchestral':
+        run['evidence']['orchestration_version']=1
     save_run(run)
     return resume(path,stop_after=stop_after,**options)
 
@@ -101,6 +108,10 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
     path=_owned(path)
     with _lease(path):
         run=load_run(path);brief=run['brief']
+        marker=run['evidence'].get('orchestration_version')
+        if marker is not None and (type(marker) is not int or marker!=1 or brief['genre_or_tradition']!='orchestral' or brief['instrumental_vs_sung']!='instrumental'):
+            raise ValueError('Unsupported recorded orchestration version or route')
+        projection_options: _ProjectionOptions={'orchestration':True} if marker==1 else {}
         if 'bounded_plan' in run['evidence']:_load_bounded_plan(path,run)
         if 'motif_receipt_sha256' in run['evidence']:_load_motif(path,run)
         if choices is not None:
@@ -130,7 +141,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                 elif state==RunState.CAPABILITY_CHECK:
                     if brief['instrumental_vs_sung']=='instrumental':
                         probe={'title':'capability probe only','tempo_hint':96,'motif':[60]*8,'chords':['C']*4,'rhythm_id':'spacious_quarters','development':'fragment','source_ids':[]}
-                        compile_score(brief,probe)
+                        compile_score(brief,probe,**projection_options)
                     else:
                         from .engines.singing import build_singing_request
                         build_singing_request(brief,lyrics or run['evidence'].get('lyrics',''))
@@ -165,7 +176,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     if brief['instrumental_vs_sung']=='instrumental':
                         eligible=(run['evidence'].get('plan_stage_version')==1 and 'model_receipt' in run['evidence'].get('choice_origin',{}))
                         if eligible:_ensure_bounded_plan(path,run,assisted=assisted,endpoint=endpoint,model=model)
-                        compile_score(brief,run['evidence']['choice'],plan=run['evidence'].get('bounded_plan'))
+                        compile_score(brief,run['evidence']['choice'],plan=run['evidence'].get('bounded_plan'),**projection_options)
                     run=transition(run,state,RunState.RENDER,{})
                 elif state==RunState.RENDER:
                     name=run['evidence'].get('active_job')
@@ -177,7 +188,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     else:
                         name='engine-'+uuid.uuid4().hex
                         run['evidence']['active_job']=name;save_run(run)
-                        if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name,plan=run['evidence'].get('bounded_plan'))
+                        if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name,plan=run['evidence'].get('bounded_plan'),**projection_options)
                         else:
                             from .engines.singing import render_singing
                             receipt=render_singing(brief,run['evidence']['lyrics'],path/name)

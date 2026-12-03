@@ -1,6 +1,6 @@
 # Bounded PLAN execution
 
-Status: working-checkout tracer bullet, not an activated release and not complete specialist integration.
+Status: bounded executable subset, not complete specialist integration. Activation state is recorded in the root operator ledger and Versions/active.json; the verification checkpoint below is historical.
 
 ## Executed behavior
 
@@ -31,7 +31,7 @@ Existing runs are not silently migrated. Explicit supplied-choice routes do not 
 /opt/homebrew/bin/python3.12 -B -m music_pipeline resume --run /absolute/run
 ```
 
-`Start.command` still selects the active immutable v3 snapshot. Source changes here are not active until their exact combined release candidate passes the separate promotion procedure.
+`Start.command` selects the hash-verified active snapshot from Versions/active.json. A working-checkout change is not active until its exact combined candidate passes the separate promotion procedure.
 
 ## Verification checkpoint, December 3, 2026
 

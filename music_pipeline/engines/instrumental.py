@@ -56,9 +56,13 @@ def validate_choice(choice, *, allowed_source_ids=None):
     return copy.deepcopy(choice)
 
 
-def compile_score(brief, choice, *, plan=None):
+def compile_score(brief, choice, *, plan=None, orchestration=False):
     """Choose notes musically; compute all event arithmetic in tools, not an LLM."""
     brief = validate_brief(brief)
+    if type(orchestration) is not bool:
+        raise ValueError("Explicit boolean orchestration control required")
+    if orchestration and brief["genre_or_tradition"] != "orchestral":
+        raise ValueError("Measured ensemble projection is qualified only for the orchestral route")
     choice = validate_choice(choice)
     if plan is not None:
         from ..planning import validate_plan
@@ -189,6 +193,9 @@ def compile_score(brief, choice, *, plan=None):
         add(bass,bar*4+2,root+(7 if bar%2 else 12),1.4,56,section['id'])
     if genre=='jazz':
         for track in score['tracks']:track['performance']['swing']={'ratio':.6,'unit':.5}
+    if orchestration:
+        from ..orchestration import orchestrate
+        score = orchestrate(score, high_point=plan['high_point'] if plan else 'return')
     return copy.deepcopy(score)
 
 # Trusted operator/runtime configuration, never supplied by model output.
@@ -198,7 +205,7 @@ RUNTIME_PYTHON = Path('/opt/anaconda3/bin/python3')
 CANONICAL_CONFIG = Path('/Users/jestin/.music-skill/local-config.json')
 
 
-def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None):
+def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None, orchestration=False):
     """Compile, validate and render in a fresh job, independently decoding its WAV."""
     import hashlib
     import json
@@ -206,7 +213,7 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
     import subprocess
     import time
     from ..delivery import _open_directory
-    score = compile_score(brief,choice,plan=plan)
+    score = compile_score(brief,choice,plan=plan,orchestration=orchestration)
     workdir = Path(workdir).absolute()
     parent_fd = _open_directory(workdir.parent)
     try:
@@ -259,10 +266,15 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
              'report':str(rendered/'report.json'), 'audition_approved':False,
              'audio':{'duration':seconds,'sample_rate':int(audio_stream['sample_rate']),'channels':audio_stream['channels'],'codec':audio_stream['codec_name'],'decoded':True,
                       'bytes':wav.stat().st_size,'sha256':hashlib.sha256(wav.read_bytes()).hexdigest()},
-             'runtime_seconds':time.monotonic()-started,'executions':execution,'bounded_plan':plan,
+             'runtime_seconds':time.monotonic()-started,'executions':execution,'bounded_plan':plan,'orchestration':orchestration,
              'runtime':{'python':str(RUNTIME_PYTHON),'studio_sha256':hashlib.sha256(STUDIO.read_bytes()).hexdigest(),
                         'config_path':str(config_path),'config_sha256':hashlib.sha256(config_path.read_bytes()).hexdigest(),
                         'soundfont_sha256':config['soundfont']['sha256']},
              'limitations':['General-MIDI/builtin synth fixture; timbre and genre adherence require listening.','No score-controlled singing.']}
+    if orchestration:
+        from ..sounds import CATALOGUE
+        receipt['runtime']['sounds_catalogue_path'] = str(CATALOGUE)
+        receipt['runtime']['sounds_catalogue_sha256'] = hashlib.sha256(CATALOGUE.read_bytes()).hexdigest()
+        receipt['limitations'].append('Finite deterministic eight-part palette projection, not independent arrangement-model or listening approval.')
     with (workdir/'receipt.json').open('x',encoding='utf-8') as stream:json.dump(receipt,stream,indent=2)
     return receipt
