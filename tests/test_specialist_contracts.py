@@ -6,12 +6,13 @@ music_pipeline.specialists.validate_specialist.
 """
 
 import copy
+from typing import Any
 
 import pytest
 
 from music_pipeline.specialists import validate_specialist
 
-DECISIONS = {
+DECISIONS: dict[str, dict[str, Any]] = {
     'harmony': {'chords': ['C', 'Am', 'F', 'G'], 'change_every_bars': 2,
                 'voicing': 'close', 'reason': 'Leave room for the motif.', 'source_ids': []},
     'arrangement': {'section_texture': ['thin', 'balanced', 'full', 'thin'],
