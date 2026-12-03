@@ -5,6 +5,11 @@ SCORE = b'''<score-partwise version="3.1"><work><work-title>Original fixture</wo
 
 
 class StudyTests(unittest.TestCase):
+    def test_a_missing_pitch_octave_raises_a_domain_error(self):
+        from music_pipeline.study import read_musicxml
+        with self.assertRaises(ValueError):
+            read_musicxml(SCORE.replace(b'<octave>4</octave>', b''))
+
     def test_a_missing_pitch_step_raises_a_domain_error(self):
         from music_pipeline.study import read_musicxml
         with self.assertRaises(ValueError):

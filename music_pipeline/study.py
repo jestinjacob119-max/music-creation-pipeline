@@ -45,7 +45,10 @@ def read_musicxml(raw, *, measures=8):
                 alter = Fraction(pitch.findtext('alter') or '0')
                 if alter.denominator != 1:
                     raise ValueError('Fractional pitch study is not yet qualified')
-                midi = (int(pitch.findtext('octave')) + 1)*12 + {'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}[step] + int(alter)
+                octave = pitch.findtext('octave')
+                if octave is None:
+                    raise ValueError('Missing pitch octave')
+                midi = (int(octave) + 1)*12 + {'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}[step] + int(alter)
                 beats = Fraction(duration)/divisions
                 if not 0 <= midi <= 127 or beats <= 0 or beats > 1024:
                     raise ValueError('Pitch or duration outside study bounds')
