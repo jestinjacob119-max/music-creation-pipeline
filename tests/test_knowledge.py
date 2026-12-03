@@ -18,7 +18,6 @@ import os
 sys.path.insert(0, os.path.dirname(__file__))
 
 from music_pipeline import knowledge
-from pathlib import Path
 
 
 def test_known_skill_retrieval():

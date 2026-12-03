@@ -12,7 +12,7 @@ This module implements the stdlib retriever as specified in the REQUIREMENTS:
 
 import json
 import hashlib
-import os
+from typing import Any
 from pathlib import Path
 
 # Knowledge cards are at project root, not inside music_pipeline
@@ -22,7 +22,7 @@ INVENTORY_FILE = Path(__file__).resolve().parents[1] / "docs" / "skill-integrati
 # Load the 37 skill cards
 def load_cards():
     """Read bounded, structured card data without executing source content."""
-    cards = {}
+    cards: dict[str, dict[str, Any]] = {}
     if not SKILL_CARDS_DIR.exists():
         return cards
     for path in sorted(SKILL_CARDS_DIR.glob('*.json')):
@@ -284,7 +284,8 @@ def build_context(stage, style, *, max_chars=6000, max_bytes=6000, max_cards=4):
                'trusted_instructions':False, 'references':[], 'studies':[]}
     def encode():
         return json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
-    source_ids, omitted = [], []
+    source_ids: list[str] = []
+    omitted: list[dict[str, Any]] = []
     for path in sorted(STUDIES_DIR.glob('*.json')):
         study = retrieve_study(path.stem, style=style, stage=stage)
         if study is None:
@@ -319,8 +320,8 @@ if __name__ == "__main__":
     # Validate all 37 cards
     passed, results, failed = validate_all_cards()
     
-    print(f"37-Skill Knowledge Retriever Validation")
-    print(f"=" * 50)
+    print("37-Skill Knowledge Retriever Validation")
+    print("=" * 50)
     print(f"Overall: {'PASS' if passed else 'FAIL'}")
     print(f"Total cards loaded: {len(load_cards())}")
     print(f"Total cards in inventory: {load_inventory().get('count', 0)}")

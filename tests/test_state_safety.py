@@ -77,10 +77,11 @@ class StateSafetyTests(unittest.TestCase):
                     self.fail('Malformed transition was accepted')
 
     def test_locked_brief_data_is_a_finite_detached_json_copy(self):
-        brief = {**BRIEF, '_user_locked_motif': {'pitches': [60, 64]}}
+        locked_motif = {'pitches': [60, 64]}
+        brief = {**BRIEF, '_user_locked_motif': locked_motif}
         validated = contracts.validate_brief(brief)
         validated['_user_locked_motif']['pitches'].append(67)
-        self.assertEqual(brief['_user_locked_motif']['pitches'], [60, 64])
+        self.assertEqual(locked_motif['pitches'], [60, 64])
         with self.assertRaises(ValueError):
             contracts.validate_brief({**BRIEF, '_user_locked_bad': float('nan')})
 

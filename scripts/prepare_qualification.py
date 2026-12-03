@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import sys
 import uuid
+from typing import Any
 
 PROJECT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT))
@@ -14,7 +15,7 @@ def main():
     root=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests')/('Qualification-'+uuid.uuid4().hex[:10])
     root.mkdir(exist_ok=False)
     cases=[('jazz',26,80),('electronic',26,80),('folk',26,80),('instrumental-four-minute',240,120)]
-    manifest={'status':'DECISIONS_IN_PROGRESS','root':str(root),'cases':[],
+    manifest: dict[str, Any]={'status':'DECISIONS_IN_PROGRESS','root':str(root),'cases':[],
               'existing_orchestral_example':'/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/A/music.wav',
               'limitations':['Fixtures demonstrate rendering, not human-certified genre authenticity.']}
     for name,duration,tempo in cases:

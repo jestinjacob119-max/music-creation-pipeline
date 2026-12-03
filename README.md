@@ -22,7 +22,10 @@ Run these from that directory. `Start.command` uses a verified active snapshot i
 ```sh
 ./Start.command --help
 ./Test.command
+./Quality.command
 ```
+
+The default test suite includes the real project-local Ruff/mypy gate and its failure canaries. `Quality.command` runs that gate alone, covering released Python sources in `music_pipeline`, `scripts` and `tests`, with both retained regional experiments explicitly excluded. It checks untyped function bodies but does not claim every JSON boundary is strictly typed. See `docs/QUALITY.md`.
 
 Tests are deliberately offline/fast by default. Real integrations are explicit:
 

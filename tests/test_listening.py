@@ -2,10 +2,11 @@
 import copy
 import importlib
 import unittest
+from typing import Any
 from importlib.util import find_spec
 
 # Pure data fixture, not a renderer receipt or production run.
-RUN = {'_path':'/owned/mechanical-fixture','state':'AUDITION_PENDING',
+RUN: dict[str, Any] = {'_path':'/owned/mechanical-fixture','state':'AUDITION_PENDING',
        'brief':{'instrumental_vs_sung':'sung'},
        'evidence':{'preview':'/owned/mechanical-fixture/preview', 'take_index':1,
                    'preview_files':{'music.wav':'a'*64},

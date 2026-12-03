@@ -6,15 +6,14 @@ from __future__ import annotations
 import json
 import os
 from dataclasses import dataclass, field
-from enum import Enum, auto
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 from .contracts import (
     RunState,
-    TransitionError,
+    TransitionError as TransitionError,
     transition,
-    create_run,
+    create_run as create_run,
     _atomic_persist_run,
 )
 
@@ -112,7 +111,7 @@ def load_run(path: Path) -> Dict[str, Any]:
         raise ValueError("run['state'] must be a string")
 
     try:
-        run_state = RunState[state_name]
+        RunState[state_name]
     except KeyError:
         raise ValueError(f"Unknown RunState name: {state_name!r}")
 

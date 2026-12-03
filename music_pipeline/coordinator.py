@@ -8,7 +8,7 @@ import os
 import re
 import subprocess
 import uuid
-from .contracts import RunState,validate_brief,require_current_brief,duration_matches,create_run,transition,_atomic_persist_run
+from .contracts import RunState,validate_brief,require_current_brief,duration_matches,create_run,transition
 from .state import load_run,save_run
 from .knowledge import build_context
 from .delivery import _open_directory,export_piece

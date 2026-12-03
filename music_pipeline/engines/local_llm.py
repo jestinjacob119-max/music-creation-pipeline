@@ -1,5 +1,6 @@
 """Loopback-only model decisions. No model-produced code is executed."""
 import json
+from typing import Any
 from .instrumental import validate_choice
 
 
@@ -27,7 +28,7 @@ def validate_endpoint(url):
         raise ValueError('Expected a loopback endpoint URL')
     parsed=urlsplit(url)
     try:
-        local=ipaddress.ip_address(parsed.hostname).is_loopback
+        local=ipaddress.ip_address(parsed.hostname or '').is_loopback
     except ValueError:
         local=False
     if not local or parsed.scheme!='http' or parsed.username is not None or parsed.password is not None or parsed.query or parsed.fragment or parsed.path.rstrip('/')!='/v1':
@@ -97,7 +98,7 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
             'development':{'type':'string','enum':['fragment','augment','octave_return']},'source_ids':source_schema}}
     base_messages=list(messages)
     base_prompt_bytes=sum(len(message['content'].encode()) for message in base_messages)
-    attempts=[]
+    attempts: list[dict[str, Any]]=[]
     report={'status':'FAILED','model':model,'endpoint':endpoint,'assisted':assisted,
             'seed':seed,'temperature':.65,'max_tokens':512,'max_repairs':max_repairs,
             'source_ids_supplied':sources,'packet':packet,'attempts':attempts,

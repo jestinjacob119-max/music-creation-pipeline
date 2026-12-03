@@ -2,7 +2,7 @@
 import hashlib
 import json
 import os
-from pathlib import Path,PurePosixPath
+from pathlib import PurePosixPath
 import stat
 import uuid
 from .delivery import _open_directory,_publish_exclusive

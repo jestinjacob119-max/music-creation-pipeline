@@ -2,6 +2,7 @@
 import copy
 import hashlib
 import re
+from typing import Any
 
 def validate_review(packet, event):
     """Validate a declared listener's exact-take report, never self-certify release."""
@@ -190,7 +191,7 @@ def _packet(run, receipt):
     lyrics = evidence.get('lyrics', receipt.get('lyrics', ''))
     if 'lyrics' in receipt and lyrics != receipt['lyrics']:
         raise ValueError('Expected lyrics differ from the frozen rendered lyrics; request a real revision')
-    lines = []
+    lines: list[dict[str, Any]] = []
     for line in lyrics.splitlines():
         text = re.sub(r'\[[^\]]*\]', '', line).strip()
         if text:

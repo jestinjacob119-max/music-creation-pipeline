@@ -2,6 +2,15 @@
 from __future__ import annotations
 import copy
 import math
+from typing import Any, TypedDict
+
+
+class Section(TypedDict):
+    id: str
+    start_bar: int
+    bars: int
+    intent: str
+
 from ..contracts import validate_brief, duration_matches
 
 CHORDS = {
@@ -9,7 +18,7 @@ CHORDS = {
     'G':[55,59,62], 'Am':[57,60,64], 'Bb':[46,50,53], 'D':[50,54,57],
     'Cmaj7':[48,52,55,59], 'Dm7':[50,53,57,60], 'Em7':[52,55,59,62],
     'Fmaj7':[53,57,60,64], 'G7':[55,59,62,65]}
-RHYTHMS = {
+RHYTHMS: dict[str, tuple[int, list[tuple[float, float]]]] = {
     'spacious_quarters':(4,[(i*2,1.4) for i in range(8)]),
     'eighths_with_rest':(2,[(0,.4),(.5,.7),(1.5,.4),(2,.7),(3,.4),(3.5,.7),(4.5,1),(6,1.2)]),
     'syncopated':(2,[(0,.5),(.75,.5),(1.5,.7),(2.5,.5),(3.25,.5),(4,.9),(5.5,.5),(6.5,1)])}
@@ -90,13 +99,13 @@ def compile_score(brief, choice):
         bpm = bars*240/(duration-tail)
     if not 30 <= bpm <= 300 or bars>512:
         raise ValueError('Requested duration cannot fit supported clock limits')
-    sections=[]
+    sections: list[Section]=[]
     for index,name in enumerate(('opening','contrast','return','ending')):
         start = index*bars//4
         end = (index+1)*bars//4
         sections.append({'id':name,'start_bar':start,'bars':end-start,
                          'intent':['state the idea','change support and phrasing','return with development','release the question'][index]})
-    score={'schema':'music-production/v1','title':choice['title'],'version':'1.0.r1',
+    score: dict[str, Any]={'schema':'music-production/v1','title':choice['title'],'version':'1.0.r1',
            'brief':brief['subject_emotional_journey']+'; direction: '+genre,
            'clock':{'bars':bars,'meter':[4,4],'tempo':[[0,bpm]],'tail_seconds':tail},
            'sections':sections,'tracks':[],
@@ -108,7 +117,7 @@ def compile_score(brief, choice):
     if genre=='orchestral':score['mix']['dynamics']='wide'
     programs=INSTRUMENTS[genre]
     for index,(name,role,level,pan) in enumerate((('lead','melody',-22,0),('harmony','harmony',-29,-.2),('bass','bass',-28,.1))):
-        track={'id':name,'name':name,'role':role,'engine':'synth' if programs is None else 'soundfont',
+        track: dict[str, Any]={'id':name,'name':name,'role':role,'engine':'synth' if programs is None else 'soundfont',
                'program':0 if programs is None else programs[index],'bank':0,'drums':False,
                'range':[24,108],'notes':[],'performance':{'notes':{}},
                'mix':{'level_dbfs':level,'pan':pan,'highpass':25 if name=='bass' else 60,
@@ -213,18 +222,18 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG):
     ffprobe = str(Path(ffmpeg).with_name('ffprobe'))
     probe = subprocess.run([ffprobe,'-v','error','-show_streams','-show_format','-of','json',str(wav)],capture_output=True,text=True,check=True,timeout=60)
     details = json.loads(probe.stdout)
-    stream = next(row for row in details['streams'] if row['codec_type']=='audio')
+    audio_stream = next(row for row in details['streams'] if row['codec_type']=='audio')
     subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],capture_output=True,check=True,timeout=120)
     seconds = float(details['format']['duration'])
     planned = score['clock']['bars']*240/score['clock']['tempo'][0][1]+score['clock']['tail_seconds']
     if abs(seconds-planned) > .01:
         raise ValueError('Actual WAV differs from the planned score clock')
-    if not duration_matches(brief,seconds) or stream['sample_rate']!='48000' or stream['channels']!=2 or stream['codec_name']!='pcm_s24le':
+    if not duration_matches(brief,seconds) or audio_stream['sample_rate']!='48000' or audio_stream['channels']!=2 or audio_stream['codec_name']!='pcm_s24le':
         raise ValueError('Actual WAV differs from duration or output format contract')
     receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'note_authored','planned_duration_seconds':planned,
              'wav':str(wav),'score':str(workdir/'score.json'),'midi':str(rendered/'composition.mid'),
              'report':str(rendered/'report.json'), 'audition_approved':False,
-             'audio':{'duration':seconds,'sample_rate':int(stream['sample_rate']),'channels':stream['channels'],'codec':stream['codec_name'],'decoded':True,
+             'audio':{'duration':seconds,'sample_rate':int(audio_stream['sample_rate']),'channels':audio_stream['channels'],'codec':audio_stream['codec_name'],'decoded':True,
                       'bytes':wav.stat().st_size,'sha256':hashlib.sha256(wav.read_bytes()).hexdigest()},
              'runtime_seconds':time.monotonic()-started,'executions':execution,
              'runtime':{'python':str(RUNTIME_PYTHON),'studio_sha256':hashlib.sha256(STUDIO.read_bytes()).hexdigest(),

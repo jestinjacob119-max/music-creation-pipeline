@@ -5,10 +5,7 @@ import tempfile
 import unittest
 import wave
 
-try:
-    from music_pipeline.delivery import export_piece
-except ImportError:
-    export_piece = None
+from music_pipeline.delivery import export_piece
 
 
 class DeliveryTests(unittest.TestCase):
@@ -85,15 +82,6 @@ if __name__ == "__main__":
 
 
 import unittest
-from pathlib import Path
-import tempfile
-import wave
-import os
-
-try:
-    from music_pipeline.delivery import export_piece
-except ImportError:
-    export_piece = None
 
 # Approved tag vocabulary for provenance validation
 PROVEN_TAGS = {"instrumental", "vocals", "remix", "live", "demo", "unit fixture"}

@@ -6,6 +6,7 @@ import random
 import subprocess
 import sys
 import uuid
+from typing import Any
 
 PROJECT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT))
@@ -25,7 +26,7 @@ def main():
     case.mkdir(parents=True,exist_ok=False)
     conditions=[False,True]
     random.Random(20261202).shuffle(conditions)
-    experiment={'status':'IN_PROGRESS','case':str(case),'brief':BRIEF,
+    experiment: dict[str, Any]={'status':'IN_PROGRESS','case':str(case),'brief':BRIEF,
                 'model':'music-pipeline-completion-9b','quantization':'Q4_K_M',
                 'candidate_budget_per_condition':1,'repair_budget_per_candidate':2,
                 'seed':20261202,'labels_randomized':True,'human_feedback':None,

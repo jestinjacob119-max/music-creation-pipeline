@@ -7,8 +7,6 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
-import tempfile
 
 import pytest
 
@@ -16,11 +14,8 @@ from music_pipeline.state import (
     RunState,
     TransitionError,
     transition,
-    create_run,
-    EvidenceEnvelope,
     load_run,
     save_run,
-    brief_path,
     evidence_path,
     write_evidence,
     read_evidence,
@@ -281,7 +276,7 @@ class TestPersistence:
             checksums={"audio.wav": "abc123"},
             notes="test notes",
         )
-        p = evidence_path(tmp_path, "capability_check")
+        evidence_path(tmp_path, "capability_check")
         write_evidence(tmp_path, "capability_check", ev)
         read_back = read_evidence(tmp_path, "capability_check")
         assert read_back.stage == ev.stage
@@ -292,7 +287,7 @@ class TestPersistence:
     def test_evidence_envelope_defaults(self, tmp_path):
         from music_pipeline.state import EvidenceEnvelope
         ev = EvidenceEnvelope(stage="test_stage")
-        p = evidence_path(tmp_path, "test_stage")
+        evidence_path(tmp_path, "test_stage")
         write_evidence(tmp_path, "test_stage", ev)
         read_back = read_evidence(tmp_path, "test_stage")
         assert read_back.stage == "test_stage"

@@ -6,13 +6,10 @@ from __future__ import annotations
 import json
 import math
 import os
-import re
-from dataclasses import dataclass, field
 from enum import Enum, auto
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
-from .delivery import _validate_tags  # re-use tag vocabulary validation
 
 
 # ---------------------------------------------------------------------------
@@ -54,7 +51,7 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError('Unknown brief schema_version')
     if any(not isinstance(key, str) for key in brief):
         raise ValueError('Brief keys must be strings')
-    current = {}
+    current: Dict[str, Any] = {}
     new_fields = {'subject', 'emotion', 'vocal_type', 'duration_range'}
     if version == 1 and new_fields.intersection(brief):
         raise ValueError('Explicit intake fields require schema_version 2; never discard them')
@@ -350,7 +347,6 @@ def _check_monotonic_revision(run: Dict[str, Any], next_state: RunState) -> None
 
     # All other forward transitions require revision to increase by exactly 1
     # (or we just ensure it doesn't go down)
-    new_revision = last_revision + 1
     # We'll validate the caller passes the correct new revision
 
 
@@ -462,7 +458,7 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     return run
 
 
-def _atomic_persist_run(run_path: Path, run: Dict[str, Any], *, expected_revision=None, expected_state=None) -> None:
+def _atomic_persist_run(run_path: Path, run: Dict[str, Any], *, expected_revision: int | None = None, expected_state: str | None = None) -> None:
     """Persist JSON under a no-follow directory lock and optional compare-and-swap.
 
     A successful rename is the commit point. Power-loss durability is limited

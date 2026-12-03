@@ -1,4 +1,5 @@
 import unittest
+from typing import Any
 from music_pipeline.contracts import validate_brief
 
 CURRENT = {
@@ -83,8 +84,8 @@ class EnglishControlTests(unittest.TestCase):
         accepts = contracts.duration_matches
         for seconds in (240, 272, 300):
             self.assertTrue(accepts(CURRENT, seconds))
-        for seconds in (239.9, 300.1, float('nan'), float('inf'), True):
-            self.assertFalse(accepts(CURRENT, seconds))
+        for invalid_seconds in (239.9, 300.1, float('nan'), float('inf'), True):
+            self.assertFalse(accepts(CURRENT, invalid_seconds))
         legacy = {'genre_or_tradition':'folk','subject_emotional_journey':'legacy',
                   'duration':240,'instrumental_vs_sung':'instrumental','use':'research'}
         self.assertTrue(accepts(legacy, 240))
@@ -167,7 +168,7 @@ class EnglishControlTests(unittest.TestCase):
         self.assertNotIn('subject_emotional_journey', CURRENT)
 
     def test_invalid_current_intake_is_rejected_not_dropped(self):
-        malformed = [
+        malformed: list[dict[str, Any]] = [
             {'vocal_type': None}, {'vocal_type': 'auto'}, {'vocal_type': True},
             {'subject': ' '}, {'emotion': 12}, {'emotion': 'sad\x00hidden'},
             {'schema_version': 3}, {'schema_version': True}, {'schema_version': 2.0},
