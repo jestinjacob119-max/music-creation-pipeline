@@ -149,3 +149,8 @@ The canonical renderer config is `~/.music-skill/local-config.json`; the existin
 ## Private GitHub workflow and assets
 
 Source history and the improvement backlog live here. Verified historical final orchestra WAVs and editable score/MIDI companions are attached to the private research release, not committed as large Git blobs or metered LFS objects. Model weights, caches, private profiles and raw test renders are excluded. See `docs/GITHUB-WORKFLOW.md`, `docs/ASSET-POLICY.md` and `THIRD_PARTY_NOTICES.md`. Hosted Actions is disabled at the repository level to respect the free-only requirement; no hosted CI pass is claimed.
+- [Current status](docs/CURRENT-STATUS.md)
+- [Open improvement backlog](docs/ROADMAP.md)
+- [Private research release and music downloads](https://github.com/jestinjacob119-max/music-creation-pipeline/releases/tag/local-v5-20261203)
+
+Publication verification: both final WAVs, the58-file editable companion archive and the asset manifest are uploaded. All four GitHub asset digests match local SHA-256; the small uploaded companions were independently downloaded and checked. This is selected project backup, not all large local files.

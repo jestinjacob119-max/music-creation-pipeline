@@ -1,5 +1,5 @@
 {
-  "status": "PREPARED_LOCAL_NOT_YET_UPLOADED",
+  "status": "UPLOADED_REMOTE_DIGESTS_VERIFIED",
   "software_code_commit": "1dfeb4103bd7a872668f3b4ed065ebc3ae58fc41",
   "assets": [
     {
@@ -320,5 +320,7 @@
   "actions_enabled": false,
   "lfs_used": false,
   "all_large_local_files_backed_up": false,
-  "omitted_intermediate_metadata": "Two cache/stem receipt JSONs flagged by heuristic secret scanning were omitted; originals and the rejected candidate archive remain local. Source scores, MIDI, final WAVs and recovery receipts remain included."
+  "omitted_intermediate_metadata": "Two cache/stem receipt JSONs flagged by heuristic secret scanning were omitted; originals and the rejected candidate archive remain local. Source scores, MIDI, final WAVs and recovery receipts remain included.",
+  "release_url": "https://github.com/jestinjacob119-max/music-creation-pipeline/releases/tag/local-v5-20261203",
+  "release_id": 467650520
 }
