@@ -5,9 +5,8 @@ from typing import Any
 from .instrumental import validate_choice
 
 
-def _parse_object(text):
-    if not isinstance(text,str) or len(text.encode('utf-8'))>16000:
-        raise ValueError('Expected bounded model JSON text')
+def _load_json(text):
+    """Reject ambiguous fields at every depth in either bounded JSON layer."""
     def unique_pairs(pairs):
         result={}
         for key,value in pairs:
@@ -15,11 +14,32 @@ def _parse_object(text):
                 raise ValueError('Duplicate JSON field')
             result[key]=value
         return result
+    return json.loads(text,object_pairs_hook=unique_pairs,
+                      parse_constant=lambda value: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
+
+
+def _validate_json_data(value):
+    """JSON escapes must not smuggle invalid Unicode or overflowed numbers."""
     try:
-        value=json.loads(text,object_pairs_hook=unique_pairs,
-                         parse_constant=lambda value: (_ for _ in ()).throw(ValueError('Nonfinite JSON')))
+        json.dumps(value,ensure_ascii=False,allow_nan=False).encode('utf-8')
+    except (ValueError,UnicodeError) as error:
+        raise ValueError('Model JSON must contain finite numbers and valid Unicode') from error
+
+
+def _parse_object(text):
+    if not isinstance(text,str):
+        raise ValueError('Expected bounded model JSON text')
+    try:
+        encoded=text.encode('utf-8')
+    except UnicodeError as error:
+        raise ValueError('Model JSON text must contain valid Unicode') from error
+    if len(encoded)>16000:
+        raise ValueError('Expected bounded model JSON text')
+    try:
+        value=_load_json(text)
     except ValueError as error:
         raise ValueError('Model output must be exactly one JSON object') from error
+    _validate_json_data(value)
     return value
 
 
@@ -121,7 +141,8 @@ def _write_json_receipt(directory, name, value):
     from ..delivery import _open_directory, _write_at
     descriptor = _open_directory(Path(directory).absolute())
     try:
-        _write_at(descriptor, name, json.dumps(value, indent=2, ensure_ascii=False).encode('utf-8'))
+        # Lossless JSON escapes retain even lone surrogates in untrusted data.
+        _write_at(descriptor, name, json.dumps(value, indent=2, ensure_ascii=True).encode('utf-8'))
     finally:
         os.close(descriptor)
 
@@ -166,7 +187,8 @@ def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, sc
             attempt['response_raw_utf8']=raw.decode('utf-8',errors='replace')
             if len(raw)>1_048_576 or response.status!=200:
                 raise ValueError('Local inference response rejected: HTTP '+str(response.status)+' '+raw[:500].decode(errors='replace'))
-            data=json.loads(raw)
+            data=_load_json(raw)
+            _validate_json_data(data)
             attempt['response']=data
             if not isinstance(data,dict):
                 raise ValueError('Local response must be a JSON object')
@@ -184,13 +206,17 @@ def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, sc
             attempt['error']=str(error)
             prefix='Repair only these validation findings; preserve the locked brief and schema: '
             room=max(0,min(1500,prompt_limit-base_prompt_bytes-len(prefix.encode())))
-            feedback=str(error).encode()[:room].decode('utf-8',errors='ignore')
+            feedback=str(error).encode('utf-8',errors='backslashreplace')[:room].decode('utf-8',errors='ignore')
             repair={'role':'user','content':prefix+feedback}
             # Keep full failed outputs in receipts, not in an ever-growing prompt.
             messages=list(base_messages)
             previous=content
-            include_previous=(isinstance(previous,str) and base_prompt_bytes+
-                              len(previous.encode())+len(repair['content'].encode())<=prompt_limit)
+            try:
+                previous_bytes=previous.encode('utf-8') if isinstance(previous,str) else None
+            except UnicodeError:
+                previous_bytes=None
+            include_previous=(previous_bytes is not None and base_prompt_bytes+
+                              len(previous_bytes)+len(repair['content'].encode())<=prompt_limit)
             if include_previous and isinstance(previous,str):
                 messages.append({'role':'assistant','content':previous})
             messages.append(repair)

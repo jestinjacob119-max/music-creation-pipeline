@@ -1,7 +1,8 @@
 """Parent-authored executable spec; pure validators, no model/audio/network.
 
-Copied verbatim from .superpowers/sdd/task_plan/task_1_contract_acceptance.py
-into tests/ to replace any prior draft. All tests must pass against
+Logical assertions copied unchanged from
+.superpowers/sdd/task_plan/task_1_contract_acceptance.py; typing added.
+All tests must pass against
 music_pipeline.specialists.validate_specialist.
 """
 

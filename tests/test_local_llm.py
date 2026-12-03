@@ -59,3 +59,26 @@ class LocalModelTests(unittest.TestCase):
         except ImportError:
             self.fail('A usable bounded local-model adapter is missing')
         self.assertEqual(parse_choice(json.dumps(CHOICE),allowed_source_ids=[]),CHOICE)
+
+    def test_decoded_surrogates_are_plain_validation_errors_not_encoding_exceptions(self):
+        from music_pipeline.engines.local_llm import _parse_object
+        for text in ('{"reason":"\\ud800"}', '{"reason":"\\udc00"}',
+                     '{"\\ud800":"value"}', '{"nested":["\\udc00"]}', chr(0xD800)):
+            with self.subTest(text=repr(text)):
+                with self.assertRaises(ValueError) as caught:
+                    _parse_object(text)
+                self.assertIs(type(caught.exception), ValueError)
+                self.assertIn('Unicode', str(caught.exception))
+
+    def test_receipt_json_losslessly_escapes_arbitrary_decoded_strings(self):
+        from pathlib import Path
+        import tempfile
+        from music_pipeline.engines.local_llm import _write_json_receipt
+        value = {'response': {chr(0xD800): ['valid 羽🪶', chr(0xDC00), r'\ud800']}}
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            directory = Path(tmp)
+            _write_json_receipt(directory, 'fixture.json', value)
+            raw = (directory / 'fixture.json').read_bytes()
+        self.assertEqual(json.loads(raw), value)
+        self.assertIn(b'\\ud800', raw)
+        self.assertIn(b'\\udc00', raw)
