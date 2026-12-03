@@ -19,3 +19,21 @@ __pycache__/
 *.npz
 runs/
 .execution.json
+# Private local tooling and asset boundaries
+.DS_Store
+.gitleaks*.json
+.runtime/
+*.sf2
+*.sf3
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.bin
+*.zip
+*.tar
+*.tar.gz
+.planning/
+/task_plan.md
+/findings.md
+/progress.md!research/unreleased-regional-repair/source-files.zip

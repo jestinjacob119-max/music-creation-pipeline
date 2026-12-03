@@ -1,6 +1,6 @@
 # Local Music Creation Pipeline
 
-Research release candidate for Jestin's existing Mac. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
+Private research repository for Jestin's existing Mac. The current local software release is measured-orchestration-20261203-v5; see docs/CURRENT-STATUS.md for its exact qualification and unresolved outcomes. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
 
 ## What works, and what does not
 
@@ -9,7 +9,7 @@ Research release candidate for Jestin's existing Mac. The default CLI has actual
 - Exact note/syllable-controlled singing, commercial clearance, arbitrary languages/tunings and human-certified musical quality are not qualified. Fish speech is optional and is never a substitute for singing.
 - Context retrieval, validated choices, run resume, targeted revisions, explicit operator approval, attributable preferences, a declared five-item score comparison corpus, version snapshots/rollback and manifest-only cleanup are implemented. Preferences are workflow choices, not model retraining. The comparison set is finite and not a worldwide copyright search.
 - No cloud generation, paid fallback, public upload, voice cloning, provider-default change or scheduled service is performed.
-- The current compiler emits three parts, not the earlier full-orchestra arrangement. New model-origin instrumental runs in this checkout now execute a separate bounded PLAN call that consumes actual stage instructions/examples and changes the rendered score. It follows the motif clock and is not the complete specialist chain. The active immutable v3 remains unchanged. See `docs/BOUNDED-PLAN.md`. Full timbre coverage, automatic source/audience learning and automatic post-delivery cleanup are not complete. See `docs/SESSION-AUDIT.md` for the original-request reconciliation and adapter reliability fixes.
+- Current v5 new orchestral runs use a deterministic measured-palette projection with up to eight parts and section-dependent roles. Other qualified routes and legacy runs retain their recorded behavior. Separate bounded motif and PLAN calls are implemented; PLAN follows the motif clock and is not the complete independent specialist chain. Full timbre/articulation coverage, automatic source/audience learning, automatic post-delivery cleanup and musical/listening acceptance remain incomplete. See `docs/CURRENT-STATUS.md`, `docs/MEASURED-ORCHESTRATION.md` and `docs/SESSION-AUDIT.md`.
 
 ## Entry points
 
@@ -145,3 +145,7 @@ Version primitives live in `music_pipeline.versions`: `stage_version`, `verify_v
 - `docs/ACCEPTANCE.md` and `docs/FINAL-REPORT.md`: reconciled acceptance, review, remaining limitations and delivery paths when the final handoff is written.
 
 The canonical renderer config is `~/.music-skill/local-config.json`; the existing libraries are reused. Mac-only atomic publication was qualified on this host. Never infer Windows/Linux support from the use of Python.
+
+## Private GitHub workflow and assets
+
+Source history and the improvement backlog live here. Verified historical final orchestra WAVs and editable score/MIDI companions are attached to the private research release, not committed as large Git blobs or metered LFS objects. Model weights, caches, private profiles and raw test renders are excluded. See `docs/GITHUB-WORKFLOW.md`, `docs/ASSET-POLICY.md` and `THIRD_PARTY_NOTICES.md`. Hosted Actions is disabled at the repository level to respect the free-only requirement; no hosted CI pass is claimed.

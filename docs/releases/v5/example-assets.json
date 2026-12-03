@@ -1,0 +1,324 @@
+{
+  "status": "PREPARED_LOCAL_NOT_YET_UPLOADED",
+  "software_code_commit": "1dfeb4103bd7a872668f3b4ed065ebc3ae58fc41",
+  "assets": [
+    {
+      "asset": "orchestra-short-original.wav",
+      "bytes": 34905702,
+      "sha256": "63acfa460a4d806e71869d1bebf41b77a559b81473c049115d4e7b8c8421c282",
+      "original_relative_path": "Recovered-Orchestra-20261203-668e5ede/Short-Original/music.wav",
+      "historical_original_not_generated_by_v5": true
+    },
+    {
+      "asset": "orchestra-long-original.wav",
+      "bytes": 68659302,
+      "sha256": "ebab183c93f6b23acc38099c72c2bf5c66ca46d4e3e9694e1badbd5420365e47",
+      "original_relative_path": "Recovered-Orchestra-20261203-668e5ede/Long-Original/music.wav",
+      "historical_original_not_generated_by_v5": true
+    },
+    {
+      "asset": "orchestra-editable-companions.zip",
+      "bytes": 163114,
+      "sha256": "3e4baf078b1546829f1cd677b5e7fd08af7e25a46af5735ce880feb9e4a21b4a",
+      "members": [
+        {
+          "path": "Short-Original/Description.md",
+          "bytes": 1218,
+          "sha256": "5fdf7959116d7191cb47214ed71506d1da924611f7cb004fac7ed876dc3c296b"
+        },
+        {
+          "path": "Short-Original/Tags.md",
+          "bytes": 163,
+          "sha256": "69e2eadb969885d144eb2336b66e0c0f44ee8a2ca0a9a5d578340d4030fdf4f2"
+        },
+        {
+          "path": "Short-Original/production.json",
+          "bytes": 1091,
+          "sha256": "16cc16db598ce6899856fe53fc0dcde10ac3a2a04f2dc25837ed11d7d8e1d5ee"
+        },
+        {
+          "path": "Short-Original/recovery-verification.json",
+          "bytes": 1075,
+          "sha256": "ca9b37fc9280fd5dffced27490a0a6ca236fbb9d95e836c43f23f74e9803f16e"
+        },
+        {
+          "path": "Short-Original/Sources/comet.json",
+          "bytes": 306908,
+          "sha256": "9bb746d3bb0027f40a2ab8ff05cb1e9f8a8fbac72e16335244e74f53c09b964f"
+        },
+        {
+          "path": "Short-Original/Sources/compose_comet.py",
+          "bytes": 9111,
+          "sha256": "7597732dfcc3749d57a7a46703d2eedf2001519c079cf69b911311bf56c45e3a"
+        },
+        {
+          "path": "Short-Original/Original-Render/project.json",
+          "bytes": 306908,
+          "sha256": "9bb746d3bb0027f40a2ab8ff05cb1e9f8a8fbac72e16335244e74f53c09b964f"
+        },
+        {
+          "path": "Short-Original/Original-Render/report.json",
+          "bytes": 8420,
+          "sha256": "76599b16650f70830d8754bd67c4212b380bfb72a1aedeb329cd25b74be391a4"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi_routing.json",
+          "bytes": 1767,
+          "sha256": "e5458d4d0a057224f799eac69ba5545b2e7d12ae89e9265c719db378b37bae5d"
+        },
+        {
+          "path": "Short-Original/Original-Render/composition.mid",
+          "bytes": 14019,
+          "sha256": "840f9f4e9d407c0ac7c8beeb43a1c98ef3a05d06f2c9be35f529bbd051fae08e"
+        },
+        {
+          "path": "Short-Original/Original-Render/score.mid",
+          "bytes": 14019,
+          "sha256": "3b155925b8aa11476dfe54feb54dc4226ddf00823b75bad26132a2ef69d3fff4"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/drums.mid",
+          "bytes": 822,
+          "sha256": "8465b491cf3c68f4c34bb11a7d4556e9f347f97e02a2d43618d8e1d01e377c55"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/bassoon.mid",
+          "bytes": 310,
+          "sha256": "3234958debe58d439202d27156f27bc96958869aa57ffa8e1a134e72f58ae3ac"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/clarinet.mid",
+          "bytes": 346,
+          "sha256": "5b99ee499de50540fca4e7b35c7a6ae066e665a1c6b1090b2617ec5df71a8d06"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/flute.mid",
+          "bytes": 399,
+          "sha256": "6c1b5c766dbb5fa2c1922487c40121ca9084cb56d7f30efc49a786cece496610"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/timpani.mid",
+          "bytes": 587,
+          "sha256": "36a2c10a8788e197e1193925b37f80742c5e1ccfe189ed24e68af2f9d2d7a2b7"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/violins1.mid",
+          "bytes": 1363,
+          "sha256": "20c5553aaca7e48d0b7e47913a0b461af9d278fc6f1c5e54af7ab28f57ff7a67"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/violins2.mid",
+          "bytes": 1073,
+          "sha256": "8730aaae1bc5b363d869fe533dd521c1f4c7140133be328c6718926e4152b198"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/viola.mid",
+          "bytes": 1360,
+          "sha256": "6a2b7314dcfdc9df7ac773a4528d93620c3bf2efa24012a7573ed0bd8ac4998b"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/glock.mid",
+          "bytes": 1282,
+          "sha256": "9d23713be28b57c8bcc2b4d01bdbe315daaaf86a399d85ae7f76a65055256d0f"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/strings.mid",
+          "bytes": 1362,
+          "sha256": "9ad7067fd97bc0b33c7c5547f52e58cbd4710b5a4ce1e2d4bc956c411a732419"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/tuba.mid",
+          "bytes": 235,
+          "sha256": "8c3d89e854de29185191ad99460eee48b886c35ca76ea587dcc441d388201eed"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/bass.mid",
+          "bytes": 591,
+          "sha256": "72185e994a60901e723b2cd115f8604a9053e38550ad0ee85eeb820cfd6c6c55"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/cello.mid",
+          "bytes": 592,
+          "sha256": "668ed10b0c4839005c6885217a20029bc06319c43cd0857d00386eb1edf85869"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/harp.mid",
+          "bytes": 3039,
+          "sha256": "b6b2080b376aea85c20984f0327f0b599fe4fe42f12612157e54960b00cc8b5d"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/oboe.mid",
+          "bytes": 219,
+          "sha256": "0c2d28aff12f654eeb5dfd14f547ad1e55b1cb74da33fd1e90fc2569ec152560"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/trombone.mid",
+          "bytes": 367,
+          "sha256": "20345d7cd3a924e488d819b3425ca9802f1cbfe9369d8e1b74a8a4a03f5adcf7"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/horn.mid",
+          "bytes": 961,
+          "sha256": "602799dba86eb7fba8a8eaa1f718251c9d9dd7f6c0001bc05a73b1db8161d62b"
+        },
+        {
+          "path": "Short-Original/Original-Render/midi/trumpet.mid",
+          "bytes": 794,
+          "sha256": "055e0d1bdf6521cb7fa8f3b53f8b8dd92b8a058937e55da7c809df6de62b7b33"
+        },
+        {
+          "path": "Long-Original/Description.md",
+          "bytes": 1236,
+          "sha256": "34375d49c02bc63b748b62e449216232c8936dae106175a3d3539608ede5b944"
+        },
+        {
+          "path": "Long-Original/Tags.md",
+          "bytes": 163,
+          "sha256": "69e2eadb969885d144eb2336b66e0c0f44ee8a2ca0a9a5d578340d4030fdf4f2"
+        },
+        {
+          "path": "Long-Original/production.json",
+          "bytes": 1096,
+          "sha256": "a72572fe649660bbcfbe62a5df20ecf2ebbf351f8a20e52712d232583b32ee5d"
+        },
+        {
+          "path": "Long-Original/recovery-verification.json",
+          "bytes": 1078,
+          "sha256": "b8ba0c564a7aae1c66becb20bfca046209a8e273630b6057baaa4b234dc5b7c6"
+        },
+        {
+          "path": "Long-Original/Sources/comet4.json",
+          "bytes": 633075,
+          "sha256": "d61499501ed1aadb84146ce9c28f4384330c314c0c053be448bbe6fbd0174f46"
+        },
+        {
+          "path": "Long-Original/Sources/compose_comet_4min.py",
+          "bytes": 11957,
+          "sha256": "e0d408a6b0c01ff3f50225143111ed57c0128affa36e843237d607c0d188b43a"
+        },
+        {
+          "path": "Long-Original/Original-Render/project.json",
+          "bytes": 633075,
+          "sha256": "d61499501ed1aadb84146ce9c28f4384330c314c0c053be448bbe6fbd0174f46"
+        },
+        {
+          "path": "Long-Original/Original-Render/report.json",
+          "bytes": 9018,
+          "sha256": "08f16388fe34af040f5ba6121228bc4984ac34af9bf1295fe2c5b5083aea974f"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi_routing.json",
+          "bytes": 1767,
+          "sha256": "e5458d4d0a057224f799eac69ba5545b2e7d12ae89e9265c719db378b37bae5d"
+        },
+        {
+          "path": "Long-Original/Original-Render/composition.mid",
+          "bytes": 27942,
+          "sha256": "af20ae31d993675a049789dc6a06d40ed8174befa3a1079ecd15ef89a81fbb3b"
+        },
+        {
+          "path": "Long-Original/Original-Render/score.mid",
+          "bytes": 27942,
+          "sha256": "34ae5caba58136d6c334e4f227305db282d7073c181b8eb1cf15965e8330db6c"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/drums.mid",
+          "bytes": 1479,
+          "sha256": "e8656ad0df4211e38563848307be8fa7c047f371fe845d79a2fba2ef9b72365e"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/bassoon.mid",
+          "bytes": 327,
+          "sha256": "b0ee68943dc32927dfa8f2db93ecf1fff070ddad226171311538371edda827ce"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/clarinet.mid",
+          "bytes": 404,
+          "sha256": "2d248d6a630035c8c7d74e628735c21d9621fba02f39429a0326a85ccd0dd3fc"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/flute.mid",
+          "bytes": 737,
+          "sha256": "a5d14e0694de35c900881d945afc8fefc1e2948e6cf8ab8895d470aa631231a1"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/timpani.mid",
+          "bytes": 1037,
+          "sha256": "36e7d2af16272b2faf790c7ed6ad69e3555afeae8dc69dd315fff88fe4ab867d"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/violins1.mid",
+          "bytes": 2580,
+          "sha256": "64f167be0bdee48ce04b7d7c66290a3747459fd89ac0b9c5bb3a5fe9e4032a49"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/violins2.mid",
+          "bytes": 1996,
+          "sha256": "9ea07b45d5ab5643fa4fa173da91d8cf3206ec2457d8b143650ffd88db719812"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/viola.mid",
+          "bytes": 2577,
+          "sha256": "10619411d318c8db5b51d424f69b0ac1aac76ef3e0f9a7fd5c59808839e5c27a"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/glock.mid",
+          "bytes": 2580,
+          "sha256": "791d465bb4a44e8de21060cec45bdcfa156fd4ea0653c7495eab8a3f2b08e221"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/strings.mid",
+          "bytes": 2579,
+          "sha256": "0ba34b58062a0fce58ebdbf3e2448902f23c0be163edfe3d7c355857837ad569"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/tuba.mid",
+          "bytes": 324,
+          "sha256": "36d98b1e46901086cce564a930b3f1d1399e8a4c8a1426c56d88484c30c1737a"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/bass.mid",
+          "bytes": 1040,
+          "sha256": "d8628fea110647f98acafc0b3cd88ed3a06cf4678740572df3089b60cb23a2bc"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/cello.mid",
+          "bytes": 1041,
+          "sha256": "eb82d9d90641be5eff8bd1cdb0a83a078cb53300f8cf2f4ac1b8e795b4f1a20d"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/harp.mid",
+          "bytes": 6320,
+          "sha256": "983bd124769b94c0c9c89165484e8ef35bda1eb7d58bad0b4bfc89ccac59da52"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/oboe.mid",
+          "bytes": 517,
+          "sha256": "cbf47916bce6b69aa639f79161cd8dd074f5f6e1ec9027d398ef34e865e5143f"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/trombone.mid",
+          "bytes": 784,
+          "sha256": "46a2205086fa5da7a625694e9dd0665d8ac31718ad19ef00517947b9aa2f05d4"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/horn.mid",
+          "bytes": 1980,
+          "sha256": "0c781790cfa106752b6e53c67eaf37855a19945c73ac333ac6ab95dc67ba53bf"
+        },
+        {
+          "path": "Long-Original/Original-Render/midi/trumpet.mid",
+          "bytes": 1612,
+          "sha256": "61641e0b4754e9e6a16ce96c8d699a442439bb8169e2d46d06205e45ce7190b5"
+        }
+      ]
+    }
+  ],
+  "asset_count": 3,
+  "total_bytes": 103728118,
+  "source_and_historical_audio_are_distinct": true,
+  "actions_enabled": false,
+  "lfs_used": false,
+  "all_large_local_files_backed_up": false,
+  "omitted_intermediate_metadata": "Two cache/stem receipt JSONs flagged by heuristic secret scanning were omitted; originals and the rejected candidate archive remain local. Source scores, MIDI, final WAVs and recovery receipts remain included."
+}

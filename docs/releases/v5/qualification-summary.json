@@ -1,0 +1,61 @@
+{
+  "status": "V5_SOFTWARE_RELEASE_COMPLETE_ACTIVE_MUSICAL_GATES_OPEN",
+  "active_version": "measured-orchestration-20261203-v5",
+  "active_digest": "08d85f273c6fd8bebf737c95ea1d6f2f29f21c4b999ef72df5b7258ef47a7824",
+  "components": 252,
+  "source_commit": "1dfeb4103bd7a872668f3b4ed065ebc3ae58fc41",
+  "suite_summary": "230 passed, 1 skipped, 134 subtests passed in 133.13s (0:02:13)",
+  "static_files": 67,
+  "ordinary_model_package": {
+    "run": "$HOME/Desktop/OutPut/Music-Work/Tests/Nine-Fixes-20261203-668e5ede/orchestration-v5-release/finish-b163ba6bc8/ordinary-runs/request-f48070d509e743d58663318691db8faf/run-9c1d5f164edc",
+    "preview": "$HOME/Desktop/OutPut/Music-Work/Tests/Nine-Fixes-20261203-668e5ede/orchestration-v5-release/finish-b163ba6bc8/ordinary-runs/request-f48070d509e743d58663318691db8faf/run-9c1d5f164edc/preview",
+    "duration": "26.000000",
+    "description_words": 178,
+    "motif_attempts": 1,
+    "plan_attempts": 1,
+    "motif_usage": {
+      "prompt_tokens": 3980,
+      "completion_tokens": 118,
+      "total_tokens": 4098,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "plan_usage": {
+      "prompt_tokens": 4907,
+      "completion_tokens": 74,
+      "total_tokens": 4981,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "resume_unchanged": true,
+    "complete_package_verified": true,
+    "maximum_unicode_fields_preserved": true,
+    "supplied_choices_bypass": false,
+    "audition_approved": false
+  },
+  "actual_tracks": 8,
+  "default_resume_unchanged_files": 165,
+  "rollback_rehearsed": true,
+  "baseline_retained": "motif-budget-20261203-v4",
+  "baseline_digest": "b4c90f3ddc80d0c090061e22b4dd1c448efa5a32774336f91d677c30c8547605",
+  "native_singing_skipped": true,
+  "new_vocals": 0,
+  "new_downloads": 0,
+  "task_model_and_server_stopped": true,
+  "all_nine_complete": false,
+  "full_specialist_chain_complete": false,
+  "musical_acceptance": false,
+  "receipt_sha256": {
+    "quality.json": "3ddb18c2cdc710d621783ca514c9b50b7c5793bedbe378244479ae64c1558e65",
+    "full-audio-model-suite.json": "52a8d1efbfa7c6f71685eac40273c40530a7147b0fb8a086691a0e2c0ed27092",
+    "ordinary-cli-verification.json": "1ccedef75da98b8c34f1c6818c85c853366d7391bae4951e5320bf33a72c736c",
+    "ordinary-orchestration-check.json": "ac398af42bf3d799942fd1b6b07c50956813269a5133a3ed0cdba78a38a825d9",
+    "rollback-verification.json": "984d99d240f08f4b8085825283703285a9f609ea71ed671942fe7aef9e9765c5",
+    "activation-readback.json": "e1fca088b75911a3028ce6e0bda079d715cb191bcbf73da40bf3ef2a501b7fd4",
+    "default-resume-verification.json": "8e89e0649909f7b5ec8d05b4d4001fda558f01c7e7dcd66cb811c7dfe0ac4e90",
+    "task-resources-stopped.json": "280182dea4e1f6b409e7478c58e1ea5d770ef8ac8baa773e60014b0a74c8ae0a"
+  },
+  "evidence_root": "$HOME/Desktop/OutPut/Music-Work/Tests/Nine-Fixes-20261203-668e5ede/orchestration-v5-release/finish-b163ba6bc8"
+}

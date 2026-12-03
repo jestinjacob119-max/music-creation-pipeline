@@ -1,0 +1,26 @@
+# Disabled template. Repository Actions is also disabled. Enabling needs a verified no-charge budget.
+name: Static quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: static-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check -r .github/workflow-templates/requirements-static.txt
+      - run: python -B scripts/check_quality.py
+# Static checks only. No cloud runtime/audio/model/singing or artistic acceptance is established.
