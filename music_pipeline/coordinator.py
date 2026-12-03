@@ -90,13 +90,18 @@ def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
     request_root=root/("request-"+uuid.uuid4().hex)
     _mkdir(request_root)
     path=create_run(request_root,validate_brief(brief))
+    run=load_run(path)
+    run['evidence']['plan_stage_version']=1
+    save_run(run)
     return resume(path,stop_after=stop_after,**options)
 
 
 def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,endpoint='http://127.0.0.1:1234/v1',model='music-pipeline-completion-9b'):
+    if stop_after not in {'plan','render','audition'}:raise ValueError('Unsupported stop_after checkpoint')
     path=_owned(path)
     with _lease(path):
         run=load_run(path);brief=run['brief']
+        if 'bounded_plan' in run['evidence']:_load_bounded_plan(path,run)
         if choices is not None:
             choices=validate_choice(choices)
             if 'choice' in run['evidence'] and choices!=run['evidence']['choice']:
@@ -107,6 +112,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
             while True:
                 state=RunState[run['state']]
                 if stop_after=='plan' and state==RunState.PLAN:return run
+                if stop_after=='render' and state==RunState.RENDER:return run
                 if state in {RunState.AUDITION_PENDING,RunState.DELIVERED,RunState.CLEANED}:
                     if run['evidence'].get('preview_files'):
                         _verify_preview(path,run['evidence']['preview_files'],take_index=run['evidence'].get('take_index',1))
@@ -156,7 +162,10 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                         if not words:raise ValueError('Supply the original frozen lyrics')
                         run=transition(run,state,RunState.ARRANGE,{'lyrics':words,'exact_note_alignment':False})
                 elif state==RunState.ARRANGE:
-                    if brief['instrumental_vs_sung']=='instrumental':compile_score(brief,run['evidence']['choice'])
+                    if brief['instrumental_vs_sung']=='instrumental':
+                        eligible=(run['evidence'].get('plan_stage_version')==1 and 'model_receipt' in run['evidence'].get('choice_origin',{}))
+                        if eligible:_ensure_bounded_plan(path,run,assisted=assisted,endpoint=endpoint,model=model)
+                        compile_score(brief,run['evidence']['choice'],plan=run['evidence'].get('bounded_plan'))
                     run=transition(run,state,RunState.RENDER,{})
                 elif state==RunState.RENDER:
                     name=run['evidence'].get('active_job')
@@ -168,7 +177,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=True,e
                     else:
                         name='engine-'+uuid.uuid4().hex
                         run['evidence']['active_job']=name;save_run(run)
-                        if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name)
+                        if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name,plan=run['evidence'].get('bounded_plan'))
                         else:
                             from .engines.singing import render_singing
                             receipt=render_singing(brief,run['evidence']['lyrics'],path/name)
@@ -290,3 +299,58 @@ def _load_receipt(path,run):
     checksum=run['evidence'].get('engine_receipt_sha256')
     if checksum and hashlib.sha256(raw).hexdigest()!=checksum:raise ValueError('Engine receipt changed after validation')
     return json.loads(raw)
+
+def _data_digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+
+def _plan_receipt_path(path,run):
+    job=run['evidence'].get('plan_job')
+    if not isinstance(job,str) or not re.fullmatch(r'plan-[0-9a-f]{32}',job):
+        raise ValueError('Invalid canonical PLAN receipt owner')
+    return path/job/'model-receipt.json'
+
+
+def _load_bounded_plan(path,run):
+    from .versions import _read
+    from .planning import validate_plan
+    raw=_read(_plan_receipt_path(path,run))
+    expected=run['evidence'].get('plan_receipt_sha256')
+    if not expected or hashlib.sha256(raw).hexdigest()!=expected:
+        raise ValueError('PLAN receipt changed after validation')
+    report=json.loads(raw)
+    if (report.get('status')!='VALIDATED_BOUNDED_PLAN' or report.get('stage')!='plan' or
+            report.get('brief_sha256')!=_data_digest(run['brief']) or
+            report.get('choice_sha256')!=run['evidence'].get('plan_origin_choice_sha256')):
+        raise ValueError('PLAN receipt is not bound to the frozen inputs')
+    plan=validate_plan(report.get('plan'),allowed_source_ids=report.get('source_ids_supplied',[]))
+    if plan!=run['evidence'].get('bounded_plan'):raise ValueError('PLAN receipt differs from recorded controls')
+    return plan
+
+
+def _ensure_bounded_plan(path,run,*,assisted,endpoint,model):
+    from .engines.local_llm import request_plan
+    from .planning import validate_plan
+    from .versions import _read
+    if 'bounded_plan' in run['evidence']:return _load_bounded_plan(path,run)
+    existing='plan_job' in run['evidence']
+    if not existing:
+        run['evidence']['plan_job']='plan-'+uuid.uuid4().hex
+        save_run(run)  # reserve the stage job before inference; restart cannot reset it
+    target=_plan_receipt_path(path,run)
+    if existing:
+        if not target.is_file():raise ValueError('PLAN budget interrupted; explicit operator review required, no automatic reroll')
+        report=json.loads(_read(target))
+        if report.get('status')!='VALIDATED_BOUNDED_PLAN':
+            raise ValueError('PLAN budget exhausted; retained failure, no automatic reroll')
+    else:
+        report=request_plan(run['brief'],run['evidence']['choice'],target.parent,
+                            assisted=assisted,endpoint=endpoint,model=model)
+    if (report.get('stage')!='plan' or report.get('brief_sha256')!=_data_digest(run['brief']) or
+            report.get('choice_sha256')!=_data_digest(run['evidence']['choice'])):
+        raise ValueError('PLAN receipt input identity mismatch')
+    plan=validate_plan(report.get('plan'),allowed_source_ids=report.get('source_ids_supplied',[]))
+    run['evidence'].update(bounded_plan=plan,plan_receipt_sha256=hashlib.sha256(_read(target)).hexdigest(),
+                           plan_origin_choice_sha256=report['choice_sha256'])
+    save_run(run)
+    return plan

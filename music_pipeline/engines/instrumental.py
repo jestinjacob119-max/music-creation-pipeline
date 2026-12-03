@@ -56,10 +56,13 @@ def validate_choice(choice, *, allowed_source_ids=None):
     return copy.deepcopy(choice)
 
 
-def compile_score(brief, choice):
+def compile_score(brief, choice, *, plan=None):
     """Choose notes musically; compute all event arithmetic in tools, not an LLM."""
     brief = validate_brief(brief)
     choice = validate_choice(choice)
+    if plan is not None:
+        from ..planning import validate_plan
+        plan = validate_plan(plan)
     allowed_locked={'_user_locked_tuning','_user_locked_meter','_user_locked_tempo'}
     if any(key.startswith('_user_locked_') and key not in allowed_locked for key in brief):
         raise ValueError('Locked control is not implemented by this compiler')
@@ -100,9 +103,13 @@ def compile_score(brief, choice):
     if not 30 <= bpm <= 300 or bars>512:
         raise ValueError('Requested duration cannot fit supported clock limits')
     sections: list[Section]=[]
+    lengths = None
+    if plan is not None:
+        from ..planning import section_lengths
+        lengths = section_lengths(bars, plan)
     for index,name in enumerate(('opening','contrast','return','ending')):
-        start = index*bars//4
-        end = (index+1)*bars//4
+        start = sum(lengths[:index]) if lengths else index*bars//4
+        end = start+lengths[index] if lengths else (index+1)*bars//4
         sections.append({'id':name,'start_bar':start,'bars':end-start,
                          'intent':['state the idea','change support and phrasing','return with development','release the question'][index]})
     score: dict[str, Any]={'schema':'music-production/v1','title':choice['title'],'version':'1.0.r1',
@@ -114,6 +121,10 @@ def compile_score(brief, choice):
                    'high_point':{'section':'return','means':'register, support and phrasing'},
                    'sections':[{'section':s['id'],'leads':'lead','differs':s['intent']} for s in sections]},
            'harmony':[],'decisions':['Source heuristics are contextual, not universal musical bans.']}
+    if plan is not None:
+        score['plan']['high_point'] = {'section':plan['high_point'], 'means':'section-specific note velocity, not a listening judgment'}
+        score['decisions'].append('Bounded PLAN reason (reference data): '+plan['reason'])
+        score['decisions'].append('Bounded PLAN ending: '+plan['ending'])
     if genre=='orchestral':score['mix']['dynamics']='wide'
     programs=INSTRUMENTS[genre]
     for index,(name,role,level,pan) in enumerate((('lead','melody',-22,0),('harmony','harmony',-29,-.2),('bass','bass',-28,.1))):
@@ -131,12 +142,20 @@ def compile_score(brief, choice):
     def add(track,on,pitch,length,velocity,phrase):
         if on>=performance_end:return
         length=min(length,performance_end-on)
+        if plan is not None:
+            velocity += 7 if phrase==plan['high_point'] else -3
+            if phrase=='ending' and plan['ending']=='taper':
+                ending_start=sections[-1]['start_bar']*4
+                progress=(on-ending_start)/max(1,performance_end-ending_start)
+                velocity=round(velocity*(1-.65*max(0,min(1,progress))))
+            velocity=max(1,min(127,velocity))
         ident=track['id']+'_'+str(len(track['notes']))
         track['notes'].append({'id':ident,'on':on,'duration':length,'pitch':int(pitch),'phrase':phrase})
         track['performance']['notes'][ident]={'velocity':int(velocity),'timing_ms':0,'gate':.9}
     phrase_bars,pattern=RHYTHMS[choice['rhythm_id']]
-    for start_bar in range(0,bars,phrase_bars):
-        section=next(s for s in sections if s['start_bar']<=start_bar<s['start_bar']+s['bars'])
+    starts = ([(bar,s) for s in sections for bar in range(s['start_bar'],s['start_bar']+s['bars'],phrase_bars)]
+              if plan is not None else [(bar,next(s for s in sections if s['start_bar']<=bar<s['start_bar']+s['bars'])) for bar in range(0,bars,phrase_bars)])
+    for start_bar,section in starts:
         motif=list(choice['motif'])
         positions=pattern
         if section['id']=='contrast' and choice['development']=='fragment':
@@ -146,10 +165,15 @@ def compile_score(brief, choice):
         for index,((offset,length),pitch) in enumerate(zip(positions,motif)):
             if section['id']=='ending' and start_bar>=bars-1 and index>3:continue
             velocity=68+[0,4,7,10,8,5,2,0][index]
-            if section['id']=='contrast':velocity-=7
-            if section['id']=='return':velocity+=5
+            if plan is None:
+                if section['id']=='contrast':velocity-=7
+                if section['id']=='return':velocity+=5
             on=start_bar*4+offset
             if section['id']=='return' and choice['development']=='augment':length*=1.4
+            if plan is not None:
+                section_end=(section['start_bar']+section['bars'])*4
+                if on>=section_end:continue
+                length=min(length,section_end-on)
             add(lead,on,pitch,length,velocity,section['id'])
     for bar in range(bars):
         symbol=choice['chords'][(bar//2)%len(choice['chords'])]
@@ -174,7 +198,7 @@ RUNTIME_PYTHON = Path('/opt/anaconda3/bin/python3')
 CANONICAL_CONFIG = Path('/Users/jestin/.music-skill/local-config.json')
 
 
-def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG):
+def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None):
     """Compile, validate and render in a fresh job, independently decoding its WAV."""
     import hashlib
     import json
@@ -182,7 +206,7 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG):
     import subprocess
     import time
     from ..delivery import _open_directory
-    score = compile_score(brief,choice)
+    score = compile_score(brief,choice,plan=plan)
     workdir = Path(workdir).absolute()
     parent_fd = _open_directory(workdir.parent)
     try:
@@ -235,7 +259,7 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG):
              'report':str(rendered/'report.json'), 'audition_approved':False,
              'audio':{'duration':seconds,'sample_rate':int(audio_stream['sample_rate']),'channels':audio_stream['channels'],'codec':audio_stream['codec_name'],'decoded':True,
                       'bytes':wav.stat().st_size,'sha256':hashlib.sha256(wav.read_bytes()).hexdigest()},
-             'runtime_seconds':time.monotonic()-started,'executions':execution,
+             'runtime_seconds':time.monotonic()-started,'executions':execution,'bounded_plan':plan,
              'runtime':{'python':str(RUNTIME_PYTHON),'studio_sha256':hashlib.sha256(STUDIO.read_bytes()).hexdigest(),
                         'config_path':str(config_path),'config_sha256':hashlib.sha256(config_path.read_bytes()).hexdigest(),
                         'soundfont_sha256':config['soundfont']['sha256']},

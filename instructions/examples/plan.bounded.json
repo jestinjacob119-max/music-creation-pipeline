@@ -1,0 +1,15 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "bounded_plan": {
+    "section_weights": [
+      1,
+      2,
+      3,
+      1
+    ],
+    "high_point": "return",
+    "ending": "taper",
+    "reason": "Give the developed return space, then reduce the phrase energy into the release.",
+    "source_ids": []
+  }
+}

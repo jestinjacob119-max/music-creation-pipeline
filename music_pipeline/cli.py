@@ -15,10 +15,10 @@ def main(argv=None):
     intake=sub.add_parser('brief');intake.add_argument('--output',type=Path,required=True)
     new=sub.add_parser('new');new.add_argument('--brief',type=Path,required=True)
     new.add_argument('--root',type=Path,default=OUTPUT_ROOT/'Runs')
-    new.add_argument('--stop-after',choices=['plan','audition'],default='audition')
+    new.add_argument('--stop-after',choices=['plan','render','audition'],default='audition')
     for name in ('resume','status'):
         cmd=sub.add_parser(name);cmd.add_argument('--run',type=Path,required=True)
-        if name=='resume':cmd.add_argument('--stop-after',choices=['plan','audition'],default='audition')
+        if name=='resume':cmd.add_argument('--stop-after',choices=['plan','render','audition'],default='audition')
     for cmd in (new,sub.choices['resume']):
         cmd.add_argument('--choices',type=Path)
         cmd.add_argument('--lyrics',type=Path)
