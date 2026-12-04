@@ -405,11 +405,9 @@ def approve_run(path,approval):
     run=_approve_run_locked(path,approval)
     if run['evidence'].get('cleanup_lifecycle_version')==1:
         from .cleanup import finish_delivery
-        try:return finish_delivery(path)
-        except Exception:
-            # Shared finish_delivery recorded the failure for every public caller.
-            # Preserve approval's already-published delivery return contract.
-            return load_run(_owned(path))
+        # Only the shared helper can confirm this particular failure was recorded.
+        # Recorder/lease/load/save failures must remain visible to the caller.
+        return finish_delivery(path,return_on_recorded_failure=True)
     return run
 
 

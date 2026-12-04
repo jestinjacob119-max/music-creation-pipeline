@@ -158,3 +158,35 @@ def test_manifest_publication_interruption_adopts_only_exact_owned_manifest(tmp_
     recovered=c.resume(path)
     assert recovered['state']=='CLEANED'
     assert recovered['evidence']['cleanup_result']['removed']==['tmp/owned.tmp']
+
+
+def test_f1_approval_returns_confirmed_newer_completed_state_without_retries(tmp_path,monkeypatch):
+    from music_pipeline import contracts,specialist_workflow
+    run=pending(tmp_path,monkeypatch);path=Path(run['_path'])
+    cleanup.create_disposable(path,'tmp/owned.tmp',b'explicit synthetic disposable',producer=LABEL)
+    original_transition=contracts.transition;original_export=c.export_piece;original_cleanup=cleanup.apply_cleanup
+    commits=[];exports=[];applications=[]
+    def committed_then_error(current,expected,next_state,evidence):
+        result=original_transition(current,expected,next_state,evidence)
+        if next_state==contracts.RunState.CLEANED:
+            commits.append(((path/'state.json').read_bytes(),(path/'state.json').stat().st_mtime_ns))
+            raise OSError('synthetic post-CAS notification failure')
+        return result
+    def export(*args,**kwargs):
+        exports.append(args[1]);return original_export(*args,**kwargs)
+    def apply(plan,**kwargs):
+        applications.append(plan);return original_cleanup(plan,**kwargs)
+    def forbidden(*args,**kwargs):raise AssertionError('No native/inference retry after synthetic delivery')
+    monkeypatch.setattr(contracts,'transition',committed_then_error)
+    monkeypatch.setattr(c,'export_piece',export)
+    monkeypatch.setattr(cleanup,'apply_cleanup',apply)
+    monkeypatch.setattr(c,'render_choices',forbidden)
+    monkeypatch.setattr(c,'request_choice',forbidden)
+    monkeypatch.setattr(specialist_workflow,'invoke',forbidden)
+    result=c.approve_run(path,APPROVAL)
+    assert result['state']=='CLEANED' and result['evidence']['cleanup_status']=='COMPLETE'
+    assert ((path/'state.json').read_bytes(),(path/'state.json').stat().st_mtime_ns)==commits[0]
+    assert len(exports)==1 and len(applications)==1 and len(commits)==1
+    assert not (path/'tmp/owned.tmp').exists()
+    assert c._preview_hashes(Path(result['evidence']['final_package']))==result['evidence']['final_files']
+    assert result['evidence']['final_files']['music.wav']==run['evidence']['preview_files']['music.wav']

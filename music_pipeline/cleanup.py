@@ -491,22 +491,56 @@ def apply_cleanup(plan, *, dry_run=True):
             os.close(directory)
 
 
-def finish_delivery(run_path):
-    """Shared failure boundary for approval AND resume, after every lease is released."""
+def finish_delivery(run_path, *, return_on_recorded_failure=False):
+    """Return a failed delivery only after this error's status is saved and confirmed.
+
+    Resume keeps the default original-exception contract. Approval opts into a
+    returned delivery; unrecordable failures always propagate with both causes.
+    """
     from .coordinator import _owned,_lease
     from .state import load_run,save_run
+    if type(return_on_recorded_failure) is not bool:
+        raise ValueError('Explicit recorded-cleanup-failure return policy required')
     root=_owned(run_path)
     try:return _finish_delivery(root)
     except Exception as exc:
         # Reload under a fresh lease and use save_run's CAS. Never downgrade a
         # newer completed state, including a successful CAS followed by an error.
-        with _lease(root):
-            current=load_run(root)
-            if current['state']=='DELIVERED' and current['evidence'].get('cleanup_lifecycle_version')==1:
-                current['evidence']['cleanup_status']='INCOMPLETE'
-                current['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
-                save_run(current)
+        confirmed=None
+        try:
+            with _lease(root):
+                current=load_run(root)
+                if current['state']=='DELIVERED' and current['evidence'].get('cleanup_lifecycle_version')==1:
+                    prior_revision=current['revision']
+                    current['evidence']['cleanup_status']='INCOMPLETE'
+                    current['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
+                    save_run(current)
+                    observed=load_run(root)
+                    if (current['revision']<=prior_revision or
+                            any(observed.get(k)!=current.get(k) for k in ('_path','state','revision','evidence'))):
+                        raise RuntimeError('Cleanup failure status write could not be confirmed')
+                    confirmed=observed
+                elif current['state']=='CLEANED':
+                    confirmed=_confirmed_cleaned(root,current)
+        except Exception as recording_error:
+            raise recording_error from exc
+        if return_on_recorded_failure and confirmed is not None:
+            return confirmed
         raise
+
+
+def _confirmed_cleaned(root,run):
+    """Read-only completed-state proof; never rerun export, inference or deletion."""
+    plan=cleanup_plan(root);journal=_load_journal(root)
+    if (run['state']!='CLEANED' or journal is None or journal['status']!='COMPLETE' or
+            any(t['disposition']!='removed' for t in journal['targets']) or
+            run['evidence'].get('cleanup_status')!='COMPLETE' or 'cleanup_result' not in run['evidence']):
+        raise ValueError('Completed cleanup journal/state evidence missing or contradictory')
+    for row,target in zip(plan['eligible'],journal['targets']):
+        original=root/_relative(row['path']);quarantined=root/journal['quarantine']/target['name']
+        if original.exists() or original.is_symlink() or quarantined.exists() or quarantined.is_symlink():
+            raise ValueError('Completed cleanup target reappeared')
+    return run
 
 
 def _finish_delivery(run_path):
@@ -521,15 +555,7 @@ def _finish_delivery(run_path):
             return run
         verify_delivered(run)
         if run['state']=='CLEANED':
-            plan=cleanup_plan(root);journal=_load_journal(root)
-            if (journal is None or journal['status']!='COMPLETE' or any(t['disposition']!='removed' for t in journal['targets']) or
-                    run['evidence'].get('cleanup_status')!='COMPLETE' or 'cleanup_result' not in run['evidence']):
-                raise ValueError('Completed cleanup journal/state evidence missing or contradictory')
-            for row,target in zip(plan['eligible'],journal['targets']):
-                original=root/_relative(row['path']);quarantined=root/journal['quarantine']/target['name']
-                if original.exists() or original.is_symlink() or quarantined.exists() or quarantined.is_symlink():
-                    raise ValueError('Completed cleanup target reappeared')
-            return run
+            return _confirmed_cleaned(root,run)
         files=ownership_inventory(run)
         final=Path(run['evidence']['final_package']).name
         manifest=_delivery_manifest(root,files,{final+'/'+n:h for n,h in run['evidence']['final_files'].items()})
