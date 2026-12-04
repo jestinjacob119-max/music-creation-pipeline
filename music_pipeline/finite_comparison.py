@@ -32,7 +32,8 @@ def load_corpus():
                 fields={'id','pitches','durations','study_id','phrase_index','source_sha256','observation_sha256','evidence_kind','scope'}
                 if set(item)!=fields or item['evidence_kind']!='HASH_VERIFIED_QUALIFIED_SCORE_LINE':
                     raise ValueError('Invalid derived corpus provenance shape')
-                if not isinstance(item.get('scope'), str) or not item['scope']:
+                FIXED_SCOPE = 'First qualified contiguous voice1/staff1 run of at least 8 events; at most 64 events; exclusions in linked study.'
+                if not isinstance(item.get('scope'), str) or item['scope'] != FIXED_SCOPE:
                     raise ValueError('Scope must be a nonempty string')
                 ident=identifier(item['study_id'])
                 card_path=ROOT/'knowledge/studies'/(ident+'.json')
@@ -47,6 +48,10 @@ def load_corpus():
                 observation=data['observation']
                 index=item['phrase_index']
                 if type(index) is not int or not 0<=index<len(observation['phrases']):raise ValueError('Invalid extraction scope')
+                # Enforce: selected phrase must have >=8 events (first qualified contiguous voice1/staff1 run)
+                expected_index = next((i for i, p in enumerate(observation['phrases']) if len(p['pitches']) >= 8), None)
+                if index != expected_index:
+                    raise ValueError('First qualified contiguous voice1/staff1 run requires >=8 events; selected index does not point to qualifying phrase')
                 phrase=observation['phrases'][index]
                 if (item['pitches']!=phrase['pitches'] or item['durations']!=phrase['durations'] or
                         item['source_sha256']!=data['source']['sha256'] or item['observation_sha256']!=digest(json_bytes(observation))):
