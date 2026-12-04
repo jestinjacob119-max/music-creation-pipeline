@@ -32,6 +32,8 @@ def load_corpus():
                 fields={'id','pitches','durations','study_id','phrase_index','source_sha256','observation_sha256','evidence_kind','scope'}
                 if set(item)!=fields or item['evidence_kind']!='HASH_VERIFIED_QUALIFIED_SCORE_LINE':
                     raise ValueError('Invalid derived corpus provenance shape')
+                if not isinstance(item.get('scope'), str) or not item['scope']:
+                    raise ValueError('Scope must be a nonempty string')
                 ident=identifier(item['study_id'])
                 card_path=ROOT/'knowledge/studies'/(ident+'.json')
                 if cards is None:

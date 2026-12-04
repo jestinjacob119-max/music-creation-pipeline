@@ -83,6 +83,9 @@ def finite_observation(raw, *, measures=16):
     is wholly unqualified for phrases. Rests break runs. Runs are split at 64
     pitched events, never bridged across exclusions. Scalar counts retain the
     legacy reader's document-order interpretation, including chord/tied events.
+    Qualified durations track attributes in document order, even in excluded
+    measures. Cursor motion with a later divisions declaration makes inherited
+    divisions unqualified until an explicit reset; no onset reconstruction.
     """
     from collections import Counter
     from .source_data import digest, validate_tree
@@ -109,7 +112,7 @@ def finite_observation(raw, *, measures=16):
                       'pitch_span':[min(pitches),max(pitches)] if pitches else [],
                       'duration_distribution':dict(sorted(Counter(str(n['duration_quarters']) for n in notes).items())),
                       'document_order_intervals':dict(sorted(Counter(str(b-a) for a,b in zip(pitches,pitches[1:])).items()))})
-        divisions=1
+        divisions: int | None=1
         run: list[tuple[int,float,str | None]]=[]
         def flush():
             if len(run)>=2:
@@ -120,16 +123,30 @@ def finite_observation(raw, *, measures=16):
             run.clear()
         allowed={'pitch','duration','voice','type','dot','accidental','time-modification','stem','beam','notations','lyric','staff','rest'}
         for measure in xmlpart.findall('measure')[:measures]:
-            found=measure.findtext('attributes/divisions')
-            if found is not None:divisions=int(found)
             ns=measure.findall('note')
-            unsafe=(not ns or measure.find('backup') is not None or measure.find('forward') is not None or
+            cursor_motion=measure.find('backup') is not None or measure.find('forward') is not None
+            unsafe=(not ns or cursor_motion or
                     any((n.findtext('voice') or '1')!='1' or (n.findtext('staff') or '1')!='1' or
                         any(c.tag not in allowed for c in n) or n.find('notations/tied') is not None for n in ns))
             if unsafe:
                 flush()
-                continue
-            for note in ns:
+            seen_note=False
+            ambiguous_divisions=False
+            for note in measure:
+                if note.tag=='attributes':
+                    declarations=note.findall('divisions')
+                    if len(declarations)>1:raise ValueError('Ambiguous divisions declarations')
+                    if declarations:
+                        divisions=int(declarations[0].text or '')
+                        if divisions<=0:raise ValueError('Divisions must be positive')
+                        if cursor_motion and seen_note:ambiguous_divisions=True
+                    continue
+                if note.tag!='note':continue
+                seen_note=True
+                if unsafe:continue
+                if divisions is None:
+                    flush()
+                    continue
                 if note.find('rest') is not None or note.find('pitch') is None or note.find('duration') is None:
                     flush()
                     continue
@@ -144,6 +161,7 @@ def finite_observation(raw, *, measures=16):
                 event=read_musicxml(ET.tostring(wrapper),measures=1)['parts'][0]['notes'][0]
                 run.append((event['pitch'],event['duration_quarters'],measure.get('number')))
                 if len(run)==64:flush()
+            if ambiguous_divisions:divisions=None
         flush()
     result={'algorithm_version':'finite-opening-study-v1', 'measures_per_part':measures,
             'source_sha256':digest(raw),'title':observation['title'],'composers':observation['composers'],
