@@ -110,6 +110,19 @@ def invoke(stage, run, target, settings, inputs):
 
 
 def _validate_wire(stage, report, settings, inputs, request):
+    from .engines.local_llm import choice_schema, plan_schema, response_format
+    from .engines.specialists import specialist_schema
+    sources = report['source_ids_supplied']
+    if stage == 'motif':
+        schema, name = choice_schema(sources), 'music_choices'
+    else:
+        raw_schema = _load_json(_read(ROOT/f'instructions/stages/{stage}.bounded.schema.json'))
+        schema = (plan_schema(raw_schema,sources) if stage=='plan' else
+                  specialist_schema(stage,inputs['brief']['genre_or_tradition'],raw_schema,sources))
+        name = 'music_'+stage
+    # Canonical JSON identity distinguishes bool/int and all nested schema fields.
+    if digest(request.get('response_format')) != digest(response_format(schema,name)):
+        raise ValueError('Specialist actual response format differs from frozen effective schema')
     messages = request.get('messages')
     if type(messages) is not list or len(messages)<2 or messages[0].get('role')!='system' or messages[1].get('role')!='user':
         raise ValueError('Specialist actual wire messages incomplete')
@@ -240,13 +253,20 @@ def _aliases(run, stage, job, decision, *, completed=False):
     return str(target)
 
 
-def ensure(run, stage):
+def ensure(run, stage, *, completed_only=False):
     """Reserve once, validate/adopt complete receipts, otherwise stay stopped."""
     import os
     if stage not in ORDER:
         raise ValueError('Unknown workflow stage')
     path = Path(run['_path'])
     e = run['evidence']
+    completion_fields = {'receipt_sha256','decision_sha256','attempt_sha256'}
+    recorded = e.get('specialist_jobs',{}).get(stage,{})
+    present = completion_fields.intersection(recorded)
+    if present and present!=completion_fields:
+        raise ValueError('Completed specialist identity fields missing; no implicit adoption')
+    if completed_only and present!=completion_fields:
+        raise ValueError('Existing-workflow consumer requires completed jobs; no adoption or inference')
     inputs = inputs_for(run,stage)
     settings = stage_settings(run,stage)
     sources = source_identity(stage,settings['assisted'])
@@ -324,11 +344,23 @@ def ensure(run, stage):
     return report
 
 
-def validate_existing(run):
+def validate_existing(run, *, require_completed=False):
     e = run['evidence']
+    marker = e.get('specialist_workflow_version')
+    if marker is None:
+        if any(key in e for key in ('specialist_jobs','specialist_mode','workflow_settings')):
+            raise ValueError('Specialist workflow marker missing from recorded workflow')
+        return  # Historical runs do not acquire specialist validation or inference.
+    if (type(marker) is not int or marker!=1 or run['brief']['instrumental_vs_sung']!='instrumental' or
+            run['brief']['genre_or_tradition'] not in {'folk','orchestral','jazz','electronic'}):
+        raise ValueError('Unsupported specialist workflow version or route')
+    if e.get('specialist_mode') not in {'native','native_revision_explicit_choice','supplied_offline_bypass_native_qualification'}:
+        raise ValueError('Invalid recorded specialist mode')
     jobs = e.get('specialist_jobs',{})
     if type(jobs) is not dict or any(s not in ORDER for s in jobs):
         raise ValueError('Malformed specialist job inventory')
+    if e['specialist_mode']=='supplied_offline_bypass_native_qualification' and jobs:
+        raise ValueError('Supplied mode cannot erase reserved model jobs')
     if e.get('specialist_order',[]) != [s for s in ORDER if s in jobs]:
         raise ValueError('Specialist actual stage order changed')
     # An orphaned reservation is spent, never authority to allocate another UUID.
@@ -340,7 +372,7 @@ def validate_existing(run):
         raise ValueError('Specialist reservation inventory missing or orphaned')
     for stage in ORDER:
         if stage in jobs:
-            ensure(run,stage)
+            ensure(run,stage,completed_only=require_completed)
     e = run['evidence']
     expected_controls = {s for s in ('harmony','arrangement','performance') if s in jobs and 'receipt_sha256' in jobs[s]}
     if set(e.get('specialist_controls',{})) != expected_controls:
@@ -360,7 +392,7 @@ def observations(run):
     from .engines.instrumental import compile_score
     path = Path(run['_path'])
     receipt = _load_receipt(path,run)
-    verify_render(receipt,run['brief'],path)
+    verified_audio = verify_render(receipt,run['brief'],path)
     expected_path = path/run['evidence']['active_job']/'score.json'
     if receipt.get('score') != str(expected_path):
         raise ValueError('Review score is not canonical and run-owned')
@@ -371,10 +403,10 @@ def observations(run):
                              orchestration=run['evidence'].get('orchestration_version')==1)
     if score != expected:
         raise ValueError('Rendered score differs from validated specialist inputs')
-    return {'independently_verified':True,'audio_sha256':receipt['audio']['sha256'],
+    return {'independently_verified':True,'audio_sha256':verified_audio['sha256'],
             'score_sha256':hashlib.sha256(raw).hexdigest(),'engine_receipt_sha256':run['evidence']['engine_receipt_sha256'],
-            'duration_seconds':receipt['audio']['duration'],'sample_rate':receipt['audio']['sample_rate'],
-            'channels':receipt['audio']['channels'],'decoded':True,'bars':score['clock']['bars'],
+            'duration_seconds':verified_audio['duration'],'sample_rate':verified_audio['sample_rate'],
+            'channels':verified_audio['channels'],'decoded':verified_audio['decoded'],'bars':score['clock']['bars'],
             'tempo':score['clock']['tempo'][0][1], 'sections':[s['id'] for s in score['sections']],
             'track_count':len(score['tracks']),'note_count':sum(len(t['notes']) for t in score['tracks']),
             'human_listening_performed':False}

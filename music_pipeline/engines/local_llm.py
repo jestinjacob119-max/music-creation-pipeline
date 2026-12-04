@@ -1,6 +1,7 @@
 """Loopback-only model decisions. No model-produced code is executed."""
 import hashlib
 import json
+import copy
 from typing import Any
 from .instrumental import validate_choice
 
@@ -68,13 +69,37 @@ class ModelDecisionError(ValueError):
         self.report=report
 
 
+def response_format(schema, name):
+    """Pure shared wire envelope, also used to validate retained attempts."""
+    return {'type':'json_schema','json_schema':{'name':name,'strict':True,'schema':copy.deepcopy(schema)}}
+
+
+def choice_schema(sources):
+    """Effective motif schema from compiler authority and supplied source IDs."""
+    from .instrumental import CHORDS,RHYTHMS,CHOICE_FIELDS
+    source_schema={'type':'array','items':{'type':'string','enum':list(sources)},'maxItems':8} if sources else {'type':'array','items':{'type':'string'},'maxItems':0}
+    return {'type':'object','additionalProperties':False,'required':sorted(CHOICE_FIELDS),
+            'properties':{'title':{'type':'string'},'tempo_hint':{'type':'number','minimum':30,'maximum':240},
+            'motif':{'type':'array','items':{'type':'integer','minimum':60,'maximum':84},'minItems':8,'maxItems':8},
+            'chords':{'type':'array','items':{'type':'string','enum':list(CHORDS)},'minItems':4,'maxItems':8},
+            'rhythm_id':{'type':'string','enum':list(RHYTHMS)},
+            'development':{'type':'string','enum':['fragment','augment','octave_return']},'source_ids':source_schema}}
+
+
+def plan_schema(schema, sources):
+    """Pure effective PLAN projection; callers supply the consumed schema bytes."""
+    result=copy.deepcopy(schema)
+    result['properties']['source_ids']={'type':'array','items':{'type':'string','enum':list(sources)},'maxItems':8} if sources else {'type':'array','items':{'type':'string'},'maxItems':0}
+    return result
+
+
 def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:1234/v1',
                    model='music-pipeline-completion-9b',seed=20261202,max_repairs=2):
     """Ask only the already served local model for bounded, schema-validated choices."""
     from pathlib import Path
     from ..contracts import validate_brief
     from ..knowledge import build_context
-    from .instrumental import CHORDS,RHYTHMS,CHOICE_FIELDS
+    from .instrumental import CHORDS,RHYTHMS
     endpoint=validate_endpoint(endpoint)
     brief=validate_brief(brief)
     if type(assisted) is not bool or type(max_repairs) is not int or not 0<=max_repairs<=2 or type(seed) is not int:
@@ -111,13 +136,7 @@ def request_choice(brief, workdir, *, assisted=True, endpoint='http://127.0.0.1:
     sources=packet['source_ids'] if packet else []
     user['reference_data']=json.loads(packet['content']) if packet else None
     messages=[{'role':'system','content':system},{'role':'user','content':encode_user()}]
-    source_schema={'type':'array','items':{'type':'string','enum':sources},'maxItems':8} if sources else {'type':'array','items':{'type':'string'},'maxItems':0}
-    schema={'type':'object','additionalProperties':False,'required':sorted(CHOICE_FIELDS),
-            'properties':{'title':{'type':'string'},'tempo_hint':{'type':'number','minimum':30,'maximum':240},
-            'motif':{'type':'array','items':{'type':'integer','minimum':60,'maximum':84},'minItems':8,'maxItems':8},
-            'chords':{'type':'array','items':{'type':'string','enum':list(CHORDS)},'minItems':4,'maxItems':8},
-            'rhythm_id':{'type':'string','enum':list(RHYTHMS)},
-            'development':{'type':'string','enum':['fragment','augment','octave_return']},'source_ids':source_schema}}
+    schema=choice_schema(sources)
     brief_digest=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
     report={'status':'FAILED','stage':'motif','schema_version':1,'brief_sha256':brief_digest,
             'model':model,'endpoint':endpoint,'assisted':assisted,
@@ -173,7 +192,7 @@ def _request_json(directory, *, endpoint, model, seed, max_repairs, messages, sc
             break
         payload={'model':model,'messages':json.loads(json.dumps(messages)),'temperature':.65,'seed':seed,'max_tokens':512,
                  'reasoning_effort':'none','stream':False,
-                 'response_format':{'type':'json_schema','json_schema':{'name':schema_name,'strict':True,'schema':schema}}}
+                 'response_format':response_format(schema,schema_name)}
         attempt={'attempt':index+1,'request':payload,'prompt_utf8_bytes':prompt_bytes}
         attempts.append(attempt)
         started=time.monotonic()
@@ -275,8 +294,7 @@ def request_plan(brief, choice, workdir, *, assisted=True, endpoint='http://127.
     packet=build_context('plan',brief['genre_or_tradition'],max_chars=budget,max_bytes=budget,max_cards=3) if assisted else None
     sources=packet['source_ids'] if packet else []
     user['reference_data']=json.loads(packet['content']) if packet else None
-    schema=json.loads(raw[2])
-    schema['properties']['source_ids']={'type':'array','items':{'type':'string','enum':sources},'maxItems':8} if sources else {'type':'array','items':{'type':'string'},'maxItems':0}
+    schema=plan_schema(json.loads(raw[2]),sources)
     directory=Path(workdir).absolute()
     parent=_open_directory(directory.parent)
     try:os.mkdir(directory.name,0o700,dir_fd=parent)

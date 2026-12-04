@@ -120,6 +120,30 @@ def _packet_sources(packet: dict[str, Any]) -> list[dict[str, str]]:
     return receipts
 
 
+def specialist_schema(stage, genre, schema, sources):
+    """Pure effective schema shared by production requests and receipt validation."""
+    schema = copy.deepcopy(schema)
+    if not isinstance(schema, dict) or schema.get('type') != 'object' or schema.get('additionalProperties') is not False:
+        raise ValueError('Bounded object schema required')
+    properties = schema.get('properties')
+    expected_fields = {
+        'harmony': {'chords', 'change_every_bars', 'voicing', 'reason', 'source_ids'},
+        'arrangement': {'section_texture', 'lead_handoff', 'reason', 'source_ids'},
+        'performance': {'section_velocity', 'timing', 'gate', 'reason', 'source_ids'},
+        'review': {'focus', 'recommendation', 'reason', 'source_ids'},
+    }[stage]
+    if (not isinstance(properties, dict) or set(properties) != expected_fields or
+            type(schema.get('required')) is not list or set(schema['required']) != expected_fields):
+        raise ValueError('Schema fields differ from pure stage contract')
+    if stage == 'harmony':
+        properties['chords']['items']['enum'] = list(CHORDS)
+    if stage == 'arrangement' and genre != 'orchestral':
+        properties['lead_handoff']['enum'] = ['none']
+    properties['source_ids'] = {'type': 'array', 'uniqueItems': True, 'maxItems': 8 if sources else 0,
+                               'items': {'type': 'string', 'enum': list(sources)} if sources else {'type': 'string'}}
+    return schema
+
+
 def request_specialist(stage, brief, choice, plan, workdir, *, prior=None,
                        observations=None, assisted=True, endpoint='http://127.0.0.1:1234/v1',
                        model='music-pipeline-completion-9b', seed=20261203, max_repairs=2):
@@ -158,9 +182,7 @@ def request_specialist(stage, brief, choice, plan, workdir, *, prior=None,
                for key, value in zip(('brief', 'choice', 'plan', 'prior', 'observations'),
                                      (brief, choice, plan, prior, observations))}
     raw_schema, schema_source = _source(f'instructions/stages/{stage}.bounded.schema.json')
-    schema = _parse_object(raw_schema.decode('utf-8'))
-    if not isinstance(schema, dict) or schema.get('type') != 'object' or schema.get('additionalProperties') is not False:
-        raise ValueError('Bounded object schema required')
+    schema = specialist_schema(stage, genre, _parse_object(raw_schema.decode('utf-8')), [])
     instruction_sources = [schema_source]
     system = ('Choose bounded ' + stage.upper() + ' controls for the frozen brief and validated prior decisions. '
               'Return exactly the supplied bounded JSON object, NOT the general manual stage envelope. '
@@ -181,22 +203,6 @@ def request_specialist(stage, brief, choice, plan, workdir, *, prior=None,
                                        genre=genre, allowed_source_ids=[])
         user.update(stage_instruction=manual.decode('utf-8'), worked_example=authored, reference_data=None)
         instruction_sources = [manual_source, example_source, schema_source]
-    # Ensure the consumed schema is the actual stage shape. Chord authority is
-    # always the compiler, including after future palette additions.
-    properties = schema.get('properties')
-    expected_fields = {
-        'harmony': {'chords', 'change_every_bars', 'voicing', 'reason', 'source_ids'},
-        'arrangement': {'section_texture', 'lead_handoff', 'reason', 'source_ids'},
-        'performance': {'section_velocity', 'timing', 'gate', 'reason', 'source_ids'},
-        'review': {'focus', 'recommendation', 'reason', 'source_ids'},
-    }[stage]
-    if (not isinstance(properties, dict) or set(properties) != expected_fields or
-            type(schema.get('required')) is not list or set(schema['required']) != expected_fields):
-        raise ValueError('Schema fields differ from pure stage contract')
-    if stage == 'harmony':
-        properties['chords']['items']['enum'] = list(CHORDS)
-    if stage == 'arrangement' and genre != 'orchestral':
-        properties['lead_handoff']['enum'] = ['none']
 
     def prompt_bytes():
         return len(system.encode()) + len(_canonical(user).encode())
@@ -231,8 +237,7 @@ def request_specialist(stage, brief, choice, plan, workdir, *, prior=None,
         packet['utf8_bytes'] = len(packet['content'].encode())
         packet['consumed_sources'] = _packet_sources(packet)
     sources = packet['source_ids'] if packet else []
-    properties['source_ids'] = {'type': 'array', 'uniqueItems': True, 'maxItems': 8 if sources else 0,
-                               'items': {'type': 'string', 'enum': sources} if sources else {'type': 'string'}}
+    schema = specialist_schema(stage, genre, schema, sources)
     directory = Path(workdir).absolute()
     if '..' in directory.parts or directory.name in ('', '.', '..'):
         raise ValueError('Workdir traversal is forbidden')

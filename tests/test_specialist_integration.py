@@ -43,7 +43,7 @@ def notes(score, ident):
     return next(t['notes'] for t in score['tracks'] if t['id'] == ident)
 
 
-def test_real_harmony_density_and_performance_events_preserve_intent_clock():
+def test_combined_harmony_density_and_performance_changes_preserve_intent_clock():
     before = copy.deepcopy((BRIEF, CHOICE, PLAN))
     a = compile_score(BRIEF, CHOICE, plan=PLAN, controls=controls())
     b = compile_score(BRIEF, CHOICE, plan=PLAN, controls=controls(
@@ -363,7 +363,7 @@ def test_failed_stage_budget_and_settings_never_reroll(tmp_path,monkeypatch,stag
             assert len(sent)==count
 
 
-def test_review_and_score_tampering_rejected_by_real_packet_consumer(tmp_path,monkeypatch):
+def test_machine_checklist_tampering_rejected_by_real_packet_consumer(tmp_path,monkeypatch):
     from music_pipeline.listening import prepare_review
     synthetic_engine(monkeypatch)
     with local_http_fixture(replies()) as (endpoint,sent):

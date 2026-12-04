@@ -67,7 +67,12 @@ def metadata_for(brief,receipt):
     return description,tags
 
 
-def verify_render(receipt,brief,run_path):
+def verify_render(receipt,brief,run_path,*,require_metadata_match=False):
+    """Return only independently probed/decoded facts, never receipt format claims.
+
+    Adoption of an interrupted engine job additionally requires every declared
+    audio metadata field to agree; a complete receipt is not itself verification.
+    """
     wav=Path(receipt['wav']).absolute()
     if '..' in wav.parts or not wav.is_relative_to(run_path) or wav.is_symlink():
         raise ValueError('Render receipt points outside its run')
@@ -83,11 +88,23 @@ def verify_render(receipt,brief,run_path):
         if not duration_matches(brief,planned) or abs(float(details['format']['duration'])-planned) > .01:
             raise ValueError('Actual render differs from the planned engine clock')
     subprocess.run([ffmpeg,'-v','error','-nostdin','-i',str(wav),'-f','null','-'],check=True,capture_output=True,timeout=180)
-    if hashlib.sha256(wav.read_bytes()).hexdigest()!=receipt['audio']['sha256']:
+    raw=wav.read_bytes()
+    checksum=hashlib.sha256(raw).hexdigest()
+    if checksum!=receipt['audio']['sha256']:
         raise ValueError('Render changed after engine verification')
     if receipt.get('status')!='TECHNICAL_PASS_AUDITION_PENDING' or receipt['audio'].get('decoded') is not True:
         raise ValueError('Engine technical evidence is incomplete')
-    return True
+    facts={'duration':float(details['format']['duration']),'sample_rate':int(audio[0]['sample_rate']),
+           'channels':audio[0]['channels'],'codec':audio[0]['codec_name'],
+           'decoded':True,'sha256':checksum,'bytes':len(raw)}
+    if require_metadata_match:
+        for key in ('duration','sample_rate','channels','codec','bytes'):
+            if key in receipt['audio'] and _data_digest(receipt['audio'][key])!=_data_digest(facts[key]):
+                # JSON int/float duration representations are semantically equal,
+                # but format fields must remain exact integer/string identities.
+                if key!='duration' or type(receipt['audio'][key]) not in (int,float) or receipt['audio'][key]!=facts[key]:
+                    raise ValueError('Engine audio metadata differs from independent verification: '+key)
+    return facts
 
 
 def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
@@ -232,7 +249,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,e
                         raise ValueError('Invalid run-owned engine job identifier')
                     existing=path/name/'receipt.json' if name else None
                     if existing is not None and existing.is_file():
-                        receipt=_load_receipt(path,run);verify_render(receipt,brief,path)
+                        receipt=_load_receipt(path,run);verify_render(receipt,brief,path,require_metadata_match=True)
                     else:
                         if name is not None:
                             raise ValueError('Reserved engine job interrupted or receipt missing; no implicit reroll')
@@ -248,12 +265,12 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,e
                     run=transition(run,state,RunState.TECHNICAL_REVIEW,{'engine_receipt':str(path/name/'receipt.json'),'engine_receipt_sha256':receipt_hash})
                 elif state==RunState.TECHNICAL_REVIEW:
                     receipt=_load_receipt(path,run)
-                    verify_render(receipt,brief,path)
+                    verified_audio=verify_render(receipt,brief,path)
                     if workflow_marker==1 and run['evidence']['specialist_mode']!='supplied_offline_bypass_native_qualification':
                         workflow.ensure(run,'review')
                         run['evidence']['machine_checklist']=workflow.review_checklist(run)
                         save_run(run)
-                    description,tags=metadata_for(brief,receipt)
+                    description,tags=metadata_for(brief,{**receipt,'audio':verified_audio})
                     preview=path/_preview_name(run['evidence'].get('take_index',1))
                     if preview.exists():
                         fd=_open_directory(preview);os.close(fd)
@@ -263,8 +280,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,e
                         export_piece(Path(receipt['wav']),preview,description,tags,
                             {'tag_vocabulary':tags,'engine_receipt':run['evidence']['engine_receipt'],
                              'audition_status':'PENDING','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
-                             **({'specialist_evidence':{'workflow_version':1,'jobs':run['evidence']['specialist_jobs'],
-                                  'machine_checklist':run['evidence']['machine_checklist']}} if 'machine_review' in run['evidence'] else {})},output_root=OUTPUT_ROOT)
+                             **_specialist_provenance(run)},output_root=OUTPUT_ROOT)
                     files=_preview_hashes(preview)
                     run=transition(run,state,RunState.AUDITION_PENDING,{'technical_pass':True,'preview':str(preview),'preview_files':files,'audition_approved':False})
                 else:raise ValueError('This run requires an explicit revision or approval action')
@@ -299,6 +315,16 @@ def _preview_name(index):
 def _verify_preview(run_path,expected,*,take_index=1):
     if _preview_hashes(run_path/_preview_name(take_index))!=expected:
         raise ValueError('Research review package changed after verification')
+
+
+def _specialist_provenance(run):
+    """Link already verified jobs (including review and source hashes), not approval."""
+    from copy import deepcopy
+    evidence=run['evidence']
+    if 'machine_review' not in evidence:return {}
+    return {'specialist_evidence':deepcopy({'workflow_version':1,'jobs':evidence['specialist_jobs'],
+                                           'machine_checklist':evidence['machine_checklist']})}
+
 
 def revise_run(path,*,reason,choices=None,lyrics=None):
     path=_owned(path)
@@ -350,6 +376,8 @@ def approve_run(path,approval):
     with _lease(path):
         run=load_run(path)
         if run['state']!='AUDITION_PENDING':raise ValueError('Only the exact pending take can be approved')
+        from .specialist_workflow import validate_existing
+        validate_existing(run,require_completed=True)  # Under the lease; never infer/adopt/reserve.
         if run['brief'].get('schema_version') == 2 and run['brief']['instrumental_vs_sung'] != 'instrumental':
             from .listening import require_lyric_review
             require_lyric_review(run)
@@ -358,8 +386,8 @@ def approve_run(path,approval):
         transition(detached,RunState.AUDITION_PENDING,RunState.DELIVERED,approval)
         _verify_preview(path,run['evidence']['preview_files'],take_index=run['evidence'].get('take_index',1))
         receipt=_load_receipt(path,run)
-        verify_render(receipt,run['brief'],path)
-        description,tags=metadata_for(run['brief'],receipt)
+        verified_audio=verify_render(receipt,run['brief'],path)
+        description,tags=metadata_for(run['brief'],{**receipt,'audio':verified_audio})
         description=description.replace('This package is a review copy, not a claim of finished artistic quality.',
             'This package preserves the reviewed take and its attributable approval without claiming universal artistic quality.')
         description=description.replace('No human approval has been recorded for coherence, memorability, emotional impact, genre authenticity or the ending.',
@@ -368,7 +396,8 @@ def approve_run(path,approval):
         destination=path/('delivery-'+uuid.uuid4().hex)
         export_piece(Path(receipt['wav']),destination,description,tags,
             {'tag_vocabulary':tags,'approval':approval,'engine_receipt':run['evidence']['engine_receipt'],
-             'rights_status':approval['rights_status'],'audition_status':'EXPLICIT_HUMAN_APPROVAL_RECORDED'},output_root=OUTPUT_ROOT)
+             'rights_status':approval['rights_status'],'audition_status':'EXPLICIT_HUMAN_APPROVAL_RECORDED',
+             **_specialist_provenance(run)},output_root=OUTPUT_ROOT)
         verify_render({**receipt,'wav':str(destination/'music.wav')},run['brief'],path)
         return transition(run,RunState.AUDITION_PENDING,RunState.DELIVERED,
                           {**approval,'final_package':str(destination),'final_files':_preview_hashes(destination)})
