@@ -1,0 +1,27 @@
+{
+  "source": {
+    "file": "sq7648382.mscx",
+    "bytes": 3936998,
+    "sha256": "385c2488d0b64b7688f32940cc892ef97c9ea811576d5b52da037535d0106414",
+    "upstream_path": "scores/Schubert,_Franz/String_Quartet_in_C_minor,_D.703,_No.12/sq7648382.mscx",
+    "git_blob_sha1": "6e03728f6f44e6c035517586ccb54d567257f984",
+    "url": "https://raw.githubusercontent.com/OpenScore/StringQuartets/2614b0b2958dd1ce3f52e172a43e5f4d0e29570f/scores/Schubert%2C_Franz/String_Quartet_in_C_minor%2C_D.703%2C_No.12/sq7648382.mscx",
+    "xml_root": "museScore",
+    "format_version": "3.02"
+  },
+  "raw_musicxml_sha256": "e67a0c22eafa86787aecb3d88bee4fc4227c62da3ebed39f782f1163948b68f4",
+  "normalized_sha256": "488f8496b57e70f43ba4357e4c2e04f7a2d9e7a119b0b8807230c559e1c2b2d7",
+  "excerpt_sha256": "66960c4681de725575156ee2892ec3accaa1deb9e00d57e90c1590c40ec254d3",
+  "measures_per_part": 16,
+  "transformation": "Exact standard external MusicXML4 DOCTYPE removed in prerequisite; here retain header/part-list and first 16 measure elements per part, serialize with stdlib ElementTree. No onset reconstruction.",
+  "notices": [
+    {
+      "file": "README.md",
+      "sha256": "34943a749e2db72928e3982a7667f4ba1401a600f879759aedcc9a4f0954cb17"
+    },
+    {
+      "file": "LICENSE.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  ]
+}

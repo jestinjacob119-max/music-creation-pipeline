@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {"id": "beethoven-op18-no1-opening", "sha256": "4e670cd968a9f6143636396e8ec33d5b0c6ce9732af959b9c007dc7f6ca61715"},
+    {"id": "hensel-sq7577795-opening", "sha256": "f90728e19eb8edbb011fffbcce8c6c0f92c26bcdd321015de9367da1a6ca71eb"},
+    {"id": "schubert-sq7648382-opening", "sha256": "6ec99f425512dcc224a5e6f2b3ddfddd77b512ed42963711f3d5310b235781eb"}
+  ]
+}

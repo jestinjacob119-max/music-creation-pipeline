@@ -123,6 +123,9 @@ def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
         run['evidence']['orchestration_version']=1
     from .run_policy import initialize
     initialize(run,preferences=run['evidence'].get('specialist_workflow_version')==1)
+    if brief['instrumental_vs_sung']=='instrumental':
+        from .finite_comparison import initialize as initialize_comparison
+        initialize_comparison(run)
     save_run(run)
     return resume(path,stop_after=stop_after,**options)
 
@@ -141,6 +144,8 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
     path=_owned(path)
     with _lease(path):
         run=load_run(path);brief=run['brief']
+        from . import finite_comparison
+        finite_comparison.validate_snapshot(run)
         from .learning import validate_snapshot,freeze_preferences
         saved_snapshot=validate_snapshot(run)  # Before any workflow adoption or mutation.
         if (choices is not None and saved_snapshot is not None and saved_snapshot['mode']=='selected' and
@@ -222,6 +227,7 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
                 elif state==RunState.CANDIDATES:
                     if brief['instrumental_vs_sung']=='instrumental':
                         snapshot=freeze_preferences(run,explicit=choices is not None)
+                        finite_comparison.freeze(run)
                         if workflow_marker==1 and 'motif' in run['evidence'].get('specialist_jobs',{}) and choices is not None:
                             original=workflow.ensure(run,'motif')['choice']
                             if choices!=original:
@@ -247,10 +253,14 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
                                               preference_application='disabled_explicit_choice')
                         from .novelty import motif_similarity
                         from .engines.instrumental import RHYTHMS
-                        corpus_file=Path(__file__).resolve().parents[1]/'knowledge/novelty-corpus.json'
-                        collection=json.loads(corpus_file.read_text()) if corpus_file.exists() else []
-                        phrase={'pitches':choices['motif'],'durations':[length for _,length in RHYTHMS[choices['rhythm_id']][1]]}
-                        novelty=motif_similarity(phrase,collection)
+                        if run['evidence'].get('comparison_version')==1:
+                            novelty=finite_comparison.evaluate(run,choices)
+                        else:
+                            # Historical unmarked runs retain their recorded algorithm.
+                            corpus_file=Path(__file__).resolve().parents[1]/'knowledge/novelty-corpus.json'
+                            collection=json.loads(corpus_file.read_text()) if corpus_file.exists() else []
+                            phrase={'pitches':choices['motif'],'durations':[length for _,length in RHYTHMS[choices['rhythm_id']][1]]}
+                            novelty=motif_similarity(phrase,collection)
                         run=transition(run,state,RunState.ARRANGE,{'choice':choices,'choice_origin':origin,'novelty':novelty})
                     else:
                         words=lyrics or run['evidence'].get('lyrics')
@@ -346,6 +356,8 @@ def _specialist_provenance(run):
     evidence=run['evidence']
     from .learning import preference_provenance
     result=preference_provenance(run)
+    from .finite_comparison import provenance
+    result.update(provenance(run))
     if 'machine_review' in evidence:
         result['specialist_evidence']=deepcopy({'workflow_version':1,'jobs':evidence['specialist_jobs'],
                                                'machine_checklist':evidence['machine_checklist']})
@@ -361,6 +373,8 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
         if run['state']!='AUDITION_PENDING':raise ValueError('Only an audition-pending take may be revised here')
         from .learning import validate_snapshot
         validate_snapshot(run)
+        from . import finite_comparison
+        finite_comparison.validate_snapshot(run)
         if run['brief']['instrumental_vs_sung']!='instrumental' and run['evidence'].get('active_job'):
             raise ValueError('Vocal budget cannot be renewed by revision; explicit operator ruling required')
         if run['evidence'].get('specialist_workflow_version')==1:
@@ -399,6 +413,12 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
                 'revision_source':'explicit supplied targeted revision; not model-authored',
                 'effective_choice_sha256':_data_digest(choices)}
         if lyrics is not None:run['evidence']['lyrics']=lyrics
+        if choices is not None and run['evidence'].get('comparison_version')==1:
+            # Explicit revision reuses the same frozen finite corpus, never inference.
+            from .source_data import decode,stable_read
+            reference=run['evidence']['comparison_snapshot']
+            frozen=decode(stable_read(reference['path'],1048576))
+            run['evidence']['novelty']=finite_comparison._result(run,choices,frozen)
         return transition(run,RunState.REVISION,RunState.ARRANGE,{})
 
 def approve_run(path,approval):

@@ -1,0 +1,868 @@
+{
+  "schema_version": 2,
+  "id": "hensel-sq7577795-opening",
+  "stage": [
+    "motif",
+    "plan"
+  ],
+  "styles": [
+    "orchestral",
+    "cinematic"
+  ],
+  "source": {
+    "title": "String Quartet in E-flat major, Op. 277",
+    "composer": "Fanny (Mendelssohn) Hensel",
+    "url": "https://raw.githubusercontent.com/OpenScore/StringQuartets/2614b0b2958dd1ce3f52e172a43e5f4d0e29570f/scores/Hensel%2C_Fanny_%28Mendelssohn%29/String_Quartet_in_E-flat_major%2C_Op._277/sq7577795.mscx",
+    "revision": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+    "local_path": "knowledge/sources/openscore-string-quartets/hensel-sq7577795-opening.musicxml",
+    "sha256": "a4e8edad48520614dcf8c63cd86b67a77d84ef2b0590a2e4755fb5109fe174cc",
+    "passage": "First 16 measures per part; scalar document order; qualified voice1/staff1 runs only.",
+    "lineage_sha256": "cd31dc8519579c6351d78aad838d3a1e58e50ff320157313cc0907e3c25547b9"
+  },
+  "rights": {
+    "digital_edition": "OpenScore CC0 declaration; complete README.md/LICENSE.txt beside material.",
+    "composition": "Historical composition; no worldwide composition/arrangement clearance.",
+    "performance": "None acquired.",
+    "recording": "None acquired.",
+    "attribution": "OpenScore String Quartets; Transcribed by markpearse from the IMSLP file(s) at https://imslp.org/wiki/Special:ReverseLookup/746532; Fanny (Mendelssohn) Hensel",
+    "modifications": "DOCTYPE normalization then 16-measure/part excerpt; full hash lineage in adjacent JSON."
+  },
+  "evidence_kind": "SCORE_DERIVED_NOT_AUDIO",
+  "observation": {
+    "algorithm_version": "finite-opening-study-v1",
+    "measures_per_part": 16,
+    "source_sha256": "a4e8edad48520614dcf8c63cd86b67a77d84ef2b0590a2e4755fb5109fe174cc",
+    "title": "String Quartet in E-flat major, Op. 277",
+    "composers": [
+      "Fanny (Mendelssohn) Hensel"
+    ],
+    "pitched_events_per_part": [
+      47,
+      41,
+      38,
+      31
+    ],
+    "parts": [
+      {
+        "id": "P1",
+        "measures": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "voices": {
+          "1": 47
+        },
+        "pitched_events": 47,
+        "pitch_span": [
+          60,
+          85
+        ],
+        "duration_distribution": {
+          "0.5": 3,
+          "1.0": 33,
+          "1.5": 3,
+          "2.0": 8
+        },
+        "document_order_intervals": {
+          "-1": 11,
+          "-2": 12,
+          "-3": 3,
+          "-4": 1,
+          "-5": 4,
+          "-7": 1,
+          "1": 1,
+          "17": 1,
+          "2": 3,
+          "3": 2,
+          "5": 4,
+          "7": 3
+        }
+      },
+      {
+        "id": "P2",
+        "measures": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "voices": {
+          "1": 41
+        },
+        "pitched_events": 41,
+        "pitch_span": [
+          55,
+          77
+        ],
+        "duration_distribution": {
+          "1.0": 34,
+          "2.0": 6,
+          "3.0": 1
+        },
+        "document_order_intervals": {
+          "-1": 3,
+          "-2": 6,
+          "-3": 2,
+          "-4": 1,
+          "-5": 2,
+          "-7": 1,
+          "0": 12,
+          "1": 2,
+          "10": 1,
+          "2": 5,
+          "4": 3,
+          "5": 2
+        }
+      },
+      {
+        "id": "P3",
+        "measures": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "voices": {
+          "1": 38
+        },
+        "pitched_events": 38,
+        "pitch_span": [
+          50,
+          71
+        ],
+        "duration_distribution": {
+          "1.0": 29,
+          "2.0": 6,
+          "4.0": 3
+        },
+        "document_order_intervals": {
+          "-1": 5,
+          "-10": 1,
+          "-2": 3,
+          "-4": 3,
+          "-7": 4,
+          "0": 5,
+          "1": 2,
+          "2": 4,
+          "3": 2,
+          "5": 2,
+          "6": 1,
+          "7": 4,
+          "8": 1
+        }
+      },
+      {
+        "id": "P4",
+        "measures": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "voices": {
+          "1": 31
+        },
+        "pitched_events": 31,
+        "pitch_span": [
+          36,
+          56
+        ],
+        "duration_distribution": {
+          "1.0": 22,
+          "2.0": 6,
+          "4.0": 3
+        },
+        "document_order_intervals": {
+          "-1": 3,
+          "-12": 1,
+          "-13": 1,
+          "-17": 1,
+          "-2": 1,
+          "-4": 1,
+          "-5": 1,
+          "-6": 1,
+          "-7": 1,
+          "0": 5,
+          "1": 1,
+          "3": 3,
+          "4": 1,
+          "5": 7,
+          "7": 1,
+          "8": 1
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "1",
+          "1",
+          "1",
+          "2",
+          "2"
+        ],
+        "pitches": [
+          75,
+          70,
+          68,
+          67,
+          65
+        ],
+        "durations": [
+          2.0,
+          1.5,
+          0.5,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "2",
+          "3",
+          "3"
+        ],
+        "pitches": [
+          72,
+          67,
+          65
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "4",
+          "4",
+          "4",
+          "5"
+        ],
+        "pitches": [
+          67,
+          63,
+          62,
+          60
+        ],
+        "durations": [
+          2.0,
+          1.5,
+          0.5,
+          2.0
+        ]
+      },
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "5",
+          "6",
+          "6",
+          "6",
+          "6",
+          "7",
+          "7",
+          "7",
+          "7",
+          "8",
+          "8",
+          "8",
+          "9"
+        ],
+        "pitches": [
+          67,
+          72,
+          75,
+          80,
+          79,
+          78,
+          75,
+          74,
+          72,
+          70,
+          72,
+          74,
+          75
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "9",
+          "10",
+          "10",
+          "10",
+          "10",
+          "11",
+          "11",
+          "11",
+          "11",
+          "12",
+          "12",
+          "13",
+          "13",
+          "13"
+        ],
+        "pitches": [
+          72,
+          77,
+          80,
+          85,
+          84,
+          83,
+          80,
+          79,
+          77,
+          75,
+          73,
+          72,
+          70,
+          63
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          2.0,
+          2.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "15",
+          "15"
+        ],
+        "pitches": [
+          72,
+          70
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P1",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "15",
+          "16",
+          "16"
+        ],
+        "pitches": [
+          77,
+          72,
+          71
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "1",
+          "1"
+        ],
+        "pitches": [
+          63,
+          58
+        ],
+        "durations": [
+          3.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "2",
+          "2"
+        ],
+        "pitches": [
+          60,
+          60
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "3",
+          "3"
+        ],
+        "pitches": [
+          60,
+          60
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "4",
+          "4",
+          "5"
+        ],
+        "pitches": [
+          60,
+          59,
+          55
+        ],
+        "durations": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "14",
+          "14",
+          "14"
+        ],
+        "pitches": [
+          68,
+          68,
+          63
+        ],
+        "durations": [
+          2.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "15",
+          "15"
+        ],
+        "pitches": [
+          65,
+          65
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P2",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "16",
+          "16"
+        ],
+        "pitches": [
+          65,
+          65
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P3",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "2",
+          "2"
+        ],
+        "pitches": [
+          51,
+          51
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P3",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "3",
+          "3"
+        ],
+        "pitches": [
+          50,
+          50
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P3",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "4",
+          "4",
+          "5"
+        ],
+        "pitches": [
+          51,
+          53,
+          51
+        ],
+        "durations": [
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "part": "P3",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "10",
+          "11",
+          "11",
+          "11"
+        ],
+        "pitches": [
+          60,
+          62,
+          65,
+          71
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "part": "P3",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "15",
+          "15"
+        ],
+        "pitches": [
+          56,
+          56
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "1",
+          "1"
+        ],
+        "pitches": [
+          48,
+          43
+        ],
+        "durations": [
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "2",
+          "2"
+        ],
+        "pitches": [
+          44,
+          44
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "3",
+          "3"
+        ],
+        "pitches": [
+          44,
+          44
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "4",
+          "5"
+        ],
+        "pitches": [
+          43,
+          36
+        ],
+        "durations": [
+          4.0,
+          2.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "8",
+          "9",
+          "9",
+          "9",
+          "9",
+          "10",
+          "10",
+          "11"
+        ],
+        "pitches": [
+          43,
+          48,
+          51,
+          56,
+          55,
+          53,
+          56,
+          55
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "11",
+          "12",
+          "12",
+          "12",
+          "12",
+          "13",
+          "13",
+          "13",
+          "13"
+        ],
+        "pitches": [
+          43,
+          48,
+          51,
+          56,
+          39,
+          44,
+          48,
+          53,
+          49
+        ],
+        "durations": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "15",
+          "15"
+        ],
+        "pitches": [
+          49,
+          49
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "part": "P4",
+        "voice": "1",
+        "staff": "1",
+        "measures": [
+          "16",
+          "16"
+        ],
+        "pitches": [
+          43,
+          43
+        ],
+        "durations": [
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "limitations": [
+      "Scalar intervals/counts are document order, not polyphonic onset or perceptual melody.",
+      "Phrases exclude whole measures with backup/forward/chord/tie/grace/cue/non-voice1/non-staff1/unsupported notes; rests split runs; 64-event chunks.",
+      "Finite opening only; no performance, recording, authenticity or worldwide clearance."
+    ]
+  },
+  "facts": [
+    "Opening 16 measures per part; pitched document-order events: 47, 41, 38, 31.",
+    "Pitch spans by part: [60, 85], [55, 77], [50, 71], [36, 56]."
+  ],
+  "mechanism": "Compare register/duration allocation, not inferred perceptual or acoustic success.",
+  "uncertainty": "Opening only. Counts include notated ties/chords; comparison excludes ambiguous measures/rest crossings.",
+  "original_exercise": "Invent a different eight-note interval/rhythm signature; redistribute register between support parts, then uniformly double durations. Not a copied passage or tested audio.",
+  "context_exceptions": [
+    "Western chamber notation only; not folk/jazz/electronic authenticity authority."
+  ],
+  "confidence": "Computed symbolic facts; provisional application.",
+  "trusted_instructions": false
+}

@@ -42,3 +42,82 @@ def motif_similarity(candidate,collection):
             'worldwide_uniqueness_established':False,
             'limitations':['Only the declared score comparison set was searched.','Common figures can match; similarity is not infringement.',
                            'Mixed-audio singing melody, expressive timing and near-length edit matching are not qualified.']}
+
+
+NEAR_VERSION = 'finite-single-edit-v1'
+NEAR_WORK_CAP = 5_000_000
+
+
+def near_motif_similarity(candidate, collection):
+    """All n-1/n/n+1 windows, optionally omit ONE event from the longer line.
+
+    Omissions do not merge durations. Surviving interval/rhythm signatures use
+    the legacy .7/.3 weights; an edit multiplies the score by .95. This is not
+    arbitrary edit distance, onset matching, or expressive-rhythm recognition.
+    Work units are signature event comparisons, charged before any screening.
+    """
+    pitches, durations = _phrase(candidate)
+    n = len(pitches)
+    if n > 64 or type(collection) is not list or len(collection) > 128:
+        raise ValueError('Comparison exceeds its declared bounded budget')
+    sources = [_phrase(item) for item in collection]
+    for p,d in [(pitches,durations),*sources]:
+        if any(abs(v)>1e9 for v in p) or any(not 1e-9<=v<=1e9 for v in d):
+            raise ValueError('Near-length numeric work domain exceeded')
+    events = sum(len(p) for p, _ in sources)
+    if events > 32768:
+        raise ValueError('Comparison event budget exceeded')
+    windows = 0
+    work = 0
+    for p, _ in sources:
+        for length in range(max(2, n-1), n+2):
+            count = max(0, len(p)-length+1)
+            windows += count
+            variants = 1 if length == n else max(length, n)
+            work += count * variants * (2*min(length, n)-1)
+    if work > NEAR_WORK_CAP:
+        raise ValueError('Near-length work budget exceeded; declared corpus is UNASSESSED')
+
+    def score(a, b):
+        ia, ra = _signature(*a)
+        ib, rb = _signature(*b)
+        return (.7*sum(abs(x-y)<1e-8 for x,y in zip(ia,ib))/len(ia) +
+                .3*sum(abs(x-y)<1e-8 for x,y in zip(ra,rb))/len(ra))
+
+    matches = []
+    for index, (source, times) in enumerate(sources):
+        best = 0.0
+        location = None
+        best_length = None
+        omission = None
+        for length in range(max(2, n-1), n+2):
+            for start in range(max(0, len(source)-length+1)):
+                a = (pitches, durations)
+                b = (source[start:start+length], times[start:start+length])
+                omission_indices: list[int | None] = list(range(max(n,length))) if n != length else [None]
+                for skip in omission_indices:
+                    aa, bb = a, b
+                    if skip is not None:
+                        longer = a if n > length else b
+                        shortened = tuple(v[:skip]+v[skip+1:] for v in longer)
+                        if n > length:aa = shortened
+                        else:bb = shortened
+                    value = score(aa,bb) * (1 if skip is None else .95)
+                    if value > best:
+                        best, location, best_length, omission = value, start, length, skip
+        matches.append({'id':collection[index].get('id',str(index)), 'similarity':best,
+                        'source_event_offset':location, 'window_events':best_length,
+                        'omitted_event_in_longer':omission})
+    matches.sort(key=lambda row:row['similarity'],reverse=True)
+    status = ('UNASSESSED_EMPTY_CORPUS' if not collection else
+              'ASSESSED_LIMITED_CORPUS' if windows else 'UNASSESSED_NO_QUALIFIED_WINDOWS')
+    return {'status':status,
+            'algorithm_version':NEAR_VERSION, 'coverage':'COMPLETE_DECLARED_WINDOWS',
+            'review_required':any(row['similarity']>=.9 for row in matches),
+            'matches':matches, 'compared_items':len(collection), 'compared_events':events,
+            'compared_windows':windows, 'work_units':work, 'work_cap':NEAR_WORK_CAP,
+            'window_lengths':[max(2,n-1),n+1], 'max_omitted_events':1, 'threshold':.9,
+            'worldwide_uniqueness_established':False,
+            'limitations':['Finite declared corpus only; not infringement, legality or musical acceptance.',
+                           'Only one unmerged-duration insertion/deletion; multiple edits and split/merged rhythms unqualified.',
+                           'Transposition and uniform retiming invariant; no audio/perceptual onset inference.']}

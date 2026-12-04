@@ -35,11 +35,18 @@ class KnowledgeSafetyTests(unittest.TestCase):
         import json
         original = knowledge.retrieve_study('beethoven-op18-no1-opening',style='orchestral',stage='motif')
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp:
+            import hashlib
+            registry=[]
+            directory=Path(tmp)/'studies';directory.mkdir()
             for index in range(5):
                 data = dict(original)
                 data['id'] = 'study-' + str(index)
-                (Path(tmp)/(data['id']+'.json')).write_text(json.dumps(data))
-            with mock.patch.object(knowledge,'STUDIES_DIR',Path(tmp)):
+                raw=json.dumps(data).encode()
+                (directory/(data['id']+'.json')).write_bytes(raw)
+                registry.append({'id':data['id'],'sha256':hashlib.sha256(raw).hexdigest()})
+            registry_path=Path(tmp)/'registry.json'
+            registry_path.write_text(json.dumps({'schema_version':1,'studies':registry}))
+            with mock.patch.object(knowledge,'STUDIES_DIR',directory), mock.patch.object(knowledge,'STUDY_REGISTRY_FILE',registry_path):
                 result = knowledge.build_context('motif','orchestral',max_cards=2,max_chars=100000,max_bytes=100000)
         self.assertLessEqual(len(result['source_ids']),2)
         self.assertTrue(result['omitted'])

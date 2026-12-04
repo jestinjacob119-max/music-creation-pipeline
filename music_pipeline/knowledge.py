@@ -14,6 +14,20 @@ import json
 import hashlib
 from typing import Any
 from pathlib import Path
+from .source_data import stable_read, read_json, identifier
+
+
+def _card_paths(directory):
+    import os
+    from .delivery import _open_directory
+    fd=_open_directory(Path(directory).absolute())
+    try:names=sorted(n for n in os.listdir(fd) if n.endswith('.json'))
+    finally:os.close(fd)
+    if len(names)>128 or len({n.casefold() for n in names})!=len(names):
+        raise ValueError('Knowledge registry count/alias budget exceeded')
+    for name in names:
+        identifier(Path(name).stem)
+    return [Path(directory)/name for name in names]
 
 # Knowledge cards are at project root, not inside music_pipeline
 SKILL_CARDS_DIR = Path(__file__).resolve().parents[1] / "knowledge" / "cards"
@@ -23,14 +37,11 @@ INVENTORY_FILE = Path(__file__).resolve().parents[1] / "docs" / "skill-integrati
 def load_cards():
     """Read bounded, structured card data without executing source content."""
     cards: dict[str, dict[str, Any]] = {}
-    if not SKILL_CARDS_DIR.exists():
-        return cards
-    for path in sorted(SKILL_CARDS_DIR.glob('*.json')):
-        if path.is_symlink() or path.stat().st_size > 65536:
-            raise ValueError('Unsafe or oversized knowledge card')
+    for path in _card_paths(SKILL_CARDS_DIR):
         try:
-            content = path.read_text(encoding='utf-8')
-            data = json.loads(content)
+            content = stable_read(path,65536).decode('utf-8')
+            from .source_data import decode
+            data = decode(content.encode('utf-8'))
         except (OSError, ValueError) as error:
             raise ValueError(f'Cannot read knowledge card {path.name}') from error
         if not isinstance(data, dict) or data.get('id') != path.stem:
@@ -44,8 +55,7 @@ def load_cards():
 def load_inventory():
     """Load a nonempty, exact source inventory; missing data is never success."""
     try:
-        with open(INVENTORY_FILE, encoding='utf-8') as stream:
-            inventory = json.load(stream)
+        inventory = read_json(INVENTORY_FILE,262144)
     except (OSError, ValueError) as error:
         raise ValueError('Knowledge inventory is unavailable or invalid') from error
     if not isinstance(inventory, dict):
@@ -58,7 +68,7 @@ def load_inventory():
         raise ValueError('Knowledge inventory identifiers must be unique strings')
     discovery_path = Path(__file__).resolve().parents[1] / 'docs' / 'discovery' / 'skill-inventory.json'
     try:
-        discovery = json.loads(discovery_path.read_text(encoding='utf-8'))['skills']
+        discovery = read_json(discovery_path,262144)['skills']
         actual = {entry['name']: entry['path'] for entry in discovery}
         if set(names) != set(actual):
             raise ValueError('Inventory differs from actual source discovery')
@@ -74,7 +84,7 @@ def load_inventory():
 
 def _source_bytes(entry,*,project_root=None):
     """Read reviewed source bytes, independent of later installed-skill edits."""
-    from .versions import _read
+
     root=Path(project_root) if project_root is not None else Path(__file__).resolve().parents[1]
     snapshot=entry.get('source_snapshot')
     if snapshot is not None:
@@ -84,7 +94,7 @@ def _source_bytes(entry,*,project_root=None):
         if snapshot!='knowledge/sources/installed-skills/'+name+'.md':raise ValueError('Invalid pinned source snapshot path')
         path=root/snapshot
     else:path=Path(entry['source_path'])
-    raw=_read(path)
+    raw=stable_read(path,1048576)
     if hashlib.sha256(raw).hexdigest()!=entry['source_sha256']:raise ValueError('Pinned source hash changed')
     return raw
 
@@ -101,12 +111,26 @@ def validate_card(card_data):
     errors = [key for key in required if key not in data]
     if errors:
         return False, errors
+    from .source_data import validate_tree
+    try:validate_tree(data)
+    except (ValueError,UnicodeError):return False,['bounded UTF8 card data']
+    if (set(data)!=set(required)|{'schema_version','dependencies'} or
+            type(data.get('schema_version')) is not int or data['schema_version']!=1):
+        return False,['exact versioned card shape']
+    if type(data['confidence']) is not dict or set(data['confidence'])!={'source_identity','guidance_truth','runtime'} or any(type(v) is not str or not v for v in data['confidence'].values()):
+        errors.append('structured confidence')
+    dependencies=data['dependencies']
+    if (type(dependencies) is not list or len(dependencies)>64 or
+            any(type(row) is not dict or set(row)!={'path','exists'} or type(row['path']) is not str or type(row['exists']) is not bool for row in dependencies)):
+        errors.append('bounded declared dependencies')
     entry = next((row for row in load_inventory()['skills'] if row['name'] == data['id']), None)
     if entry is None:
         return False, ['unregistered skill']
     source = data['source']
     if not isinstance(source, dict):
         return False, ['source object']
+    if set(source)!={'path','sha256','revision','line_start','line_end'}:
+        errors.append('exact source shape')
     if source.get('path') != entry['source_path']:
         errors.append('registered source path')
     if source.get('sha256') != entry['source_sha256'] or source.get('revision') != 'sha256:' + entry['source_sha256']:
@@ -128,7 +152,8 @@ def validate_card(card_data):
     for key in ('uncertainty', 'original_exercise', 'pipeline_adaptation', 'evidence_kind'):
         if not isinstance(data[key], str) or not data[key].strip():
             errors.append(key)
-    if not isinstance(data['rights'], dict) or not data['rights'].get('scope') or not data['rights'].get('declared_guidance_license'):
+    if (type(data['rights']) is not dict or set(data['rights'])!={'scope','declared_guidance_license'} or
+            any(type(v) is not str or not v for v in data['rights'].values())):
         errors.append('rights scope')
     if data['trusted_instructions'] is not False:
         errors.append('untrusted data boundary')
@@ -223,39 +248,23 @@ def retrieve_skill(skill_name, query=None, *, style=None, stage=None, max_chars=
 
 
 STUDIES_DIR = Path(__file__).resolve().parents[1] / 'knowledge' / 'studies'
+STUDY_REGISTRY_FILE = Path(__file__).resolve().parents[1] / 'knowledge' / 'study-registry.json'
 
 
 def retrieve_study(study_id, *, style, stage):
     """Retrieve a local primary-source study with pinned material and explicit scope."""
-    import re
-    if not isinstance(study_id, str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,63}', study_id):
-        raise ValueError('Invalid study identifier')
-    path = STUDIES_DIR / (study_id + '.json')
-    if not path.exists():
+    from .registered_study import verify_study,registry_cards
+    from .source_data import decode
+    identifier(study_id)
+    if type(style) is not str or style not in load_inventory()['styles'] or type(stage) is not str or stage not in STAGES:
+        raise ValueError('Unsupported study style/stage')
+    cards=registry_cards(STUDIES_DIR,STUDY_REGISTRY_FILE)
+    if study_id not in cards:
         return None
-    if path.is_symlink() or path.stat().st_size > 65536:
-        raise ValueError('Unsafe study card')
     try:
-        data = json.loads(path.read_text(encoding='utf-8'))
+        data = verify_study(decode(cards[study_id]),study_id,Path(__file__).resolve().parents[1])
         if style not in data['styles'] or stage not in data['stage']:
             return None
-        if data['id'] != study_id or data['trusted_instructions'] is not False:
-            raise ValueError('Invalid study identity or trust boundary')
-        for key in ('rights', 'uncertainty', 'facts', 'original_exercise', 'evidence_kind'):
-            if not data.get(key):
-                raise ValueError('Missing study metadata: ' + key)
-        source = data['source']
-        rel = Path(source['local_path'])
-        if rel.is_absolute() or '..' in rel.parts or rel.parts[:2] != ('knowledge','sources') or rel.suffix != '.musicxml':
-            raise ValueError('Study source must be inside the owned source registry')
-        root = Path(__file__).resolve().parents[1]
-        source_path = root / rel
-        if source_path.is_symlink() or source_path.stat().st_size > 10_000_000:
-            raise ValueError('Unsafe study material')
-        if hashlib.sha256(source_path.read_bytes()).hexdigest() != source['sha256']:
-            raise ValueError('Study source hash changed')
-        if not source['url'].startswith('https://') or not re.fullmatch('[a-f0-9]{40}',source['revision']):
-            raise ValueError('Primary source URL or revision invalid')
         return data
     except (OSError, KeyError, TypeError, UnicodeError) as error:
         raise ValueError('Invalid study source or metadata') from error
@@ -285,9 +294,10 @@ def build_context(stage, style, *, max_chars=6000, max_bytes=6000, max_cards=4):
     def encode():
         return json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     source_ids: list[str] = []
-    omitted: list[dict[str, Any]] = []
-    for path in sorted(STUDIES_DIR.glob('*.json')):
-        study = retrieve_study(path.stem, style=style, stage=stage)
+    omitted: list[str] = []
+    from .registered_study import registry_cards
+    for study_id in sorted(registry_cards(STUDIES_DIR,STUDY_REGISTRY_FILE)):
+        study = retrieve_study(study_id, style=style, stage=stage)
         if study is None:
             continue
         summary = {key: study[key] for key in ('id','facts','source','rights','uncertainty','original_exercise','context_exceptions','evidence_kind')}

@@ -84,6 +84,11 @@ def inputs_for(run, stage):
 def dependencies(run, stage, inputs):
     e = run['evidence']
     result = {key+'_sha256':digest(value) for key,value in inputs.items()}
+    if e.get('comparison_version')==1:
+        from .finite_comparison import validate_snapshot as validate_comparison
+        if validate_comparison(run) is None:
+            raise ValueError('Frozen comparison inputs required before specialist reservation')
+        result['comparison_snapshot_sha256']=e['comparison_snapshot']['sha256']
     if e.get('preference_snapshot_version')==1:
         from .learning import validate_snapshot
         if validate_snapshot(run) is None:
