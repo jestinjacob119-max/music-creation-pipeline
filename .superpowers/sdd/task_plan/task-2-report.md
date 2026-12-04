@@ -187,3 +187,132 @@ Runtime limitations and required parent follow-up:
 - Revision policy is full downstream invalidation, not fine-grained reuse. A supplied offline run stays offline. Native-origin revised choices are explicitly supplied controls, while the original motif remains preserved evidence.
 - Failed/incomplete reservations require explicit operator review, not an automatic retry/reset tool. Exhausted vocal budgets are not reopened.
 - Task3 preference-history hardening, later study/cleanup/portability tasks and original/Versions operations are intentionally untouched.
+
+## Task 2 fix round 1/5 — existing-evidence and final-delivery boundaries
+
+Disposition: I1, I2, I3 and M1 have source corrections and actual synthetic regression coverage; parent scoped re-review still owns acceptance. The completed independent review at 2e073267bfba2286da3a641002e5b6ca08c6dc0f was CHANGES REQUESTED for both compliance and quality. Its HTTP429 interruption was not an absent verdict or a reset of this implementation round. This append does not replace or waive the historical claims/incident above.
+
+Starting reviewed HEAD: 2e073267bfba2286da3a641002e5b6ca08c6dc0f. Original source implementation: cc0412bfe2590056d02867e0e020b41f807c2f28. Fix source commit: 78368fbcf42c5159002f257bbd8c9da8cf1ba755, non-amending and local only. This appended report is committed separately; the documentation commit ID is returned in the handoff. No shared merge or remote write occurred.
+
+Exact fix source/tests allowlist:
+
+    music_pipeline/coordinator.py
+    music_pipeline/engines/local_llm.py
+    music_pipeline/engines/specialists.py
+    music_pipeline/specialist_workflow.py
+    tests/test_specialist_integration.py
+    tests/test_task2_evidence_boundaries.py
+
+Documentation allowlist: append to this report only. The independent review, reviewer probes/records, parent guard and original parent contract probes were not edited. No installed engine wrapper, workflow version, model default, provider/profile, global configuration, credential, asset or dependency was changed. The original mode/revision/dependency policy remains unchanged.
+
+### I1 — actual effective response-format identity on every retained attempt
+
+The original adapters and shared transport now use pure shared `response_format`, `choice_schema`, `plan_schema` and `specialist_schema` constructors. Schema projection was factored from the existing literal implementations, not replaced by another protocol. Request transport, duplicate/Unicode handling, prompt bounds, repair semantics and attempt allowances remain intact.
+
+`_validate_wire` reconstructs the effective schema from the consumed schema source and already-validated source IDs, using those same constructors. Every retained attempt, including earlier failed attempts before successful repair, must match the complete effective response_format. Canonical JSON identity covers schema fields, compiler CHORDS authority, source enum and bounds, nonorchestral/qualified orchestral handoff choices, response schema name, envelope type and strictness. It distinguishes JSON true from integer 1, which ordinary Python dictionary equality would not.
+
+Receipt-only corruption regressions cover motif, PLAN and every later specialist, not just harmony. They mutate schema/type, name, strictness or source enums after a real ephemeral-loopback adapter call but before workflow completion. Additional cases change chord/genre authority and the nonfinal repaired attempt. On resume, rejection precedes any downstream inference, engine or export; repeated stopped resumes preserve the spent job, reservation, raw evidence bytes and timestamps. No replacement UUID/budget is consumed.
+
+### I2 — independent audio facts and interrupted RENDER adoption
+
+`verify_render` now returns a bounded facts dictionary derived from real ffprobe/full ffmpeg-null decoding and actual WAV bytes: duration, sample_rate, channels, codec, decoded, sha256 and bytes. It still enforces run ownership, required stereo/48kHz/requested duration, planned clock, actual decoding and exact audio identity. Review observations use this returned object rather than unverified receipt duration/rate/channel assertions; score recompile comparison and exact score/audio/engine receipt hashes remain intact. Preview/final descriptions also use the independently derived audio facts.
+
+For a freshly returned engine result, untrusted format/duration claims are not normalized into its receipt or consumed as verified facts: the original raw receipt remains evidence, while independently verified values feed review and metadata. This behavior passes the unchanged reviewer probe, which deliberately supplies false initial receipt claims. It is not a claim that every fresh receipt metadata mismatch is rejected.
+
+At the interrupted RENDER adoption boundary, `verify_render(..., require_metadata_match=True)` additionally rejects mismatches in declared duration/sample_rate/channels/codec/bytes before binding the engine receipt or calling review. Integer/float representations of the same duration are equivalent; format identities remain exact. Regression cases leave a complete engine receipt beside a reserved active_job, interrupt before binding, then attempt repeated resumes. Every mismatch stays in RENDER with the same owner, unmodified engine evidence, no review reservation/call and no new engine execution. A separate fresh-result regression checks actual review facts and description values while preserving the inconsistent original receipt unchanged.
+
+### I3 — no-inference final-consumer validation and retained provenance
+
+Under the existing approval lease, before detached transition checks or export, `approve_run` calls `validate_existing(..., require_completed=True)`. `ensure(..., completed_only=True)` refuses incomplete jobs rather than adopting receipts or reserving/invoking anything. Partial completion-identity records are rejected rather than silently filling missing decision/attempt hash fields. The shared validator also checks recorded marker/route/mode, including a missing marker with residual workflow evidence. Historical unmarked runs remain no-op at this new validator; supplied offline runs do not acquire inference.
+
+Preview and final exports share `_specialist_provenance`. Final production.json now carries the same verified workflow/job/review/checklist/source linkage as preview: all canonical job owners/reservations, receipt/attempt/output hashes, source-revision hashes and the machine checklist. The later review job is linked, not merely the earlier engine pointer. No fifth package file is added.
+
+Wholly synthetic pending runs exercise missing/changed checklist, changed decision, altered receipt/attempt/score bytes, missing marker, incomplete review and missing attempt identity. Approval must reject before an export barrier, without any file/state change, network call, reservation or engine. The valid synthetic case uses the real four-file exporter, inspects final production provenance and all job/source hashes, checks 170..190 description words/comma-separated tags, and verifies original preview/job bytes and timestamps remain unchanged. Additional synthetic cases retain legacy/offline no-call behavior and the explicit audition/brief/source/rights gates. Existing sung lyric/voice gates remain in the caller and covering tests.
+
+These are isolated contract fixtures only. The human-source field is exercised with the literal attribution `SYNTHETIC CONTRACT FIXTURE - NOT A LISTENER`; it is never submitted against an actual take or reported as real listening. Native engines/model calls and undeclared approval/export seams are forbidden before fixture execution. Only explicitly registered synthetic-silence runs may reach the fixture approval/export wrappers.
+
+### M1 — accurate attribution and actual score mutation
+
+The checklist-only regression is retained as `test_machine_checklist_tampering_rejected_by_real_packet_consumer`. The earlier multi-control difference case is now explicitly named `test_combined_harmony_density_and_performance_changes_preserve_intent_clock`; it is combined integration evidence, not isolated empirical proof of each changed control. The existing MIDI comparison likewise changes performance settings together and is not recharacterized as an isolated experiment.
+
+New real score-file cases independently alter whitespace bytes, embedded specialist controls or a rendered note and verify the listening-pack consumer rejects with zero new calls. Three separate harmony tests vary only progression, change_every_bars or voicing and inspect the specifically attributed map/backing/bass differences while preserving tune and clock. M1 is a test-coverage/claim correction, not a new musical-quality claim.
+
+### Safety, commands and raw evidence
+
+Every Python/test/recorder invocation in this round was explicitly prefixed with:
+
+    TMPDIR=/Users/jestin/.hermes/profiles/tessa/cache/scratch PYTHONPATH=/Users/jestin/Desktop/OutPut/Music-Work/Tests/task2-parent-guard-e584f1 MUSIC_REAL_AUDIO=0 MUSIC_REAL_MODEL=0 MUSIC_REAL_SINGING=0 PYTHONDONTWRITEBYTECODE=1
+
+The new fixture asserts those environment values, restricts HTTP connections to its allocated 127.0.0.1 port, forbids native instrumental/singing seams, guards approval/export by owned synthetic target, and permits only ffprobe/full ffmpeg-null child operations. No child environment replacement is permitted by those focused fixtures. The saved parent audit guard is retained unchanged. The existing static gate still deliberately isolates Ruff/mypy and removes PYTHONPATH for those non-native static children; the gate itself and its inventory were not weakened or edited.
+
+Each pytest basetemp below was checked absent and exclusively created under the declared scratch root before execution; none uses the system temporary tree. The unchanged recorder `/Users/jestin/.hermes/profiles/tessa/cache/scratch/task2_record_7f82d1.py` checked all new raw targets absent and created stdout/stderr/JSON exclusively. Raw bytes, including final newlines, remain under:
+
+    /Users/jestin/Desktop/OutPut/Music-Work/Tests/task2-7f82d1/fix1-4a61d7-*
+
+Recorder form, with the explicit safety prefix above on each invocation:
+
+    /opt/anaconda3/bin/python3 /Users/jestin/.hermes/profiles/tessa/cache/scratch/task2_record_7f82d1.py <unique-prefix> <child-command>
+
+Focused red/green child commands (`<suffix>` is exactly red-01, green-01 or green-02 for the corresponding record):
+
+    /bin/sh ./Test.command tests/test_task2_evidence_boundaries.py --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task2-fix1-4a61d7-<suffix> --tb=short
+
+Additional completeness red command:
+
+    /bin/sh ./Test.command tests/test_task2_evidence_boundaries.py -k missing_attempt_identity --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task2-fix1-4a61d7-red-02 --tb=short
+
+Final covering file list and exact child command:
+
+    /bin/sh ./Test.command tests/test_task2_evidence_boundaries.py tests/test_specialist_integration.py tests/test_local_llm.py tests/test_specialists.py tests/test_plan_stage.py tests/test_approval.py tests/test_coordinator_safety.py tests/test_motif_budget.py tests/test_plan_review_claims.py tests/test_listening.py tests/test_english_controls.py --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task2-fix1-4a61d7-covering-02 --tb=short
+
+The earlier covering-01 used the identical file list with basetemp ending covering-01. Final unchanged reviewer probe command:
+
+    /opt/anaconda3/bin/python3 -B -m pytest -p no:cacheprovider -o addopts= -q /Users/jestin/.hermes/profiles/tessa/cache/scratch/task2-independent-review-2e07326/test_review_gaps.py --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task2-fix1-4a61d7-reviewer-02 --tb=short
+
+The earlier reviewer-01 used that unchanged source and basetemp ending reviewer-01. Final full/static child commands:
+
+    /bin/sh ./Test.command --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task2-fix1-4a61d7-full-01 --tb=short
+    /Users/jestin/Desktop/OutPut/Music-Work/Tests/GitHub-Setup-20261203/static-venv/bin/python -B scripts/check_quality.py --root .
+
+Actual results, with every failed output retained (prefixes include `fix1-4a61d7-`):
+
+- red-01: exit 1; `48 failed, 6 passed in 59.46s`. I1/I2/I3 failures were demonstrated with downstream network/engine/export barriers already installed; no native path was allowed through the failing cases. The M1 score/isolated harmony cases passed before behavioral changes, accurately confirming a missing-coverage rather than an accepted-score-corruption bug.
+- green-01: exit 0; `54 passed in 57.89s`.
+- reviewer-01: exit 0; `2 passed in 2.34s`, unchanged independent probes on an intermediate fixed candidate.
+- covering-01: exit 0; `269 passed, 5 skipped, 52 subtests passed in 175.91s (0:02:55)`.
+- static-01: exit 1; Ruff passed; mypy reported one missing type annotation for the new fixture's `ports` set. The failure was retained, then corrected with `set[int]`; no suppression/inventory narrowing was added.
+- red-02: exit 1; `1 failed, 60 deselected in 1.62s`. The partial completed-attempt identity reached the export barrier before its correction.
+- green-02: exit 0; `62 passed in 67.57s (0:01:07)`, exact final Python source bytes.
+- static-02: exit 0; PASS, Ruff/mypy clean across 76 files, exact final Python source bytes before the commit.
+- covering-02: exit 0; `271 passed, 5 skipped, 52 subtests passed in 180.19s (0:03:00)`.
+- reviewer-02: exit 0; `2 passed in 2.36s`, unchanged independent probes on source commit 78368fbcf42c5159002f257bbd8c9da8cf1ba755.
+- full-01: exit 0; `676 passed, 10 skipped, 139 subtests passed in 233.84s (0:03:53)`.
+- static-qualified-01: exit 0; PASS; Ruff `All checks passed!`, mypy `Success: no issues found in 76 source files`, both child exits 0, no excluded files.
+- identity-01: exit 0; PASS. Child command `/opt/anaconda3/bin/python3 /Users/jestin/.hermes/profiles/tessa/cache/scratch/task2_fix1_4a61d7_verify.py` independently checks raw hashes, exact-candidate inventories, committed/current source bytes, original report-prefix retention and unchanged guard/reviewer bytes.
+
+For every prefix, the .json contains exact argv/cwd/exit/HEAD/diff/source-file identities and raw stdout/stderr hashes; .stdout/.stderr retain the original command output, not formatted read_file text. All recorded stderr files in this round are empty. Static failures are inside the retained JSON stdout, not hidden stderr.
+
+Final source identity:
+
+    source commit: 78368fbcf42c5159002f257bbd8c9da8cf1ba755
+    canonical 76-file Python manifest SHA256: c31a366db715035cd45eb1bd44b767d6b28eecda38cc46a259bf2c543c361bb5
+
+green-02, covering-02, full-01, static-qualified-01 and reviewer-02 have identical per-file Python inventories, verified against this commit and current files. The full/static/covering/reviewer final records identify that commit with an empty working diff. Static `source_unchanged` only asserts no edits during the check; equality to the final commit is established separately, not inferred from an older baseline or a pass label.
+
+Selected raw stdout SHA256 identities:
+
+    red-01: fc74789b681f34dc3b778df01df434289be9391abadb416f99f65f5074dc9f64
+    red-02: 0fe99072ca23d54e1969b130d8891d0bdd33b69455088c218acf42afd5a3c238
+    green-02: caddc4246592c3e29f75691c2b246599e943d5cc64c7bbffc62f3af7ef67cc51
+    covering-02: d943e2655090529b418deab88245ee7caa4f02bc7a21e09ac1d976c57594e39a
+    reviewer-02: 47c746dc2ec2840f5492f1a6bf2bdf2388a7f9ec643a534ebea410fda27cd36c
+    full-01: e2821a3118e328d29bffe24d9454634e4490838e909cf842c9e618e57a20dc82
+    static-qualified-01: 5c4238cedb2402bfd0a7e63bd63217b81414f3ff9392fd963845ed9b351bdd96
+
+Unchanged reviewer probe source SHA256 remains 287111c238fd24774e1f7ed58c22650a74ec503c48afc5f478ab4752be054d83. Its ORIGINAL focused-probes-01 stdout remains d0082ad7a3c358df205e6eb381426c4a34ff44cf8713f2bb6a0fcff63fba84eb (two failures, pytest exit 1, not recorder success). Parent guard SHA256 remains f0f9a4b72b406e9e9e653d323048d26bee76dd3b1e77aa84334d48b4d9fe2b3a. These originals were read/hashed only, not altered or replaced by the new green receipts.
+
+### Remaining limitations and unwaived concerns
+
+No native model/audio/singing/rendering, real port 1234, service startup/status command, install/download, real pending-take approval, original/active-run/Versions change, provider/profile/global/credential/MCP edit or remote write was performed in this fix round. Full/static and covering scopes were not narrowed. Native/listening qualification and parent independent acceptance remain separate.
+
+The earlier accidental render remains an unwaived process violation with the original recorded system-temporary location and external-retention risk above. This round neither reopened that incident tree nor retried/rerouted the approval-blocked archival copy. No policy change or replacement take was attempted. These focused corrections do not retroactively make the original execution compliant or establish durable incident archival retention.
