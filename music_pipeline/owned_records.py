@@ -57,8 +57,22 @@ def read_record(path, limit):
         os.close(directory)
 
 
-def publish_record(path, value):
-    payload = (json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, indent=2)+'\n').encode()
+def encode_record(value, *, limit=None):
+    """Canonical UTF-8 bytes, bounded during serialization, before any publication."""
+    if limit is not None and (type(limit) is not int or limit<1):
+        raise ValueError('Explicit positive record byte limit required')
+    encoder=json.JSONEncoder(ensure_ascii=False,allow_nan=False,sort_keys=True,indent=2)
+    parts=[];size=1  # Include the canonical trailing newline in the budget.
+    for text in encoder.iterencode(value):
+        raw=text.encode('utf-8');size+=len(raw)
+        if limit is not None and size>limit:
+            raise ValueError('Canonical record exceeds byte limit')
+        parts.append(raw)
+    return b''.join(parts)+b'\n'
+
+
+def publish_record(path, value, *, limit=None):
+    payload=encode_record(value,limit=limit)
     directory = _open_directory(Path(path).parent)
     try:
         _write_at(directory, Path(path).name, payload)

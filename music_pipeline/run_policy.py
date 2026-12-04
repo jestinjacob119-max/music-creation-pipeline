@@ -14,7 +14,7 @@ def initialize(run, *, preferences):
     e['cleanup_inventory'] = []
     if preferences:
         e['preference_snapshot_version'] = 1
-    e['lifecycle_policy_sha256'] = publish_record(Path(run['_path'])/'lifecycle-policy.json', value)
+    e['lifecycle_policy_sha256'] = publish_record(Path(run['_path'])/'lifecycle-policy.json', value,limit=4096)
 
 
 def validate(run):

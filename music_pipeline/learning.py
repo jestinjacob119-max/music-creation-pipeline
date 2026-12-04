@@ -85,7 +85,7 @@ def record_feedback(store, feedback):
     with _lease(store):
         if len(load_history(store))>=MAX_EVENTS:
             raise ValueError('Feedback history cap is 1000 events')
-        publish_record(path, event)  # O_EXCL: even a forced UUID collision never replaces evidence.
+        publish_record(path, event,limit=MAX_RECORD_BYTES)  # O_EXCL: never replace evidence.
     return event
 
 
@@ -198,7 +198,7 @@ def freeze_preferences(run, *, explicit=False):
     selection = choose_preferences(run['brief'], history)
     value = {'schema_version':1, 'owner':run['_path'], 'brief_sha256':_data_digest(run['brief']),
              'mode':'disabled_explicit_choice' if explicit else 'selected', 'selection':selection}
-    checksum = publish_record(path, value)
+    checksum = publish_record(path, value,limit=1048576)
     run['evidence']['preference_snapshot'] = {'path':str(path),'sha256':checksum,'mode':value['mode']}
     save_run(run)
     return validate_snapshot(run)

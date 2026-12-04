@@ -5,21 +5,23 @@ approval/resume release theirs before calling finish_delivery. Never nest leases
 Legacy standalone explicit/manual manifests remain supported, not an automatic route.
 """
 import hashlib
-import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import stat
 import unicodedata
 import uuid
 
 from .contracts import _atomic_persist_run
 from .delivery import _open_directory, _publish_exclusive, _write_at
-from .owned_records import publish_record, read_record, strict_json
+from .owned_records import encode_record, publish_record, read_record, strict_json
 
 MAX_FILES = 1000
 MAX_TARGET_BYTES = 64*1024*1024
 MAX_TOTAL_BYTES = 256*1024*1024
 MAX_METADATA_BYTES = 8*1024*1024
+MAX_OWNERSHIP_BYTES = 32768
+MAX_FILE_ID = (1<<64)-1  # Conservative inode/device serialization reserve, never a guessed actual identity.
 PROTECTED = {'models','checkpoints','knowledge','stems','inputs','input','licenses','licences','.runtime','evidence','preview','final','config','configs','banks','libraries'}
 PROTECTED_NAMES = {'music.wav','description.md','tags.md','production.json','state.json','brief.json','score.json','lyrics.txt','receipt.json'}
 PROTECTED_EXTENSIONS = {'.safetensors','.gguf','.sf2','.sf3','.pth','.bin','.mid','.midi','.musicxml','.mxl','.json','.txt','.md','.wav','.flac','.mp3','.log','.yaml','.toml','.py','.ckpt','.pt'}
@@ -49,6 +51,33 @@ def _blocked(relative):
             relative.name.casefold() in PROTECTED_NAMES or relative.suffix.casefold() in PROTECTED_EXTENSIONS)
 
 
+def _retained_path(name, retained):
+    """Exact-name overlap is intentional protection; a conflicting alias is not."""
+    canonical=retained.get(name.casefold())
+    if canonical is not None and canonical!=name:
+        raise ValueError('Cleanup target contradicts a retained path alias')
+    return canonical is not None
+
+
+def _retained_lookup(root,manifest):
+    retained={name.casefold():name for name in manifest['final_files']}
+    identities=set()
+    for name in retained.values():
+        path=root/_relative(name);directory=_open_directory(path.parent)
+        try:
+            fd=os.open(path.name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=directory)
+            try:
+                st=os.fstat(fd)
+                if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1:
+                    raise ValueError('Retained file must be an unshared regular file')
+                identities.add((st.st_dev,st.st_ino))
+            finally:os.close(fd)
+        finally:os.close(directory)
+    for row in manifest['files']:
+        _retained_path(row['path'],retained)
+    return retained,identities
+
+
 def _rows(rows, *, owned=False):
     if type(rows) is not list or len(rows) > MAX_FILES:
         raise ValueError('Bounded cleanup inventory required')
@@ -71,11 +100,26 @@ def _rows(rows, *, owned=False):
             for key in ('bytes','inode','device'):
                 if type(row[key]) is not int or row[key] < 0:
                     raise ValueError('Exact nonnegative ownership integers required')
+            if row['inode']>MAX_FILE_ID or row['device']>MAX_FILE_ID:
+                raise ValueError('Creation identity exceeds reserved integer bound')
             if row['bytes'] > MAX_TARGET_BYTES:
                 raise ValueError('Disposable exceeds byte limit')
             total += row['bytes']
     if total > MAX_TOTAL_BYTES:
         raise ValueError('Disposable inventory exceeds total byte limit')
+
+
+def _delivery_manifest(root,rows,finals):
+    return {'schema_version':1,'owner':root.name,'active':False,'delivery_verified':True,
+            'final_files':finals,'files':rows}
+
+
+def _preflight_ownership(root,rows):
+    for row in rows:
+        encode_record(row,limit=MAX_OWNERSHIP_BYTES)
+    # Exact fixed-width delivery UUID/hash overhead, before a disposable is visible.
+    finals={'delivery-'+'0'*32+'/'+name:'0'*64 for name in ('music.wav','Description.md','Tags.md','production.json')}
+    encode_record(_delivery_manifest(root,rows,finals),limit=MAX_METADATA_BYTES)
 
 
 def create_disposable(run_path, relative, content, *, producer, kind='temporary', references=None):
@@ -99,6 +143,7 @@ def create_disposable(run_path, relative, content, *, producer, kind='temporary'
                'disposable':True,'references':[] if references is None else references,
                'owner':str(root),'producer':producer,'bytes':len(content),'inode':0,'device':0}
         _rows([*rows,row],owned=True)  # Validate every field and aggregate BEFORE publication.
+        _preflight_ownership(root,[*rows,{**row,'inode':MAX_FILE_ID,'device':MAX_FILE_ID}])
         target = root/relative; _mkdir(target.parent)
         fd = _open_directory(target.parent)
         try:
@@ -109,8 +154,9 @@ def create_disposable(run_path, relative, content, *, producer, kind='temporary'
         if raw != content:
             raise ValueError('Disposable changed during creation')
         row.update(inode=st.st_ino,device=st.st_dev)
+        _rows([row],owned=True)
         receipt = root/'evidence'/('disposable-'+uuid.uuid4().hex+'.json')
-        checksum = publish_record(receipt,row)
+        checksum = publish_record(receipt,row,limit=MAX_OWNERSHIP_BYTES)
         run['evidence'].setdefault('cleanup_inventory',[]).append({'path':str(receipt),'sha256':checksum})
         save_run(run)
         return {**row,'record_path':str(receipt),'record_sha256':checksum}
@@ -128,7 +174,7 @@ def ownership_inventory(run):
         if target.parent != root/'evidence' or not re.fullmatch(r'disposable-[0-9a-f]{32}\.json',target.name) or str(target) in seen:
             raise ValueError('Creation receipt owner/alias mismatch')
         seen.add(str(target)); _digest(ref['sha256'])
-        raw, _ = read_record(target,32768)
+        raw, _ = read_record(target,MAX_OWNERSHIP_BYTES)
         if hashlib.sha256(raw).hexdigest() != ref['sha256']:
             raise ValueError('Creation receipt changed')
         row = strict_json(raw); _rows([row],owned=True)
@@ -261,6 +307,7 @@ def cleanup_plan(run_path):
     from .state import load_run
     root = _owned(run_path)
     raw,manifest = _manifest(root)
+    retained,retained_identities=_retained_lookup(root,manifest)
     # A run state, unlike a standalone manual fixture, must prove actual delivery.
     directory=_open_directory(root)
     try:
@@ -290,12 +337,14 @@ def cleanup_plan(run_path):
         recorded={row['path']:row for row in plan['eligible']}
         for row in manifest['files']:
             relative=_relative(row['path'])
-            if _blocked(relative) or row['path'] in manifest['final_files'] or row['disposable'] is not True or row['references']:
+            if _blocked(relative) or _retained_path(row['path'],retained) or row['disposable'] is not True or row['references']:
                 expected_protected.append({'path':row['path'],'reason':'retained, referenced, shared or not an explicit disposable cache'})
             else:
                 prior=recorded.get(row['path'])
                 if prior is None or prior['sha256']!=row['sha256']:
                     raise ValueError('Journal targets differ from ownership manifest')
+                if (prior['device'],prior['inode']) in retained_identities:
+                    raise ValueError('Journal target aliases a retained file identity')
                 if 'schema_version' in manifest and any(prior[k]!=row[k] for k in prior):
                     raise ValueError('Journal inode/device/bytes differ from creation ownership')
                 expected_eligible.append(prior)
@@ -305,10 +354,12 @@ def cleanup_plan(run_path):
     eligible=[]; protected=[]; total=0
     for row in manifest['files']:
         relative = _relative(row['path'])
-        if _blocked(relative) or row['path'] in manifest['final_files'] or row['disposable'] is not True or row['references']:
+        if _blocked(relative) or _retained_path(row['path'],retained) or row['disposable'] is not True or row['references']:
             protected.append({'path':row['path'],'reason':'retained, referenced, shared or not an explicit disposable cache'})
             continue
         content,st=read_record(root/relative,MAX_TARGET_BYTES)
+        if (st.st_dev,st.st_ino) in retained_identities:
+            raise ValueError('Disposable aliases a retained file identity')
         if hashlib.sha256(content).hexdigest()!=row['sha256']:
             raise ValueError('Disposable changed since creation')
         target={'path':row['path'],'sha256':row['sha256'],'inode':st.st_ino,'device':st.st_dev,'bytes':len(content)}
@@ -441,6 +492,24 @@ def apply_cleanup(plan, *, dry_run=True):
 
 
 def finish_delivery(run_path):
+    """Shared failure boundary for approval AND resume, after every lease is released."""
+    from .coordinator import _owned,_lease
+    from .state import load_run,save_run
+    root=_owned(run_path)
+    try:return _finish_delivery(root)
+    except Exception as exc:
+        # Reload under a fresh lease and use save_run's CAS. Never downgrade a
+        # newer completed state, including a successful CAS followed by an error.
+        with _lease(root):
+            current=load_run(root)
+            if current['state']=='DELIVERED' and current['evidence'].get('cleanup_lifecycle_version')==1:
+                current['evidence']['cleanup_status']='INCOMPLETE'
+                current['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
+                save_run(current)
+        raise
+
+
+def _finish_delivery(run_path):
     """Release/reacquire protocol; export has already committed, never republish on error."""
     from .coordinator import _owned, _lease, verify_delivered
     from .contracts import RunState, transition
@@ -461,37 +530,22 @@ def finish_delivery(run_path):
                 if original.exists() or original.is_symlink() or quarantined.exists() or quarantined.is_symlink():
                     raise ValueError('Completed cleanup target reappeared')
             return run
-        try:
-            files=ownership_inventory(run)
-            final=Path(run['evidence']['final_package']).name
-            manifest={'schema_version':1,'owner':root.name,'active':False,'delivery_verified':True,
-                      'final_files':{final+'/'+n:h for n,h in run['evidence']['final_files'].items()},'files':files}
-            expected=run['evidence'].get('cleanup_manifest_sha256')
-            if expected is None:
-                try:checksum=publish_record(root/'cleanup-manifest.json',manifest)
-                except FileExistsError:
-                    # Receipt-only interruption: actual release and creation evidence
-                    # were just reverified. Adopt ONLY exact canonical expected bytes.
-                    raw,_=read_record(root/'cleanup-manifest.json',MAX_METADATA_BYTES)
-                    canonical=(json.dumps(manifest,ensure_ascii=False,allow_nan=False,sort_keys=True,indent=2)+'\n').encode()
-                    if raw!=canonical:raise ValueError('Orphan cleanup manifest differs from actual delivery/ownership') from None
-                    checksum=hashlib.sha256(raw).hexdigest()
-                run['evidence']['cleanup_manifest_sha256']=checksum
-                run['evidence']['cleanup_status']='PENDING';save_run(run)
-            plan=cleanup_plan(root)
-        except Exception as exc:
-            run['evidence']['cleanup_status']='INCOMPLETE'
-            run['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
-            save_run(run);return run
-    try:
-        result=apply_cleanup(plan,dry_run=False)
-    except Exception as exc:
-        with _lease(root):
-            run=load_run(root)
-            run['evidence']['cleanup_status']='INCOMPLETE'
-            run['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
-            save_run(run)
-        raise
+        files=ownership_inventory(run)
+        final=Path(run['evidence']['final_package']).name
+        manifest=_delivery_manifest(root,files,{final+'/'+n:h for n,h in run['evidence']['final_files'].items()})
+        canonical=encode_record(manifest,limit=MAX_METADATA_BYTES)
+        expected=run['evidence'].get('cleanup_manifest_sha256')
+        if expected is None:
+            try:checksum=publish_record(root/'cleanup-manifest.json',manifest,limit=MAX_METADATA_BYTES)
+            except FileExistsError:
+                # Receipt-only interruption: reverify before adopting exact expected bytes.
+                raw,_=read_record(root/'cleanup-manifest.json',MAX_METADATA_BYTES)
+                if raw!=canonical:raise ValueError('Orphan cleanup manifest differs from actual delivery/ownership') from None
+                checksum=hashlib.sha256(raw).hexdigest()
+            run['evidence']['cleanup_manifest_sha256']=checksum
+            run['evidence']['cleanup_status']='PENDING';save_run(run)
+        plan=cleanup_plan(root)
+    result=apply_cleanup(plan,dry_run=False)
     with _lease(root):
         run=load_run(root);verify_delivered(run)
         if cleanup_plan(root)!=plan:

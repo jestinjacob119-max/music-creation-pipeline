@@ -19,7 +19,9 @@ class ApprovalTests(unittest.TestCase):
             # A synthetic operator event verifies mechanics only, never real listening approval.
             approval.update(approval_source='human',approved_by='UNIT TEST HUMAN-GATE FIXTURE, NOT AN ACTUAL LISTENER')
             result=coordinator.approve_run(run['_path'],approval)
-            self.assertEqual(result['state'],'DELIVERED')
+            # New marked runs finish the verified empty-inventory cleanup lifecycle.
+            self.assertEqual(result['state'],'CLEANED')
+            self.assertEqual(result['evidence']['cleanup_result']['removed'],[])
             final=Path(result['evidence']['final_package'])
             self.assertEqual((final/'music.wav').read_bytes(),before)
             self.assertEqual((preview/'music.wav').read_bytes(),before)

@@ -406,17 +406,10 @@ def approve_run(path,approval):
     if run['evidence'].get('cleanup_lifecycle_version')==1:
         from .cleanup import finish_delivery
         try:return finish_delivery(path)
-        except Exception as exc:
-            # Publication already committed. Persist the recovery failure, including
-            # errors at the final state-CAS boundary, without republishing anything.
-            root=_owned(path)
-            with _lease(root):
-                run=load_run(root)
-                if run['state']=='DELIVERED':
-                    run['evidence']['cleanup_status']='INCOMPLETE'
-                    run['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
-                    save_run(run)
-                return run
+        except Exception:
+            # Shared finish_delivery recorded the failure for every public caller.
+            # Preserve approval's already-published delivery return contract.
+            return load_run(_owned(path))
     return run
 
 

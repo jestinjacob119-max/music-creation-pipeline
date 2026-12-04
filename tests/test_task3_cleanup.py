@@ -147,8 +147,8 @@ def test_manifest_publication_interruption_adopts_only_exact_owned_manifest(tmp_
     run=pending(tmp_path,monkeypatch);path=Path(run['_path'])
     cleanup.create_disposable(path,'tmp/owned.tmp',b'explicit synthetic disposable',producer=LABEL)
     original=cleanup.publish_record
-    def interrupted(target,value):
-        result=original(target,value)
+    def interrupted(target,value,**kwargs):
+        result=original(target,value,**kwargs)
         if target.name=='cleanup-manifest.json':raise KeyboardInterrupt('synthetic postpublication interruption')
         return result
     with monkeypatch.context() as scoped:
