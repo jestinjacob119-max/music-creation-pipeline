@@ -15,7 +15,9 @@ import sys
 import uuid
 import wave
 
-DEFAULT_ROOT = Path('/Users/jestin/Desktop/OutPut/Music-Work')
+from .runtime import get_runtime
+
+DEFAULT_ROOT = get_runtime().output_root
 _DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 
 

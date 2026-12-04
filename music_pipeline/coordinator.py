@@ -20,8 +20,9 @@ from .knowledge import build_context
 from .delivery import _open_directory,export_piece
 from .engines.instrumental import compile_score,validate_choice,render_choices,CANONICAL_CONFIG
 from .engines.local_llm import request_choice
+from .runtime import get_runtime
 
-OUTPUT_ROOT=Path('/Users/jestin/Desktop/OutPut/Music-Work')
+OUTPUT_ROOT=get_runtime().output_root
 
 
 def _owned(path):
@@ -107,13 +108,30 @@ def verify_render(receipt,brief,run_path,*,require_metadata_match=False):
     return facts
 
 
+def _validate_runtime(run):
+    """Compare current trusted settings, never adopt paths from a run record."""
+    runtime=get_runtime()
+    recorded=run['evidence'].get('trusted_runtime')
+    if 'trusted_runtime' not in run['evidence']:
+        if runtime.configured:
+            raise ValueError('Historical run cannot adopt an operator runtime override')
+    elif json.dumps(recorded,sort_keys=True,allow_nan=False)!=json.dumps(runtime.identity(),sort_keys=True,allow_nan=False):
+        raise ValueError('Trusted runtime identity changed; no dependent reservation or call')
+    if runtime.configured and run['brief']['instrumental_vs_sung']!='instrumental':
+        raise ValueError('Portable singing is not qualified')
+
+
 def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
     brief=require_current_brief(brief)
+    runtime=get_runtime()
+    if runtime.configured and brief['instrumental_vs_sung']!='instrumental':
+        raise ValueError('Portable singing is not qualified')
     root=_owned(root);_mkdir(root)
     request_root=root/("request-"+uuid.uuid4().hex)
     _mkdir(request_root)
     path=create_run(request_root,validate_brief(brief))
     run=load_run(path)
+    run['evidence']['trusted_runtime']=runtime.identity()
     run['evidence']['plan_stage_version']=1
     if (brief['instrumental_vs_sung']=='instrumental' and brief['genre_or_tradition'] in {'folk','orchestral','jazz','electronic'}
             and brief.get('_user_locked_tuning','12TET')=='12TET' and brief.get('_user_locked_meter',[4,4])==[4,4]):
@@ -144,6 +162,7 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
     path=_owned(path)
     with _lease(path):
         run=load_run(path);brief=run['brief']
+        _validate_runtime(run)
         from . import finite_comparison
         finite_comparison.validate_snapshot(run)
         from .learning import validate_snapshot,freeze_preferences
@@ -195,6 +214,7 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
             raise ValueError('Frozen lyrics changed; request an explicit revision')
         try:
             while True:
+                _validate_runtime(run)
                 state=RunState[run['state']]
                 if stop_after=='plan' and state==RunState.PLAN:return run
                 if stop_after=='render' and state==RunState.RENDER:return run

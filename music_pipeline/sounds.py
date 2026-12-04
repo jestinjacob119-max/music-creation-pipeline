@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 
 CATALOGUE = Path(__file__).resolve().parents[1] / 'knowledge/sounds/ms-basic.json'
-CONFIG = Path('/Users/jestin/.music-skill/local-config.json')
+from .runtime import get_runtime
+
+CONFIG = get_runtime().renderer_config
 
 
 def _pair(value):
@@ -76,6 +78,7 @@ def validate_catalogue(value, *, config_sha256, soundfont_sha256):
 
 def load_catalogue(*, config_path=CONFIG):
     """Bind the pinned catalogue to actual local configuration and SoundFont bytes."""
+    get_runtime().assert_unchanged()
     from .versions import _read
     raw = _read(CATALOGUE)
     if len(raw) > 2_000_000:

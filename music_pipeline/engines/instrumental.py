@@ -213,9 +213,10 @@ def compile_score(brief, choice, *, plan=None, orchestration=False, controls=Non
 
 # Trusted operator/runtime configuration, never supplied by model output.
 from pathlib import Path
-STUDIO = Path('/Users/jestin/.hermes/profiles/tessa/skills/music-production/scripts/studio.py')
-RUNTIME_PYTHON = Path('/opt/anaconda3/bin/python3')
-CANONICAL_CONFIG = Path('/Users/jestin/.music-skill/local-config.json')
+from ..runtime import get_runtime
+STUDIO = get_runtime().studio_script
+RUNTIME_PYTHON = get_runtime().runtime_python
+CANONICAL_CONFIG = get_runtime().renderer_config
 
 
 def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None, orchestration=False, controls=None):
@@ -226,6 +227,7 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
     import subprocess
     import time
     from ..delivery import _open_directory
+    get_runtime().assert_unchanged()
     score = compile_score(brief,choice,plan=plan,orchestration=orchestration,controls=controls)
     workdir = Path(workdir).absolute()
     parent_fd = _open_directory(workdir.parent)

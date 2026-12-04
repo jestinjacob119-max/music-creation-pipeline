@@ -87,6 +87,9 @@ def verify_asset(path,expected_bytes,expected_hash):
 
 
 def verify_runtime():
+    from ..runtime import get_runtime
+    if get_runtime().configured:
+        raise ValueError('Portable singing is not qualified; legacy assets cannot be adopted')
     manifest=json.loads(RUNTIME_MANIFEST.read_text())
     results=[verify_asset(RUNTIME/'checkpoints'/row['path'],row['bytes'],row['hash']) for row in manifest['assets']]
     if len(results)!=27:raise ValueError('Expected the exact 27 approved singing assets')
