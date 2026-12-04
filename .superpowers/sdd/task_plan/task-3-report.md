@@ -181,3 +181,163 @@ IMPORTANT diagnostic qualification: the retained verifier has a display-only fal
 5. Hash/owner evidence is not authentication against a malicious same-user rewrite of every linked record. Component no-follow/race checks, exclusive publication and leases are implemented/tested, but neither an OS sandbox nor universal power-loss/hostile-directory-reparenting qualification is claimed. Existing macOS exclusive-publication qualification remains relevant.
 6. Original render violation/retention risk and separate native/music acceptance remain unwaived. Reporting recovery did not touch the blocked archive or change the active version.
 7. The intermediate static summary display bug is explicitly disclosed; use raw statuses/exits, not that fallback string. All failed command evidence remains retained.
+
+## 7. Task3 corrective round 1/5 — I1/I2/I3/I4
+
+### Review and candidate boundaries
+
+Round status: corrections implemented and exercised; parent-owned scoped re-review and acceptance are pending. No finding is dismissed or treated as accepted by the implementer. This is the original Task3 session's narrow corrective round, not Task4, a replacement implementation, native qualification, or renewed music/vocal/model budget.
+
+FIX_BASE is `ecc78bbb7805d9dd529d0738a1cbbed7631783e0`. Its report prefix above is preserved byte-for-byte, SHA256 `beb1f4f65895a23708f105b5bfd7d3e4f32488ea9445b1b960fae305f11dba69`. The prefix describes the originally submitted candidate, NOT an independent acceptance verdict. In particular, its creation-publication bound, comprehensive retained-alias protection, opt-in-gate preservation, and general final-failure-accounting descriptions were incomplete for the four reviewed cases; this appendix corrects those claims without erasing their history.
+
+Independent INITIAL review requested changes for both Spec Compliance and Task Quality, with four Important findings, no Critical/Minor findings. Review file `.superpowers/sdd/task_plan/task-3-review.md` was read and its SHA256 checked as `890d43b18b25d722e8da5b60141ce0c75507c0ab8d9efaadef5c8f57e62a2471`. Its two actual defect demonstrations were read and all four original stdout/stderr hashes checked:
+
+- `task3-independent-review-9b26a1`: stdout `5823734310d47addab82847df9dcbf31d7e24da719b7f2253dc3aa688243015c`, stderr `10500febdcd94ca202580b2b6e06b91b8e065eadd7f352c078a9bc380405c79d`. I1 really removed an explicitly retained synthetic final through a samefile case alias. Overall exit 1 also contains the reviewer's later I2 brief-setup error; that missing emotion is NOT a production finding.
+- `task3-independent-review-c581f2`: stdout `af1e7a9c09a757e8e9e64d7e7297e66e34eedb33415ecf567564562de19b1bb5`, stderr empty (`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`). Exit 0 means I2 was reproduced: successful 40789-byte receipt publication, then refusal by the 32768-byte reader. It is NOT a Task3 pass.
+
+Reviewer probes and their fixtures remain read-only and were not rerun or altered. I3/I4 were initially static caller findings; this round adds pure nonexecuting policy tests for I3 and a real synthetic resume-path persistence regression for I4, not native executions.
+
+Corrective source/test commit: `89952a40eb5b5bbaa1cf83d68378816f49179773`, `fix(task3): protect retained aliases and bound ownership with shared recovery`. It changes exactly ten explicitly staged source/test paths: cleanup.py, coordinator.py, learning.py, owned_records.py, run_policy.py, tests/conftest.py, tests/music_test_policy.py, tests/test_approval.py, tests/test_task3_cleanup.py, tests/test_task3_fix1.py. The source commit has 448 insertions/75 deletions. The report-only follow-up is the commit containing this appendix. Prior `0d3c2a1` and `ecc78bb` remain preserved, without amend/reset/history rewrite or remote publication.
+
+### I1 — cross-inventory retained aliases
+
+`cleanup._retained_path` is the shared canonical/casefold retained-name lookup for both fresh planning and journal reconstruction. Exact same-name overlap intentionally remains protected for valid legacy/manual manifests. A differently spelled casefold alias is contradictory and raises before any move, even on a case-sensitive filesystem where both files can separately exist. `_retained_lookup` validates all manifest row names against that shared lookup, opens retained files component-wise no-follow as one-link regular files, and records their actual device/inode identities. Fresh target planning and journal target reconstruction also reject a target whose identity overlaps retained identities. Existing hash verification, normalized path/protected suffix/name checks, stale-plan refusal, full quarantine validation and explicit manual dry-run semantics remain.
+
+Named regressions in `tests/test_task3_fix1.py`:
+
+- `test_i1_cross_inventory_case_alias_is_refused_on_any_filesystem`: creates both spellings if the filesystem permits it; still requires refusal, so its negative check is meaningful on case-sensitive volumes. Actual owned-volume output here was `I1 owned volume samefile= True`, and the fixed planner refuses without deleting the retained file.
+- `test_i1_exact_same_name_retained_row_stays_protected`: real application with an exact retained overlap removes nothing and preserves retained bytes.
+- `test_i1_journal_reconstruction_cannot_restore_unsafe_alias_plan`: an explicitly labelled synthetic old-style dangerous plan/journal cannot recover its alias into eligibility.
+
+Actual RED was 2 failed/1 passed; GREEN with existing test_cleanup.py was 7 passed/6 subtests. The RED journal fixture crossed actual deletion only on its owned synthetic sentinel, as authorized for reproduction; it did not touch real delivery/music/original assets. This fixes the public compatibility path, not merely the standard music.wav protection.
+
+### I2 — canonical UTF-8 write/read budgets
+
+`owned_records.encode_record(value, *, limit=None)` now supplies the single canonical serializer used by publication and preflight: UTF-8, ensure_ascii=False, allow_nan=False, sorted keys, indent 2, trailing newline included. It consumes JSON encoder chunks and stops on the byte ceiling before opening a destination, instead of allocating an entire oversized aggregate first. `publish_record` has a compatibility-safe optional keyword `limit`; all production callers explicitly supply their matching read ceiling. Feedback uses 32768, snapshots 1048576, lifecycle policy 4096, creation receipts 32768, cleanup manifests 8*1024*1024. No cap was raised and no input/reference was truncated or dropped.
+
+Creation first validates row/count/target byte bounds, then `_preflight_ownership` checks individual canonical receipt budgets and the aggregate manifest budget BEFORE publishing the disposable, receipt, or durable ownership reference. The new row reserves 20 decimal digits for each of inode/device using `(1<<64)-1`; actual inode/device values are recorded, never guessed, and must fit that conservative unsigned-64-bit reserve. Consequently a near-limit input may be conservatively rejected even if a particular short actual inode would have fit. This is intentional prepublication headroom, not a ceiling increase. The exact projected four-member delivery-name/hash overhead is included in the aggregate check. Old rows retain their actual recorded identities.
+
+`_delivery_manifest` shares the actual/projection shape. Post-delivery publication ALSO calls the same canonical bounded encoder/publisher before publishing any manifest or storing its hash. This protects existing or externally prepared bounded per-row inventories whose aggregate is too large, as well as ordinary new registrations. The existing receipt reader uses the same `MAX_OWNERSHIP_BYTES=32768`; aggregate reader remains `MAX_METADATA_BYTES=8*1024*1024`. A structurally valid reference-bearing row that fits is readable and stays protected rather than poisoning registration/cleanup. The existing manifest-interruption test seam was extended to forward keyword arguments; its assertions and interruption semantics are retained.
+
+Named I2 regressions in test_task3_fix1.py cover:
+
+- large individually valid Unicode reference strings failing before the disposable/receipt/state reference is published;
+- exact canonical byte sizes 32768 and 8*1024*1024 accepted/read back identically, and each plus one byte refused with no destination file;
+- Unicode expansion measured in encoded bytes, not character count;
+- an ownership row including the full inode/device reserve exactly at 32768 versus 32769 bytes;
+- a clearly synthetic 350-receipt inventory fixture whose individual records fit but aggregate exceeds the unchanged manifest ceiling; new creation is refused before publication, and post-delivery manifest publication is refused without leaving an unreadable manifest/hash/journal;
+- accepted Unicode reference-bearing creation remaining readable and retained through actual synthetic approved delivery.
+
+The 350-receipt fixture is labelled ownership-metadata boundary data, not native producer output or a claim of 350 real generated assets. It supplies no authority to delete absent target files. Actual I2 RED had 5 failures/3 deselected: public overlarge registration and aggregate publication succeeded when they should not, plus the new bounded-publisher interface was absent. GREEN with cleanup/learning siblings had 42 passed. Later exact-candidate focused/covering/full gates include the additional exact reserve/aggregate boundaries.
+
+### I3 — isolated synthetic safety lane; native gate remains unexecuted
+
+The unconditional import-time audit hook was replaced with a session-selected policy. `--music-test-lane=synthetic` is the default. Before test collection, pytest_configure captures the session environment and installs the irreversible synthetic audit callback only for that lane. The same native/service/download/process/network denials and Python-child environment equality checks remain; later test environment changes cannot disable the captured synthetic hook. Exact-owned fixture approval/export wrappers remain autouse in the synthetic lane.
+
+`tests/music_test_policy.py` exposes pure `select_lane` and `audit_policy` evaluators. A separately selected `--music-test-lane=native` requires at least one real-tool opt-in flag equal to string 1; no synthetic audit hook or synthetic approval/export wrapper is installed for that distinct future lane. MUSIC_REAL_AUDIO=1 by itself does NOT silently disable default synthetic protections. Lane selection is not consent, service permission, or a sandbox. No actual command in this round selected native or changed a real flag to 1.
+
+All native-lane tests here use fabricated argv, environment dictionaries and audit event arguments only. They never spawn the renderer, doctor, lms, a model/service, or any network operation. They demonstrate that this plugin's future native branch does not inherit the synthetic render denial or the synthetic PYTHONPATH-equality rule when the existing renderer constructs its child environment. Actual running commands remain zero-flag synthetic under the unchanged parent guard. That external parent guard was NOT removed or modified and still denies native execution in this round's environment. A future authorized native execution needs a separately approved lane/environment; this fix makes no claim it was run or independently qualified now.
+
+`tests/test_approval.py` retains its MUSIC_REAL_AUDIO skip and all approval, retained preview/final byte, metadata and tampered-final checks. Its new-run expected terminal state is now CLEANED with removed=[] for the versioned empty-inventory lifecycle. It was NOT enabled/executed here; its skip is reported, not counted as native coverage. Trusted renderer argv/interpreter/config/environment code was not changed to accommodate tests.
+
+Named policy regressions test default-synthetic denial even with a fabricated opt-in flag; isolated native evaluation of fabricated doctor/render child arguments that omit PYTHONPATH; refusal of native lane selection without opt-in; unknown lane refusal; and preserved synthetic child-environment/network denials. RED: 3 failures because the new pure policy interface was absent, NOT a newly observed native engine failure. GREEN: 3 passed/1 native skip/11 deselected. No real opt-in lane or guard-disable command was executed.
+
+### I4 — shared final-failure accounting for approval and resume
+
+`cleanup.finish_delivery` now owns the shared exception boundary around the entire internal release/reacquire lifecycle, including final lease acquisition, reproof and DELIVERED->CLEANED CAS. It handles failures only after inner lease contexts have exited, reacquires a fresh lease, reloads persisted state and uses save_run's revision/state CAS. It records INCOMPLETE/error only while the current run is still marked DELIVERED. A newer CLEANED state is not downgraded or rewritten. The former duplicated apply/approval-only recording logic was removed. `approve_run` still returns its persisted delivery on cleanup failure; `resume` still surfaces the exception, now backed by truthful durable recovery status for the same failure.
+
+`test_i4_resume_commit_failure_persists_incomplete_and_recovers_truthfully` creates an owned synthetic silent take, registers its synthetic disposable, exercises real approval/export, and interrupts immediately after persisted DELIVERED but before cleanup. Subsequent resume performs actual disposable deletion, then an injected final CAS failure. Assertions establish COMPLETE removal journal, missing target, explicit DELIVERED/INCOMPLETE/error, unchanged exact final package hashes and active engine reservation, and no new export/inference/native calls. Recovery reaches CLEANED with removed=[] and already_absent=['tmp/owned.tmp'], without republishing any package.
+
+`test_i4_failure_recorder_does_not_downgrade_newer_completed_state` simulates a successful final transition followed by an error and requires the saved CLEANED/COMPLETE state bytes/mtime to remain unchanged. Existing approval-path state-commit interruption, quarantine/partial unlink/uncertain receipt failure, legacy no-auto-cleanup and unchanged-resume tests remain. RED: 1 failed/1 passed/14 deselected, showing PENDING after the resume failure; GREEN with existing task3 cleanup siblings: 33 passed. Lock order, completed-only Task2/snapshot/source proof, four-member package, metadata, frozen preferences, explicit revisions and spent reservations are preserved.
+
+### Round-owned commands, guards, failures and exact final gates
+
+NEW exclusive evidence root: `/Users/jestin/Desktop/OutPut/Music-Work/Tests/task3-fix1-23bf70`. Nothing was added to or overwritten inside Tests/task3-6e8c2b. The new inspected recorder is `/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-recorder.py`, SHA256 `54aa7d51e4f38d88a1fe55a7e95ddc1f38f223850c305ef76257efcd77fc7793`. It asserts the required environment, uses unique absent output/basetemp names, exclusively retains raw stdout.raw/stderr.raw, actual argv/cwd/environment/HEAD/recorder hash/exit in command.json/result.json, and complete before.json/after.json source inventories. Every command's own status remains authoritative, never a fallback from a later pass.
+
+Before every RED, concrete barriers were already installed: first the original synthetic conftest audit/wrappers, then the selected default synthetic policy before collection; the new fix regression fixture additionally forbids coordinator/native singing/inference/network seams and restricts real cleanup to the exact owned fixture root. Only the existing synthetic engine seam writes owned silent PCM WAVs for approval/persistence tests. No native generation or real take approval occurs. Reviewer setup failures are retained as setup failures, not converted into defects.
+
+Every actual round Python/test command AND its relevant children explicitly retained:
+
+    TMPDIR=/Users/jestin/.hermes/profiles/tessa/cache/scratch
+    PYTHONPATH=/Users/jestin/Desktop/OutPut/Music-Work/Tests/task2-parent-guard-e584f1
+    MUSIC_REAL_AUDIO=0 MUSIC_REAL_MODEL=0 MUSIC_REAL_SINGING=0
+    PYTHONDONTWRITEBYTECODE=1
+
+All gates ran from the worktree root. Recorder command form, under those assignments, was:
+
+    /opt/anaconda3/bin/python3 -B /Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-recorder.py <exclusive-label> <underlying-argv>
+
+The 14 retained command folders, each prefixed `task3-fix1-23bf70-`, are:
+
+| Suffix | Exit | Actual output |
+|---|---:|---|
+| i1-red | 1 | 2 failed, 1 passed; samefile=True |
+| i1-green | 0 | 7 passed, 6 subtests passed |
+| i2-red | 1 | 5 failed, 3 deselected |
+| i2-green | 0 | 42 passed |
+| i3-red | 1 | 3 failed, 11 deselected; pure policy API absent |
+| i3-green | 0 | 3 passed, 1 skipped, 11 deselected; native gate stayed skipped |
+| i4-red | 1 | 1 failed, 1 passed, 14 deselected |
+| i4-green | 0 | 33 passed |
+| focused-final | 0 | 18 passed in 7.87s; earlier test bytes before a type annotation correction |
+| static-candidate | 1 | FAIL: Ruff clean; mypy one missing arguments annotation in test_task3_fix1.py, 85 files |
+| focused-exact | 0 | 18 passed in 8.20s; exact committed candidate |
+| covering-final | 0 | 293 passed, 4 skipped, 42 subtests in 173.91s |
+| static-final | 0 | PASS: Ruff All checks passed; mypy no issues in 85 files |
+| full-final | 0 | 768 passed, 10 skipped, 139 subtests in 283.32s |
+
+Each result's source_unchanged was actually true. The intermediate static failure remains failed with its raw FAIL/exit 1 and original diagnostics. It was corrected with a test-only tuple annotation, followed by a fresh exact focused run and complete final gates, not ignored, narrowed or relabelled. The earlier focused-final pass is not misbound to the later annotated bytes. No static source inventory or configuration selection was suppressed/changed; the new two Python files increase the existing released inventory from 83 to 85. The native skips in approval/audio/singing remain skips, not qualification.
+
+Exact final underlying argv (all with the explicit assignments above and NEW absent basetemps):
+
+    /bin/sh ./Test.command tests/test_task3_fix1.py --music-test-lane=synthetic -s --tb=short --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-focused-exact-base
+
+    /bin/sh ./Test.command tests/test_task3_fix1.py tests/test_task3_cleanup.py tests/test_task3_boundaries.py tests/test_cleanup.py tests/test_approval.py tests/test_coordinator_safety.py tests/test_state.py tests/test_state_resume.py tests/test_state_safety.py tests/test_delivery_safety.py tests/test_specialist_integration.py tests/test_task2_evidence_boundaries.py tests/test_task3_learning.py tests/test_task3_preferences.py tests/test_learning.py tests/test_motif_budget.py tests/test_listening.py --music-test-lane=synthetic --tb=short --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-covering-final-base
+
+    /bin/sh ./Test.command --tb=short --music-test-lane=synthetic --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-full-final-base
+
+    /Users/jestin/Desktop/OutPut/Music-Work/Tests/GitHub-Setup-20261203/static-venv/bin/python -B scripts/check_quality.py --root .
+
+Exact individual RED/GREEN argv and -k selectors are in each command.json and the new verification aggregate. All failed raw records and owned synthetic fixtures are retained, with no prior evidence deletion. Scoped ffprobe/full ffmpeg-null decoding was used only for the owned synthetic WAVs; no model/native/audio engine, port 1234, lms/service/start/status, download/install, paid/remote operation, subagent, provider/profile/auth/MCP change or actual run/original/Versions modification occurred. No incident archive access/retry/reroute occurred. Active v5 and operational completion worktree remain untouched, and the original render violation/retention risk is unwaived.
+
+### Raw identities and current/committed final binding
+
+New verifier `/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-verify.py`, SHA256 `cf0c95db74477f7f7b7df4246b6dac0b6e82cdb02585cacd078edb38c59f4d65`, checks raw stdout/stderr and complete unchanged inventories for every round command, independently parses each static command's own status/diagnostics, and requires focused-exact/covering-final/full-final/static-final bytes to match all 85 CURRENT AND COMMITTED source files. It also verifies the original 20 raw stdout/stderr and before/after pairs against the untouched original controller aggregate, parent guard hash, and this report's unchanged original prefix. Unlike the old summary fallback, it records static-candidate as FAIL.
+
+Actual source-commit verification PASS receipt:
+
+`/Users/jestin/Desktop/OutPut/Music-Work/Tests/task3-fix1-23bf70/task3-fix1-23bf70-verification-source-89952a4.json`
+
+SHA256 `1fbd3c13922f03d6b8291742b833ef848a3e6ce78d1eeab34f17db3d640c657c`.
+
+The final report-only follow-up binding uses a NEW exclusive flat receipt `task3-fix1-23bf70-verification-report-final-23bf70.json` in the same NEW evidence root. Its HEAD identifies the final report commit without a self-referential hash in this document. It must be present/PASS for final handoff. The verifier is invoked directly under the explicit environment above, not inside a recorder folder it would enumerate:
+
+    /opt/anaconda3/bin/python3 -B /Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix1-23bf70-verify.py report-final-23bf70
+
+Exact final stdout SHA256:
+
+- focused-exact: `7281b09e78110676a5547090bff9fca82f8cdcd6373296bcf1a47b10b4b7b02f`
+- covering-final: `6aa4dfeb3da6e8c7b23ed48ac49d0a65900b9123571de2d8797dad876d008551`
+- full-final: `339a46345418314867a0333838864066c4412b52e946bc71f1c18bec9f360768`
+- static-final: `0193dda13b31f431788769ce05c0c634077f7f61c05e9b2f573e4a4231fb68ea`
+- Final stderr files are all empty, SHA256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Each exact final before.json AND after.json hash: `b1377e353c544c19b6e34c10ade2e2067d2008a9d33915e0ade55b192d2e32ee`.
+
+The aggregate retains all 14 commands' raw stdout/stderr hashes, complete argv/environment/exit, own parsed static diagnostics, and all 85 source hashes. Corrected production source SHA256:
+
+- cleanup.py: `6a02d93734c29d4b638ae42606bb8f9f123449f67654be952423341f259affe5`
+- coordinator.py: `b72b8e5bdbbda93b00d19f94ac181688e6ecf5af6a73f5c3be4117c96951413f`
+- learning.py: `84b1a83c2cddb0b75b9633363a987938449ab70ce878cf1544870c09a18953e4`
+- owned_records.py: `5b346dbdc26630e5ec540c4f9f627f1b120f174a577639e767ab98cbcb7298af`
+- run_policy.py: `e85f1bd0741cd417c6a111d383f91fb3a8832c8cbb13dd39b37a08014b71919c`
+- synthetic conftest.py: `efc24b4326c89014c6a42760a0fe7e127e6a2d60b762563872ed4bd6a668218d`
+- music_test_policy.py: `a02b6d39f131a07f2e8864818a09357ce41ad98a5012dd4fc80808583bc35647`
+- new fix regression tests: `21c15282137331a718174f6126c4c89823ea775c6d68da9bedc9ee5f3b3e956f`
+
+The parent guard remains `f0f9a4b72b406e9e9e653d323048d26bee76dd3b1e77aa84334d48b4d9fe2b3a`. The old controller aggregate remains `35b4496a434acb6c17a3d5e8954f1bbec68db3700828fc17bc3fb358b367580d`. Original scripts/raw records/reviewer probes were not changed to hide failures; the old verifier display issue remains disclosed in the preserved prefix, while the new verifier does not inherit it. Precommit HEAD labels in raw commands do not by themselves certify source identity; exact before/after hashes and git-show comparison to the final commit do.
+
+### Round1 remaining concerns / handoff
+
+All four requested corrections have implementer RED/GREEN and exact-candidate focused/covering/full/static evidence. None is declared independently accepted; parent owns scoped re-review and acceptance. There are no intentionally unresolved I1/I2/I3/I4 code findings in this submission.
+
+Native/music/listening gates remain unexercised. The pure lane-policy test is not a native run, and no synthetic attribution authenticates a listener. Native producer registration remains the explicitly permitted empty-inventory boundary, not newly claimed output coverage. Existing uncertain unlink and snapshot-orphan operator recovery remain conservative limitations. A failure that prevents any further lock acquisition or state persistence cannot magically produce a successful status write; durable journals and original errors remain the recovery basis, with no rollback of deleted bytes claimed. No cap increase, ownership discard, preference reselection, model budget reset, shared-cache cleanup, active-v5 change or relaxation of the original render/retention risk is part of this corrective round.
