@@ -187,3 +187,53 @@ The final evidence audit independently verified equality of each final before/af
 6. Synthetic protocol/engine results and test counts do not substitute for native/model/song/listener evidence. No actual human approval, operational export or deletion was performed.
 
 Report path: .superpowers/sdd/task_plan/task-4-report.md
+
+## Corrective round 1/5: recovered implementation, controller-owned final verification
+
+Status: exact corrected software candidate verified; independent scoped I1/I2 review PENDING. This appendix is authored by the controller from actual retained outputs, not a claim that a recovery worker completed its missing report/gates. Original report remains an unchanged 28,557-byte prefix, SHA256 c03e7f7ec3cf002aa0023bb4da45a28a237fdeef81f6192b30178c7fb96c2a24. Original changes-requested review remains unchanged, SHA256 80e04fbc00994e8b4d5f05c9f8a3b26376784f4dda079a2d326b7579db055bfe.
+
+Reviewed FIX_BASE: 03f3f5e306bf52b424429609982bc6594539ea9e. Preserve intermediate recovery commit 6c59d4bcf57aaa9103eacff284b025752933cdd2. Completed source/test candidate: 42eacd8e35c168357009c214de818152ea80c78c. No amend/reset/history rewriting, remote push or operational promotion. The report-only commit following this source commit changes no tested source/test/data bytes.
+
+### Actual correction and restored assertions
+
+- I1, music_pipeline/study.py: only the qualified-phrase path now processes attributes and notes in document order, tracking each effective divisions value even across excluded measures. A cursor-moving measure with a divisions declaration after a note makes inherited divisions unqualified until an explicit reset. Ambiguous declarations and nonpositive divisions fail closed. The historical read_musicxml scalar/document-order path is unchanged. No onset or polyphonic reconstruction is claimed.
+- I2, music_pipeline/finite_comparison.py: the new-row scope must equal the producer's one fixed declaration, not merely be nonempty text. After actual verify_study output is available, phrase_index must identify the FIRST qualified phrase containing at least eight events. Existing exact linked vector/source/observation checks remain. Legacy declared-row behavior is unchanged.
+- tests/test_task4_fix1.py: all original interrupted-state regression cases/assertions restored, including empty/whitespace/oversized/contradictory scopes, first qualifying phrase, short/later selection, divisions order and excluded/ambiguous inheritance. The only change from the preserved original test is the one assignment annotation BAD_SCOPES: list[object]. Original SHA256 7ab8ed01b4aa27e8a11e7241b0fbad9f72be7fd52ff8be9249bb5fe97a4ba5de; exact annotated SHA256 83f658d988aec7b772edec8c0c0247fe73131e5554c2a402c614b4bec5cb8573. Parent byte comparison verifies this, not an assertion-count approximation.
+- No derived data modification was required. The seven actual derived products reproduce unchanged; corpus SHA256 b0a96455c3498ee570eda14b458dd3b2fea9339c949ce9b7420f5234c4f11c0a. Acquisition, notices, three studies, legacy evidence limitations and finite comparison scope remain unchanged.
+
+### Failed/interrupted history, retained rather than relabelled
+
+Original corrective I1 RED has eight expected failures and subsequent GREEN has 35 passed/two subtests under Tests/task4-fix1-c28b65/{red-i1,green-i1}. The original implementation session then hit provider quota. First host recovery claimed completion while weakening tests and leaving later/short selection failures; that claim was rejected. Both test versions and transcript remain under Tests/task4-rejected-recovery-b892cf. The later worker corrected source/restored cases but omitted the required final gates/report/commits; its task-complete claim was also not accepted. The controller performed the final verification below.
+
+Earlier controller static exit1 for the missing BAD_SCOPES annotation is retained; it is not a passing static row. The first final-covering foreground attempt timed out at 300 seconds/exit124, before its result/after inventory existed. Its raw partial files and supplemental controller-interruption.json remain in their original directory, explicitly uncredited. A process check found no matching surviving task process before a fresh uniquely labelled tracked retry. Historical equivalent gates required 501.29/647.73 seconds, so the foreground limit was inadequate; no code change was made to hide that interruption.
+
+The original dedicated I2 pre-fix RED receipt was not completed before the interruption. No historical TDD chronology is fabricated. To establish the actual regression sensitivity without mutating the worktree, the controller later exported the exact reviewed baseline and committed corrected candidate into two new task-owned scratch trees, inserted the SAME exact annotated regression test, and executed only that file under the same synthetic barriers. Actual baseline exit1: 20 failed/one passed in 1.52s; actual corrected candidate exit0: 21 passed in 6.51s. These are explicitly RETROSPECTIVE COUNTERFACTUAL checks, not historical pre-implementation evidence. Source/HEAD stayed unchanged. Exact export manifests, command/environment/raw stdout/stderr/results and verification.json are retained in Tests/task4-counterfactual-72a91c; script is /Users/jestin/.hermes/profiles/tessa/cache/scratch/task4-counterfactual-72a91c.py.
+
+### Actual final covering commands and results
+
+Evidence root: /Users/jestin/Desktop/OutPut/Music-Work/Tests/task4-controller-gates-5f8c13. Each label has actual command.json, before.json, stdout, stderr, after.json and result.json, except the explicitly interrupted earlier final-covering attempt. Every final command explicitly retained:
+
+TMPDIR=/Users/jestin/.hermes/profiles/tessa/cache/scratch
+PYTHONPATH=/Users/jestin/Desktop/OutPut/Music-Work/Tests/task2-parent-guard-e584f1
+MUSIC_REAL_AUDIO=0
+MUSIC_REAL_MODEL=0
+MUSIC_REAL_SINGING=0
+PYTHONDONTWRITEBYTECODE=1
+
+Actual recorder: /Users/jestin/.hermes/profiles/tessa/cache/scratch/task4-controller-gates-5f8c13.py, SHA256 4ec52a7cfdc26a49657b192af672043fdac611f687547ab3c3b7ed2f7016c554. Parent guard remains SHA256 f0f9a4b72b406e9e9e653d323048d26bee76dd3b1e77aa84334d48b4d9fe2b3a. Native audio/model/singing tests were not enabled.
+
+- final-focused: /bin/sh ./Test.command tests/test_task4_fix1.py tests/test_task4_study.py tests/test_task4_consumers.py tests/test_task4_boundaries.py tests/test_task4_similarity.py --tb=short --music-test-lane=synthetic --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task4-controller-5f8c13-final-focused. ACTUAL exit0, 109 passed in20.21s.
+- final-covering-retry1: /bin/sh ./Test.command tests/test_task4_fix1.py tests/test_task4_study.py tests/test_task4_consumers.py tests/test_task4_boundaries.py tests/test_task4_similarity.py tests/test_study.py tests/test_novelty.py tests/test_comparison_corpus.py tests/test_knowledge.py tests/test_knowledge_safety.py tests/test_source_snapshots.py tests/test_specialist_integration.py tests/test_task2_evidence_boundaries.py tests/test_task3_preferences.py tests/test_task3_boundaries.py tests/test_task3_cleanup.py tests/test_task3_fix1.py tests/test_task3_fix2.py -vv --tb=short --music-test-lane=synthetic --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task4-controller-5f8c13-final-covering-retry1. ACTUAL exit0, 361 passed/46 subtests in489.12s.
+- final-full: /bin/sh ./Test.command -vv --tb=short --music-test-lane=synthetic --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task4-controller-5f8c13-final-full. ACTUAL exit0, 888 passed/10 skipped/139 subtests in638.01s. Counts are distinct; skips are not passes or native qualification.
+- final-static: /Users/jestin/Desktop/OutPut/Music-Work/Tests/GitHub-Setup-20261203/static-venv/bin/python -B scripts/check_quality.py --root . ACTUAL exit0, Ruff and mypy PASS,95 checked source files, source unchanged.
+- final-reproduction: /opt/anaconda3/bin/python3 -B scripts/build_finite_studies.py --check. ACTUAL exit0, seven derived products unchanged.
+
+The tracked covering/full process proc_5b45810c48b0 actually exited0. These five FINAL rows share one identical 322-entry full before/after source/review inventory, HEAD6c59d4b unchanged during execution, and unchanged active pointer. Their tested source bytes are the source/test bytes subsequently committed in42eacd8; only Git metadata and this appended report change after the gates. The independent controller binding script checks each raw hash/environment/argv, exact regression-test restoration, all five identical inventories, original report prefix, review and guard identities, current bytes and active pointer. Precommit receipt: Tests/task4-final-binding-53d246/precommit.json, exit0. Postcommit receipt will bind every gate-covered tracked file to actual git-show bytes, with only this append-only report separately accounted for; it does not rerun or fabricate the suites.
+
+Full stdout SHA256 4156a304b23275c05c7d73b9fe967aaa67e4de69d6b89397336fb5b2b6938c7e. Covering stdout SHA256 977d33ba5936525554f34fdd8df0e090217e70000bd72405284dbd305cc71549. Focused stdout SHA256 aaa89e7e5b593e6b768d45f1b90c36e7502852a0e29a7ffee3bddcc84ba793ae. Static stdout SHA256 4cd1311004b4a4f86b97dbdb5b7b3eb02ed7c8af3b10a26018db5291c984b9c1. Reproduction stdout SHA256 4c43bec4658cd51de01ca57ab0a4a97a098344dac25368791ec0bdd40603c747. Each final stderr is empty. Source/test staged gitleaks scan actually exit0/no leaks; its JSON is retained as Tests/task4-final-binding-53d246/gitleaks-source.json.
+
+### Remaining gates and limitations
+
+Independent scoped re-review must verdict I1/I2 and NEW FIX-DIFF breakage; neither this appendix nor passing synthetic gates closes those findings. Task4 remains unaccepted and Task5 gated until that review and parent verification. The original reviewer session remains identified above; its native provider was quota-limited, so any replacement reviewer must be separately identified and read the original findings rather than pretending continuity. No provider/auth/default/global-policy changes are authorized.
+
+Active v5 remains measured-orchestration-20261203-v5 with digest08d85f273c6fd8bebf737c95ea1d6f2f29f21c4b999ef72df5b7258ef47a7824 and musical_improvement_established:false. No native music/model/singing/service/status/lms operation, real-take approval/export/deletion, source acquisition, blocked incident-archive workaround, cache cleanup, budget renewal or remote publication occurred in this correction. Original retention risk and native/whole-branch/listening/all-nine acceptance remain open. No worldwide originality, legal clearance, acoustic realism or musical improvement claim follows from these tests.
