@@ -341,3 +341,133 @@ The parent guard remains `f0f9a4b72b406e9e9e653d323048d26bee76dd3b1e77aa84334d48
 All four requested corrections have implementer RED/GREEN and exact-candidate focused/covering/full/static evidence. None is declared independently accepted; parent owns scoped re-review and acceptance. There are no intentionally unresolved I1/I2/I3/I4 code findings in this submission.
 
 Native/music/listening gates remain unexercised. The pure lane-policy test is not a native run, and no synthetic attribution authenticates a listener. Native producer registration remains the explicitly permitted empty-inventory boundary, not newly claimed output coverage. Existing uncertain unlink and snapshot-orphan operator recovery remain conservative limitations. A failure that prevents any further lock acquisition or state persistence cannot magically produce a successful status write; durable journals and original errors remain the recovery basis, with no rollback of deleted bytes claimed. No cap increase, ownership discard, preference reselection, model budget reset, shared-cache cleanup, active-v5 change or relaxation of the original render/retention risk is part of this corrective round.
+
+## 8. Task3 corrective round 2/5 — F1 unrecordable cleanup failures
+
+### Boundary, review, and preserved history
+
+FIX_BASE: `40e099cbadc9a5780565c4d9aec071f8e8e80c36`, verified clean on feature/finish-engineering before this round. The entire round1-containing report prefix is retained byte-for-byte: 55107 bytes, SHA256 `83444ac973835217752da720b2443d99abd3f8d309a7d079a63e23912509aa3e`. The original task brief was read first, then this report, the scoped re-review, global constraints and named actual source/test consumers. This is a narrow F1 exception-contract correction, not Task4 or a renewed native/music/vocal/model budget.
+
+`.superpowers/sdd/task_plan/task-3-fix-round1-rereview.md` was read and hash-checked as `30dd6d20514c38c62469a2ffc84928a000fdf7aa0004458a731ece15570ebf52`. The original reviewer independently credited original I1/I2/I3/I4 ADDRESSED, with one new Important fix-diff blocker F1 and both scoped verdicts CHANGES REQUESTED. No Critical/Minor/out-of-scope finding was raised. Those credited corrections were not reopened or refactored. The prior appendix's unconditional description of the returned-delivery error contract was incomplete when the recorder itself failed; this section corrects that statement without erasing it.
+
+The original F1 probe and script under scratch/task3-fix1-rereview-b6e740 remain read-only. Its actual stdout was read and SHA256 checked as `daeacc7795607af581e4cf54c27f63aed28d308337914dc7a774e9c4e59895a4`; stderr remains empty, SHA256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. Its exit 0 means exception masking was reproduced, NOT acceptance. It used labelled in-memory checkpoint/lease/load/save stand-ins, not an actual approved take, disk failure, rendered delivery or deletion. No original probe or historical gate command was rerun as confirmation.
+
+Corrective source/test commit: `322705a0038043a21bb966fa14a902d158f6a445`, `fix(task3): propagate unrecordable cleanup failures with original cause`. Exactly four allowlisted paths changed: music_pipeline/cleanup.py, music_pipeline/coordinator.py, tests/test_task3_cleanup.py, tests/test_task3_fix2.py; 210 insertions/22 deletions. The report-only follow-up is the commit containing this appendix. Prior implementation, fixes, reports, raw evidence and receipts remain preserved; no amend/reset/history rewrite, push or remote publication occurred.
+
+### Exact corrected API and exception contract
+
+`finish_delivery(run_path, *, return_on_recorded_failure=False)` is the narrowly extended shared boundary. The new option must be an actual bool. Default behavior remains suitable for resume: a lifecycle failure is recorded when possible, then the ORIGINAL lifecycle exception is re-raised. The default does not turn resume failure into a normal return.
+
+Approval now calls `finish_delivery(path, return_on_recorded_failure=True)` directly. Its old broad catch/reload/normal-return assumption was removed. There is no approval-layer suppression of failure-recorder lease/load/save errors.
+
+Within the shared handler, after internal lifecycle lease scopes have unwound:
+
+1. Reacquire a fresh coordinator lease and reload actual persisted state. If still marked DELIVERED, prepare INCOMPLETE and this specific lifecycle exception's type/message.
+2. Save through the existing revision/state CAS, then load back under that same lease. A returned failed delivery requires a strictly advanced revision and agreement of observed path/state/revision/complete evidence with the just-saved checkpoint. A preexisting INCOMPLETE label, even with identical error text, does not substitute for the new write and confirmation.
+3. If error recording cannot acquire its lease, load state, save status, or read back the committed checkpoint, propagate that recorder error explicitly `from` the original lifecycle exception. Both error objects/tracebacks remain available through exception chaining. If a supposedly completed write cannot be confirmed, raise an explicit RuntimeError chained from the original lifecycle error instead of manufacturing a normal approval response.
+4. A newer CLEANED state can be returned to approval only after read-only completed-state proof. `_confirmed_cleaned` reuses the previously existing plan/journal/absent-target completion checks, including cleanup_plan's actual delivery proof; it does not rely on a CLEANED label alone. This small extraction is solely the proof needed by the F1 return contract and unchanged completed-resume behavior, not a new cleanup route. It does not rerun export, inference or destruction and does not rewrite/downgrade the newer state.
+5. If neither a specific newly recorded failure nor a completed state can be confirmed, the original lifecycle error propagates. No error path retries the internal lifecycle, export, inference or deletion to hide a bookkeeping fault.
+
+The I1 retained alias/identity policy, I2 byte ceilings/serializer, I3 synthetic/native lane split and I4 fresh-lease/CAS/no-downgrade behavior remain intact. Four-member package/source/snapshot/approval linkage, frozen preferences, prior takes, spent reservations and the exhausted vocal budget are unchanged. When storage/locking really prevents recording, the honest remaining signal is the propagated chained error and retained journal—not a fabricated successful write or stale PENDING return.
+
+### RED/GREEN and regression meaning
+
+Before the first RED, selected default synthetic conftest safeguards and the unchanged external parent guard were active. The new pure F1 test module adds autouse process/socket/native/model/export/deletion prohibitions, then only installs exact-owned-path, explicitly labelled checkpoint/lease/state stand-ins. Its synthetic checkpoint contains a labelled canary map, NOT a valid delivery package presented to native/delivery-proof acceptance. It calls the actual approve_run and finish_delivery wrapper with a stand-in internal lifecycle error. All pure cases assert a single lifecycle attempt, no export/inference/destruction retries, and unchanged delivery evidence.
+
+`tests/test_task3_fix2.py` covers:
+
+- Recorder lease refusal, initial load refusal and save refusal, each with both PENDING and a preexisting matching INCOMPLETE/error label: six cases must propagate the actual recorder exception with the original lifecycle exception as `__cause__`, leaving the stand-in saved evidence unchanged.
+- A recorded failure's normal approval return only after the specific write, revision advance and readback, preserving the delivery canary map.
+- A no-op/unconfirmable status-write injection with a stale matching label: explicit confirmation error, not a stale normal return.
+- Failure of readback after a status write: propagate the readback error with original cause rather than asserting that confirmation succeeded.
+- Default resume-helper behavior: preserve the original lifecycle exception type/object after successful error recording.
+
+Actual RED: 8 failed, 2 passed in 0.08s, exit 1. Six refusal cases returned normally in the old code, the unconfirmed stale-label case returned normally, and the readback-refusal case lacked the explicit original cause. These are caller/recorder contract defects, not native/disk failure claims or fixture-setup failures. Existing recorded-error and default original-exception behavior passed at RED and remain protected. All RED bytes and owned fixtures were retained.
+
+Actual first GREEN with existing Task3 cleanup/round1 siblings: 45 passed in 18.22s, exit 0. A later necessary positive regression was then added to tests/test_task3_cleanup.py: `test_f1_approval_returns_confirmed_newer_completed_state_without_retries`. It uses the existing owned synthetic-silence engine seam and real local approval/export/deletion mechanics, commits CLEANED, and injects a post-CAS notification error. Approval returns only the proved newer completed state; exact saved state bytes/mtime and package hashes survive, with exactly one final export, one cleanup application and one final commit. This is synthetic technical contract evidence, NOT a listener or native-music acceptance event.
+
+Existing actual synthetic tests also continue to cover recorded approval-path CAS failure, resume-path failure recording/recovery, completed-state no-downgrade, complete journal, truthful already_absent accounting, retained package/source evidence and no budget/inference renewal. The final focused result includes all ten pure F1 cases and the new actual synthetic completed-approval case. The first GREEN is accurately retained as an earlier test checkpoint, not misbound to the final added test bytes.
+
+### Exact round2 commands and actual outputs
+
+NEW exclusive evidence root: `/Users/jestin/Desktop/OutPut/Music-Work/Tests/task3-fix2-a69e20`.
+
+NEW inspected recorder: `/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-recorder.py`, SHA256 `38440fb7d625d1376dae06365aa84db4da2fe4a3bd498e4da737f996cbfe44ac`. It requires absent exclusive command directories/basetemps and retains exact argv/cwd/environment/HEAD/recorder hash, actual exit, original stdout.raw/stderr.raw and full before.json/after.json source inventories. Each command's own raw exit/status is authoritative. No old root was extended or overwritten, and no reader-formatted text was substituted for raw bytes.
+
+Every actual Python/test/probe/verification command AND relevant child explicitly retained:
+
+    TMPDIR=/Users/jestin/.hermes/profiles/tessa/cache/scratch
+    PYTHONPATH=/Users/jestin/Desktop/OutPut/Music-Work/Tests/task2-parent-guard-e584f1
+    MUSIC_REAL_AUDIO=0 MUSIC_REAL_MODEL=0 MUSIC_REAL_SINGING=0
+    PYTHONDONTWRITEBYTECODE=1
+
+Actual cwd was the github-publish worktree. Recorded command form under that prefix:
+
+    /opt/anaconda3/bin/python3 -B /Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-recorder.py <exclusive-label> <underlying-argv>
+
+All six command-folder labels have prefix `task3-fix2-a69e20-`:
+
+| Suffix | Exit | Actual retained output |
+|---|---:|---|
+| f1-red | 1 | 8 failed, 2 passed in 0.08s |
+| f1-green | 0 | 45 passed in 18.22s |
+| focused-final | 0 | 11 passed, 17 deselected in 1.34s |
+| covering-final | 0 | 304 passed, 4 skipped, 42 subtests in 179.28s |
+| static-final | 0 | PASS: Ruff All checks passed; mypy no issues in 86 source files |
+| full-final | 0 | 779 passed, 10 skipped, 139 subtests in 287.08s |
+
+There were no other intermediate failing round2 test/static commands. Source inventories were actually unchanged during each of the six runs. No assertion, source/static inventory, exclusion or configuration was weakened/narrowed. The new pure regression module adds one released Python file, giving 86. Opt-in approval/audio/model/singing skips remain unexercised, not silently counted as qualification. Round1 full768/static85 remains its historical candidate evidence, not qualification automatically transferred to changed F1 source.
+
+Exact RED underlying argv:
+
+    /bin/sh ./Test.command tests/test_task3_fix2.py --music-test-lane=synthetic --tb=short --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-f1-red-base
+
+Exact first GREEN underlying argv:
+
+    /bin/sh ./Test.command tests/test_task3_fix2.py tests/test_task3_cleanup.py tests/test_task3_fix1.py --music-test-lane=synthetic --tb=short --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-f1-green-base
+
+Exact final focused/covering/full/static underlying argv, all with the explicit environment above:
+
+    /bin/sh ./Test.command tests/test_task3_fix2.py tests/test_task3_cleanup.py -k f1 --music-test-lane=synthetic --tb=short --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-focused-final-base
+
+    /bin/sh ./Test.command tests/test_task3_fix2.py tests/test_task3_fix1.py tests/test_task3_cleanup.py tests/test_task3_boundaries.py tests/test_cleanup.py tests/test_coordinator_safety.py tests/test_approval.py tests/test_state.py tests/test_state_resume.py tests/test_state_safety.py tests/test_delivery_safety.py tests/test_specialist_integration.py tests/test_task2_evidence_boundaries.py tests/test_task3_learning.py tests/test_task3_preferences.py tests/test_learning.py tests/test_motif_budget.py tests/test_listening.py --music-test-lane=synthetic --tb=short --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-covering-final-base
+
+    /bin/sh ./Test.command --tb=short --music-test-lane=synthetic --basetemp=/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-full-final-base
+
+    /Users/jestin/Desktop/OutPut/Music-Work/Tests/GitHub-Setup-20261203/static-venv/bin/python -B scripts/check_quality.py --root .
+
+### Raw/source/commit binding and remaining concern
+
+New verifier `/Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-verify.py`, SHA256 `61c7bc93d5cefe46d26c8f0b87169102f24344177cf021cc0560a52b13d0efc7`, verifies each round command's original raw pair/status and unchanged full inventory, and binds final focused/covering/full/static inventories to all 86 CURRENT AND COMMITTED source bytes. It checks the 55107-byte report prefix, unchanged parent guard, and original20 plus round1's14 raw pairs against their existing immutable aggregates, without rerunning their commands or changing any old script/record. Static status is parsed from each command's OWN JSON, without the old summary fallback.
+
+Actual source-commit verification PASS receipt:
+
+`/Users/jestin/Desktop/OutPut/Music-Work/Tests/task3-fix2-a69e20/task3-fix2-a69e20-verification-source-322705a.json`
+
+SHA256 `e6a6224861c91ce04005de19093268562afdb47477872b9991ef9c7fe6698d5c`.
+
+After the report-only follow-up, final HEAD binding is the NEW exclusive flat receipt `task3-fix2-a69e20-verification-report-final-a69e20.json` in this new evidence root. It must exist/PASS for final handoff and records that report commit's HEAD without a self-referential hash in this document. Invocation under the explicit environment above, directly rather than inside a recorder folder being enumerated:
+
+    /opt/anaconda3/bin/python3 -B /Users/jestin/.hermes/profiles/tessa/cache/scratch/task3-fix2-a69e20-verify.py report-final-a69e20
+
+Exact raw stdout SHA256:
+
+- f1-red: `72c6d2a9c108bcf9960df9210acddd31fa5329629c7c860b3704ca7dcefa3481`
+- f1-green: `14668e78caf697d511e5ee8001bcd5a1b67ae422da38c852c2b86fe7c90a8477`
+- focused-final: `f9009042b239af3b178b2fe0279ab31ca6542484beed2fb62eedb81ebd5e3e99`
+- covering-final: `d69dea5c5d391db99bd363a13cfd45ad9bff15bb5ef03bb752e34fbb3ea19a72`
+- full-final: `4a021f5d3c0d77b21416c761d3b993f4bd1271baae92929ce2f44dcd6f011c5a`
+- static-final: `94ece7ff957d458a94c10f298550e9512106f2b5d105d26059990c60f80bf2d8`
+- All six stderr files are empty, SHA256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`.
+- Each final focused/covering/full/static before.json AND after.json hash: `a4e54a3a6ee7454a9ab8d13ed271519511f7a79a19d876de91177b3cb596ccaa`.
+
+Changed source/test SHA256 (complete 86-file map and every exact command are in the aggregate):
+
+- cleanup.py: `9286fc10775f88e996e925d470039690f9ddbd48a20ad725ee55acf56a8c3917`
+- coordinator.py: `dbcf6c546216435442e8b9b0d4ddd81f6730a6599e7a73950b66f89eac6ed44e`
+- test_task3_cleanup.py: `719736dfaa5189adc987aa6a2ddaed6d5c7634c81fb0de9b1cfff3bbb70aea03`
+- test_task3_fix2.py: `81e0ae9e76308e272f23f3de861cb1a048ed59ad2af48ca5e05043e430977af5`
+
+Parent guard remains `f0f9a4b72b406e9e9e653d323048d26bee76dd3b1e77aa84334d48b4d9fe2b3a`. Original aggregate remains `35b4496a434acb6c17a3d5e8954f1bbec68db3700828fc17bc3fb358b367580d`; round1 final aggregate remains `be8e9148c45cfa24a875352110db6117929ab2affcad81a97a29800984cea8f1`. Those historical failures and their report qualifications are preserved. New gate identity relies on actual file hashes/git-show comparison, not precommit HEAD labels alone.
+
+F1 has implementer RED/GREEN and exact-candidate final evidence, but independent F1/new-fix-diff review and Task3 acceptance remain parent-owned and pending. The original credited I1–I4 corrections are not newly self-certified or reopened. Native/model/singing/listening gates remain unexercised; no pure caller stand-in or synthetic approval authenticates a listener. Scoped ffprobe/full ffmpeg-null decoding in existing actual synthetic lifecycle tests is not native music rendering or generation. No actual native-lane/flag1, native doctor/render/model/singing/service/lms/port1234 call, download/install, paid API, remote publication/merge, profile/provider/auth/default/MCP change, operational run/original/Versions modification, shared/HF sweep, incident-archive access/retry/reroute or subagent dispatch occurred. Active v5 stays untouched and original render/retention risk remains unwaived. A genuinely unavailable recorder still cannot promise a durable write; it now produces an explicit propagated error preserving both causes, without retrying destruction or fabricating completion.
