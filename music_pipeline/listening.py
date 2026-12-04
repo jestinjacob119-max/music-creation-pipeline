@@ -62,7 +62,7 @@ import os
 import uuid
 
 
-def require_lyric_review(run):
+def require_lyric_review(run,*,allow_delivered=False):
     """Recheck saved listening evidence for a new sung release, not its status label."""
     from .versions import _read
     pointer = run['evidence'].get('listening_review')
@@ -78,21 +78,21 @@ def require_lyric_review(run):
     if hashlib.sha256(raw).hexdigest() != pointer['sha256']:
         raise ValueError('Lyric listening evidence changed')
     saved = json.loads(raw)
-    _, packet = _verified_packet(root)
+    _, packet = _verified_packet(root,allow_delivered=allow_delivered)
     result = validate_review(packet,saved.get('declaration'))
     if result['status'] != 'LYRICS_CONFIRMED_BY_DECLARED_LISTENER' or not result['pilot_listening_pass']:
         raise ValueError('Full lyric, voice, phrasing and ending listening checks remain unresolved')
     return True
 
 
-def _verified_packet(path):
+def _verified_packet(path,*,allow_delivered=False):
     from .state import load_run
     from .coordinator import _verify_preview, _load_receipt, verify_render
     run = load_run(path)
     if run['evidence'].get('specialist_workflow_version')==1:
         from .specialist_workflow import validate_existing
         validate_existing(run)
-    if run['state'] != 'AUDITION_PENDING':
+    if run['state'] != 'AUDITION_PENDING' and not (allow_delivered is True and run['state'] in {'DELIVERED','CLEANED'}):
         raise ValueError('Listening review requires the exact audition-pending take')
     packet_run = run
     expected = run['evidence'].get('preview_files')

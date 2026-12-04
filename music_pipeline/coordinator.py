@@ -121,15 +121,32 @@ def new_run(brief,root=OUTPUT_ROOT/'Runs',*,stop_after='audition',**options):
         run['evidence']['specialist_mode']='native'
     if brief['instrumental_vs_sung']=='instrumental' and brief['genre_or_tradition']=='orchestral':
         run['evidence']['orchestration_version']=1
+    from .run_policy import initialize
+    initialize(run,preferences=run['evidence'].get('specialist_workflow_version')==1)
     save_run(run)
     return resume(path,stop_after=stop_after,**options)
 
 
 def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,endpoint=None,model=None,seed=None,max_repairs=None):
+    run=_resume_locked(path,stop_after=stop_after,choices=choices,lyrics=lyrics,assisted=assisted,
+                       endpoint=endpoint,model=model,seed=seed,max_repairs=max_repairs)
+    if run['state'] in {'DELIVERED','CLEANED'} and run['evidence'].get('cleanup_lifecycle_version')==1:
+        from .cleanup import finish_delivery
+        return finish_delivery(path)  # The orchestration lease is released first.
+    return run
+
+
+def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,endpoint=None,model=None,seed=None,max_repairs=None):
     if stop_after not in {'plan','render','audition'}:raise ValueError('Unsupported stop_after checkpoint')
     path=_owned(path)
     with _lease(path):
         run=load_run(path);brief=run['brief']
+        from .learning import validate_snapshot,freeze_preferences
+        saved_snapshot=validate_snapshot(run)  # Before any workflow adoption or mutation.
+        if (choices is not None and saved_snapshot is not None and saved_snapshot['mode']=='selected' and
+                'choice' not in run['evidence'] and not run['evidence'].get('specialist_jobs') and
+                not run['evidence'].get('motif_job')):
+            raise ValueError('Frozen native preference checkpoint cannot become an explicit choice; start a new run')
         from . import specialist_workflow as workflow
         workflow_marker=run['evidence'].get('specialist_workflow_version')
         if workflow_marker is not None and (type(workflow_marker) is not int or workflow_marker!=1 or
@@ -204,6 +221,7 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,e
                     run=transition(run,state,RunState.CANDIDATES,{'form_intent':'opening, contrast, developed return, ending'})
                 elif state==RunState.CANDIDATES:
                     if brief['instrumental_vs_sung']=='instrumental':
+                        snapshot=freeze_preferences(run,explicit=choices is not None)
                         if workflow_marker==1 and 'motif' in run['evidence'].get('specialist_jobs',{}) and choices is not None:
                             original=workflow.ensure(run,'motif')['choice']
                             if choices!=original:
@@ -214,14 +232,19 @@ def resume(path,*,stop_after='audition',choices=None,lyrics=None,assisted=None,e
                                 raise ValueError('Supplied offline mode requires its explicit choice; no inference')
                             report=_ensure_motif(path,run,assisted=assisted,endpoint=endpoint,model=model)
                             choices=report['choice'];origin={'model_receipt':str(_motif_receipt_path(path,run))}
-                            from .learning import load_history,choose_preferences,apply_preferences
-                            preferences=choose_preferences(brief,load_history(OUTPUT_ROOT/'Feedback'))
-                            choices=apply_preferences(choices,preferences)
-                            origin['preference_overrides']=preferences
+                            if snapshot is not None:
+                                from .learning import apply_preferences
+                                choices=apply_preferences(choices,snapshot['selection'])
+                                origin.update(preference_snapshot_sha256=run['evidence']['preference_snapshot']['sha256'],
+                                              preference_application='applied')
                             if workflow_marker==1:
                                 origin['base_choice_sha256']=_data_digest(report['choice'])
                                 origin['effective_choice_sha256']=_data_digest(choices)
-                        else:origin={'source':'explicit supplied validated choices; not a model claim'}
+                        else:
+                            origin={'source':'explicit supplied validated choices; not a model claim'}
+                            if snapshot is not None:
+                                origin.update(preference_snapshot_sha256=run['evidence']['preference_snapshot']['sha256'],
+                                              preference_application='disabled_explicit_choice')
                         from .novelty import motif_similarity
                         from .engines.instrumental import RHYTHMS
                         corpus_file=Path(__file__).resolve().parents[1]/'knowledge/novelty-corpus.json'
@@ -321,9 +344,12 @@ def _specialist_provenance(run):
     """Link already verified jobs (including review and source hashes), not approval."""
     from copy import deepcopy
     evidence=run['evidence']
-    if 'machine_review' not in evidence:return {}
-    return {'specialist_evidence':deepcopy({'workflow_version':1,'jobs':evidence['specialist_jobs'],
-                                           'machine_checklist':evidence['machine_checklist']})}
+    from .learning import preference_provenance
+    result=preference_provenance(run)
+    if 'machine_review' in evidence:
+        result['specialist_evidence']=deepcopy({'workflow_version':1,'jobs':evidence['specialist_jobs'],
+                                               'machine_checklist':evidence['machine_checklist']})
+    return result
 
 
 def revise_run(path,*,reason,choices=None,lyrics=None):
@@ -333,6 +359,8 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
     with _lease(path):
         run=load_run(path)
         if run['state']!='AUDITION_PENDING':raise ValueError('Only an audition-pending take may be revised here')
+        from .learning import validate_snapshot
+        validate_snapshot(run)
         if run['brief']['instrumental_vs_sung']!='instrumental' and run['evidence'].get('active_job'):
             raise ValueError('Vocal budget cannot be renewed by revision; explicit operator ruling required')
         if run['evidence'].get('specialist_workflow_version')==1:
@@ -361,6 +389,11 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
             for key in ('plan_job','bounded_plan','plan_receipt_sha256','plan_origin_choice_sha256','specialist_controls','machine_review','machine_checklist'):
                 run['evidence'].pop(key,None)
         if choices is not None:run['evidence']['choice']=choices
+        if choices is not None and run['evidence'].get('preference_snapshot_version')==1:
+            run['evidence']['choice_origin']={**run['evidence']['choice_origin'],
+                'preference_application':'disabled_explicit_revision',
+                'revision_source':'explicit supplied targeted revision; not model-authored',
+                'effective_choice_sha256':_data_digest(choices)}
         if choices is not None and run['evidence'].get('specialist_mode')=='native_revision_explicit_choice':
             run['evidence']['choice_origin']={**run['evidence']['choice_origin'],
                 'revision_source':'explicit supplied targeted revision; not model-authored',
@@ -369,6 +402,25 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
         return transition(run,RunState.REVISION,RunState.ARRANGE,{})
 
 def approve_run(path,approval):
+    run=_approve_run_locked(path,approval)
+    if run['evidence'].get('cleanup_lifecycle_version')==1:
+        from .cleanup import finish_delivery
+        try:return finish_delivery(path)
+        except Exception as exc:
+            # Publication already committed. Persist the recovery failure, including
+            # errors at the final state-CAS boundary, without republishing anything.
+            root=_owned(path)
+            with _lease(root):
+                run=load_run(root)
+                if run['state']=='DELIVERED':
+                    run['evidence']['cleanup_status']='INCOMPLETE'
+                    run['evidence']['cleanup_error']={'type':type(exc).__name__,'message':str(exc)}
+                    save_run(run)
+                return run
+    return run
+
+
+def _approve_run_locked(path,approval):
     path=_owned(path)
     required={'audition_approved','approval_source','approved_by','brief_adherence_pass','rights_status'}
     if not isinstance(approval,dict) or set(approval)!=required:
@@ -376,6 +428,8 @@ def approve_run(path,approval):
     with _lease(path):
         run=load_run(path)
         if run['state']!='AUDITION_PENDING':raise ValueError('Only the exact pending take can be approved')
+        from .learning import validate_snapshot
+        validate_snapshot(run)
         from .specialist_workflow import validate_existing
         validate_existing(run,require_completed=True)  # Under the lease; never infer/adopt/reserve.
         if run['brief'].get('schema_version') == 2 and run['brief']['instrumental_vs_sung'] != 'instrumental':
@@ -414,6 +468,52 @@ def _load_receipt(path,run):
     checksum=run['evidence'].get('engine_receipt_sha256')
     if checksum and hashlib.sha256(raw).hexdigest()!=checksum:raise ValueError('Engine receipt changed after validation')
     return json.loads(raw)
+
+
+def verify_delivered(run):
+    """Read-only release proof, not a DELIVERED label or cleanup manifest assertion."""
+    from .learning import validate_snapshot
+    from .specialist_workflow import validate_existing
+    from .owned_records import read_record,strict_json
+    validate_snapshot(run)
+    if run['state'] not in {'DELIVERED','CLEANED'}:
+        raise ValueError('Cleanup requires an actually approved delivered take')
+    validate_existing(run,require_completed=True)
+    evidence=run['evidence'];path=Path(run['_path'])
+    required={'audition_approved','approval_source','approved_by','brief_adherence_pass','rights_status'}
+    if not required.issubset(evidence):raise ValueError('Recorded delivery approval missing')
+    approval={k:evidence[k] for k in required}
+    detached={k:v for k,v in run.items() if k not in {'_path','_loaded_revision','_loaded_state'}}
+    detached['state']='AUDITION_PENDING'
+    transition(detached,RunState.AUDITION_PENDING,RunState.DELIVERED,approval)
+    if run['brief'].get('schema_version')==2 and run['brief']['instrumental_vs_sung']!='instrumental':
+        from .listening import require_lyric_review
+        require_lyric_review(run,allow_delivered=True)
+    _verify_preview(path,evidence['preview_files'],take_index=evidence.get('take_index',1))
+    final=Path(evidence.get('final_package',''))
+    if final.parent!=path or not re.fullmatch(r'delivery-[0-9a-f]{32}',final.name):
+        raise ValueError('Canonical verified delivery package missing')
+    if _preview_hashes(final)!=evidence.get('final_files'):
+        raise ValueError('Verified final package changed')
+    receipt=_load_receipt(path,run)
+    verify_render(receipt,run['brief'],path)
+    facts=verify_render({**receipt,'wav':str(final/'music.wav')},run['brief'],path)
+    raw,_=read_record(final/'production.json',8*1024*1024)
+    production=strict_json(raw);provenance=production.get('provenance',{})
+    if (production.get('audio_sha256')!=facts['sha256'] or provenance.get('approval')!=approval or
+            provenance.get('rights_status')!=approval['rights_status'] or
+            provenance.get('engine_receipt')!=evidence['engine_receipt'] or
+            provenance.get('audition_status')!='EXPLICIT_HUMAN_APPROVAL_RECORDED' or
+            any(provenance.get(k)!=v for k,v in _specialist_provenance(run).items())):
+        raise ValueError('Final approval/specialist/preference/source linkage changed')
+    raw,_=read_record(final/'Description.md',32768)
+    if not 170<=len(raw.decode('utf-8').split())<=190:
+        raise ValueError('Final metadata word contract changed')
+    raw,_=read_record(final/'Tags.md',32768)
+    tags=raw.decode('utf-8').strip().split(', ')
+    from .delivery import _validate_tags
+    _validate_tags(tags,provenance)
+    return facts
 
 def _data_digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()

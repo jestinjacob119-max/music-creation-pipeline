@@ -50,7 +50,7 @@ def check_project(root: Path) -> dict[str, Any]:
     original_hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in files}
     configuration_hash = hashlib.sha256(configuration.read_bytes()).hexdigest()
     environment = dict(os.environ)
-    environment.pop('PYTHONPATH', None)
+    # Retain the caller's explicit safety environment even for isolated tools.
     environment.pop('MYPYPATH', None)
     environment['PYTHONDONTWRITEBYTECODE'] = '1'
     commands = [

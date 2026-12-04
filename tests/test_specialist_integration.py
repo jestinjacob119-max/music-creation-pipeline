@@ -335,9 +335,11 @@ def test_paired_zone_resolution_uses_key_conditioned_velocity(tmp_path,monkeypat
 
 def test_preferences_keep_original_motif_and_bind_effective_choice(tmp_path,monkeypatch):
     from music_pipeline import learning
-    preference={'values':{'rhythm_id':'syncopated','development':'augment'},'event_ids':['synthetic-event'],
-                'model_retraining':False,'scope':'folk'}
-    monkeypatch.setattr(learning,'choose_preferences',lambda *a,**k:preference)
+    for decision,value in (('rhythm_id','syncopated'),('development','augment')):
+        learning.record_feedback(tmp_path/'Feedback',{'source':'technical',
+            'by':'SYNTHETIC CONTRACT FIXTURE - NOT A LISTENER', 'genre_or_tradition':'folk',
+            'decision':decision,'value':value,'approved':True,
+            'reason':'SYNTHETIC CONTRACT FIXTURE - NOT A LISTENER'})
     with local_http_fixture(replies()) as (endpoint,sent):
         run=c.new_run(BRIEF,tmp_path/'runs',endpoint=endpoint,stop_after='render')
         e=run['evidence']

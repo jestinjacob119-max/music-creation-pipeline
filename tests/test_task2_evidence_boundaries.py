@@ -408,7 +408,10 @@ def test_synthetic_legacy_and_offline_final_consumers_keep_no_call_behavior(tmp_
     approval = fixture_approval(path, monkeypatch, isolated)
     monkeypatch.setattr(c, 'render_choices', forbidden)
     result = c.approve_run(path, approval)
-    assert result['state'] == 'DELIVERED'
+    # Task3 opt-in lifecycle verifies even an empty ownership inventory; historical stays delivered.
+    assert result['state'] == ('DELIVERED' if route == 'legacy' else 'CLEANED')
+    if route != 'legacy':
+        assert result['evidence']['cleanup_result']['removed'] == []
     assert 'specialist_evidence' not in exports[-1]
     assert not result['evidence'].get('specialist_jobs')
     assert not list((path / 'evidence').glob('*-reservation.json'))

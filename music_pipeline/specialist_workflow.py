@@ -84,6 +84,11 @@ def inputs_for(run, stage):
 def dependencies(run, stage, inputs):
     e = run['evidence']
     result = {key+'_sha256':digest(value) for key,value in inputs.items()}
+    if e.get('preference_snapshot_version')==1:
+        from .learning import validate_snapshot
+        if validate_snapshot(run) is None:
+            raise ValueError('Preference snapshot required before specialist reservation')
+        result['preference_snapshot_sha256']=e['preference_snapshot']['sha256']
     if stage != 'motif':
         result['choice_origin_sha256'] = digest(e['choice_origin'])
         result['motif_original_sha256'] = digest(e['motif_original_choice'])
