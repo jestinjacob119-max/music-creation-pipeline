@@ -246,6 +246,9 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
                     run=transition(run,state,RunState.CANDIDATES,{'form_intent':'opening, contrast, developed return, ending'})
                 elif state==RunState.CANDIDATES:
                     if brief['instrumental_vs_sung']=='instrumental':
+                        if choices is None:
+                            if workflow_marker==1 and run['evidence']['specialist_mode']=='supplied_offline_bypass_native_qualification':
+                                raise ValueError('Supplied offline mode requires its explicit choice; no inference')
                         snapshot=freeze_preferences(run,explicit=choices is not None)
                         finite_comparison.freeze(run)
                         if workflow_marker==1 and 'motif' in run['evidence'].get('specialist_jobs',{}) and choices is not None:
@@ -254,8 +257,6 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
                                 raise ValueError('Supplied choices cannot replace a reserved model decision')
                             choices=None  # retain native origin even after receipt-only interruption
                         if choices is None:
-                            if workflow_marker==1 and run['evidence']['specialist_mode']=='supplied_offline_bypass_native_qualification':
-                                raise ValueError('Supplied offline mode requires its explicit choice; no inference')
                             report=_ensure_motif(path,run,assisted=assisted,endpoint=endpoint,model=model)
                             choices=report['choice'];origin={'model_receipt':str(_motif_receipt_path(path,run))}
                             if snapshot is not None:
