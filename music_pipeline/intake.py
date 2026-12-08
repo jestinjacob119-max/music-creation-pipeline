@@ -14,7 +14,7 @@ def collect_brief(input_fn=input):
                  input_fn('Singing voice (male/female): ').strip().casefold())
         genre = input_fn('Genre or tradition: ').strip()
         language = (None if mode == 'instrumental' else
-                    input_fn('Lyric language (English only for now): ').strip())
+                    input_fn('Lyric language (en, hi, ta): ').strip())
         raw_range = input_fn('Duration range in seconds [240,300]: ').strip()
         interval = [float(x.strip()) for x in raw_range.split(',')] if raw_range else [240, 300]
         if len(interval) != 2:

@@ -178,13 +178,16 @@ def duration_matches(brief: Dict[str, Any], seconds: float) -> bool:
     return abs(seconds-normalized['duration']) <= .01
 
 
+_SUNGLYRIC_LANGUAGES = frozenset({'en', 'english', 'hi', 'hindi', 'ta', 'tamil'})
+
+
 def require_current_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     """Require explicit present-day intake only when starting a new request."""
     result = validate_brief(brief)
     if result.get('schema_version') != 2:
         raise ValueError('New requests require schema_version 2 intake: subject, emotion and vocal_type')
-    if result['instrumental_vs_sung'] != 'instrumental' and result['lyrics_language'].casefold() not in {'en', 'english'}:
-        raise ValueError('New sung intake is English only; other languages are deferred')
+    if result['instrumental_vs_sung'] != 'instrumental' and result['lyrics_language'].casefold() not in _SUNGLYRIC_LANGUAGES:
+        raise ValueError('New sung intake supports English, Hindi and Tamil; other languages are deferred')
     return result
 
 

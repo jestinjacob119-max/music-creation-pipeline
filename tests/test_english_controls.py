@@ -29,7 +29,9 @@ class EnglishControlTests(unittest.TestCase):
         from music_pipeline.intake import collect_brief
         from music_pipeline.contracts import require_current_brief
         with self.assertRaises(ValueError):
-            require_current_brief({**CURRENT, 'lyrics_language': 'Tamil'})
+            require_current_brief({**CURRENT, 'lyrics_language': 'Malayalam'})
+        for lang in ('Hindi', 'Tamil', 'hi', 'ta'):
+            require_current_brief({**CURRENT, 'lyrics_language': lang})
         answers = iter(['fixture', 'fixture emotion', 'sung', 'male', 'folk', 'English', '', 'no'])
         with self.assertRaisesRegex(ValueError, 'not confirmed'):
             collect_brief(lambda prompt: next(answers))

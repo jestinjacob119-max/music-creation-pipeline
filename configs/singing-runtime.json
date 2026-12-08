@@ -138,8 +138,8 @@
       "hash": "4783fe10ac3adce15ac8f358ef5462739852c569"
     }
   ],
-  "probe_sha256": "ab2acf2bb96759bbf19e56134a359a357eb999eb43b01b816e14026e43ee021e",
-  "validator_sha256": "36a4d8522135b65ff7e7e8a95f96877e9e87d2c824a6a603bcea73401330f8bf",
+  "probe_sha256": "6f3bfff22f8afbbb391fd2afa7e9ccd1efe417cf8005669e0d67149b797607c0",
+  "validator_sha256": "bc26c4f58fd053c39a0c90cc61a296a71671dfe6b404016ff270671eba3b79ba",
   "limits": [
     "Exact supplied-note/syllable control unsupported",
     "Research-only pending output rights review",

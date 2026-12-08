@@ -11,6 +11,8 @@ PYTHON=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/venv/bin/
 PROBE=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/probe_singing.py')
 VALIDATOR=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/validate_singing.py')
 RUNTIME_MANIFEST=Path(__file__).resolve().parents[2]/'configs'/'singing-runtime.json'
+_SINGING_LANGUAGES={'english':'en','en':'en','hindi':'hi','hi':'hi','tamil':'ta','ta':'ta'}
+_SINGING_LANGUAGE_NAMES={'en':'English','hi':'Hindi','ta':'Tamil'}
 
 
 def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
@@ -25,7 +27,8 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
         raise ValueError('Singing adapter requires an explicit sung or mixed brief')
     if brief['use']!='research':
         raise ValueError('This route is research-only pending final release review')
-    if brief['lyrics_language'].casefold() not in {'english','en'}:
+    _lang_code=_SINGING_LANGUAGES.get(brief['lyrics_language'].casefold())
+    if _lang_code is None:
         raise ValueError('Requested lyric language is not yet qualified')
     if not 10<=brief['duration']<=300:
         raise ValueError('Singing research duration must be 10..300 seconds')
@@ -37,7 +40,7 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
     if type(tempo) not in (int,float) or not math.isfinite(tempo) or not 30<=tempo<=240:
         raise ValueError('Unsupported tempo request')
     caption=caption or ('Original '+brief['genre_or_tradition']+' song about '+brief['subject_emotional_journey']+
-        '. A clear melodic singer sings the complete original English verses and choruses, with instrumental support, musical breaths and a resolved ending. Not spoken narration. No extra words or reference voice.')
+        '. A clear melodic singer sings the complete original '+_SINGING_LANGUAGE_NAMES[_lang_code]+' verses and choruses, with instrumental support, musical breaths and a resolved ending. Not spoken narration. No extra words or reference voice.')
     controls = {}
     if brief.get('schema_version') == 2:
         if not isinstance(caption, str):
@@ -52,7 +55,7 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
         raise ValueError('Caption must be bounded text')
     return {'title':'Original local research song','caption':caption,'lyrics':lyrics,
             'duration':brief['duration'],'bpm':tempo,'keyscale':'G major','timesignature':'4',
-            'vocal_language':'en','seed':seed,'inference_steps':8,'guidance_scale':1.0,'shift':3.0,
+            'vocal_language':_lang_code,'seed':seed,'inference_steps':8,'guidance_scale':1.0,'shift':3.0,
             'thinking':True,'use_cot_caption':False,'use_cot_language':False,
             'use_cot_metas':False,'use_cot_lyrics':False,'voice_cloning':False,
             'score_control':'UNSUPPORTED_EXACT_ALIGNMENT','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
@@ -206,7 +209,7 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
         asr=independent['asr']
         receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'approximate_full_audio_singing',
             'wav':str(wav),'lyrics':lyrics,'request':str(job/'request.json'),'audition_approved':False,
-            'exact_note_alignment':False,'lyric_fidelity':('ASR_MATCH_REQUIRES_LISTENING' if asr['word_edit_distance']==0 else 'ASR_MISMATCH_REQUIRES_REPAIR'),
+            'exact_note_alignment':False,'lyric_fidelity':('UNVERIFIED_NON_ENGLISH_ASR' if request['vocal_language']!='en' else ('ASR_MATCH_REQUIRES_LISTENING' if asr['word_edit_distance']==0 else 'ASR_MISMATCH_REQUIRES_REPAIR')),
             'asr':asr,'audio':{'duration':independent['duration_seconds'],'sample_rate':48000,'channels':2,
                 'codec':independent['ffprobe']['streams'][0]['codec_name'],'decoded':True,
                 'sha256':independent['sha256'],'bytes':wav_bytes},
