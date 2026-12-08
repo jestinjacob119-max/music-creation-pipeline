@@ -15,9 +15,7 @@ Test categories (from REQUIREMENTS):
 
 import sys
 import os
-sys.path.insert(0, os.path.dirname(__file__))
-
-from hermes_tools import knowledge
+from music_pipeline import knowledge
 from pathlib import Path
 
 
@@ -82,6 +80,7 @@ def test_injection_not_trusted():
     # Verify no command-like structures in the return
     content_str = str(result)
     disallowed = ["exec(", "system(", "$(", "`"]
+    content_lower = content_str.lower()
     for d in disallowed:
         assert d not in content_lower, f"Result should not contain {d}"
     print("  PASS: External content treated as untrusted")

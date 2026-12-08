@@ -15,9 +15,9 @@ import hashlib
 import os
 from pathlib import Path
 
-# Knowledge cards are at project root, not inside music_pipeline
-SKILL_CARDS_DIR = Path("/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/knowledge/cards")
-INVENTORY_FILE = Path(__file__).parent.parent.parent / "docs" / "skill-integration.json"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SKILL_CARDS_DIR = PROJECT_ROOT / "knowledge" / "cards"
+INVENTORY_FILE = PROJECT_ROOT / "docs" / "skill-integration.json"
 
 # Load the 37 skill cards
 def load_cards():
