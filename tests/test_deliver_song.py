@@ -333,3 +333,46 @@ def test_tag_validation_and_atomic_cleanup_on_copy_error(
             "--out-root", str(out_root),
         ])
     assert list(out_root.iterdir()) == []
+
+
+def test_deliver_validates_open_fd_and_rejects_staged_checksum_mismatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    mod = _load_deliver_song()
+    audio, desc, tags, out_root = _setup_valid_inputs(tmp_path)
+
+    seen_cmds: list[list[str]] = []
+    real_run = mod.subprocess.run
+
+    def spy_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+        seen_cmds.append(list(cmd))
+        return real_run(cmd, **kwargs)
+
+    monkeypatch.setattr(mod.subprocess, "run", spy_run)
+    rc = mod.main([
+        "--title", "FD Checked",
+        "--audio", str(audio),
+        "--description", str(desc),
+        "--tags", str(tags),
+        "--out-root", str(out_root),
+    ])
+    assert rc == 0
+    assert len(seen_cmds) == 4
+    assert all(any(arg.startswith("/dev/fd/") for arg in cmd) for cmd in seen_cmds)
+    assert all(str(audio) not in cmd for cmd in seen_cmds)
+
+    # Corrupting staged copy during _copy_fd_exclusive must fail checksum re-verification.
+    def corrupt_stage_copy(src_fd: int, dir_fd: int, name: str) -> None:
+        mod._write_bytes_exclusive(dir_fd, name, b"not-the-opened-audio")
+
+    monkeypatch.setattr(mod, "_copy_fd_exclusive", corrupt_stage_copy)
+    with pytest.raises(SystemExit, match="checksum differs"):
+        mod.main([
+            "--title", "Staged Mismatch",
+            "--audio", str(audio),
+            "--description", str(desc),
+            "--tags", str(tags),
+            "--out-root", str(out_root),
+        ])
+    assert not (out_root / "Staged Mismatch").exists()
+    assert list(out_root.glob(".deliver-tmp-*")) == []

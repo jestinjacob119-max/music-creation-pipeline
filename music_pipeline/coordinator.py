@@ -20,7 +20,15 @@ if TYPE_CHECKING:
 class _ProjectionOptions(TypedDict, total=False):
     orchestration: bool
     controls: dict
-from .contracts import RunState,validate_brief,require_current_brief,duration_matches,create_run,transition
+from .contracts import (
+    RunState,
+    create_run,
+    duration_matches,
+    normalize_lyric_language,
+    require_current_brief,
+    transition,
+    validate_brief,
+)
 from .state import load_run,save_run
 from .knowledge import build_context
 from .delivery import _open_directory,export_piece
@@ -95,8 +103,12 @@ def _lease(path):
 
 def metadata_for(brief,receipt):
     mode=brief['instrumental_vs_sung']
-    route=('Validated bounded musical choices were compiled into an editable score and rendered through the configured sampled or synthesized instruments.'
-        if mode=='instrumental' else 'Original English lyrics conditioned a native local full-audio singing model; exact note alignment is unsupported and automatic word discrepancies remain explicit.')
+    if mode=='instrumental':
+        route='Validated bounded musical choices were compiled into an editable score and rendered through the configured sampled or synthesized instruments.'
+    else:
+        lang_info=normalize_lyric_language(brief.get('lyrics_language'))
+        language_label=lang_info[1] if lang_info is not None else 'supplied'
+        route=f'Original {language_label} lyrics conditioned a native local full-audio singing model; exact note alignment is unsupported and automatic word discrepancies remain explicit.'
     genre_text=' '.join(brief['genre_or_tradition'].split())
     description=DESCRIPTION.format(genre=genre_text,mode=mode,duration=receipt['audio']['duration'],rate=receipt['audio']['sample_rate'],route=route)
     if len(description.split())>182:
@@ -657,7 +669,7 @@ def _approve_run_locked(path,approval):
                           {**approval,'approval_binding_version':1,
                            'final_package':str(destination),'final_files':_preview_hashes(destination)})
 
-def _load_receipt(path,run):
+def _load_receipt(path,run,*,legacy_root=None):
     from .versions import _read
     name=run['evidence'].get('active_job')
     if not isinstance(name,str) or not re.fullmatch(r'engine-[0-9a-f]{32}',name):
@@ -669,6 +681,10 @@ def _load_receipt(path,run):
     checksum=run['evidence'].get('engine_receipt_sha256')
     if checksum and hashlib.sha256(raw).hexdigest()!=checksum:raise ValueError('Engine receipt changed after validation')
     receipt=json.loads(raw)
+    if legacy_root is not None and isinstance(receipt.get('wav'),str):
+        prefix=legacy_root.rstrip('/')+'/'
+        if receipt['wav'].startswith(prefix):
+            receipt['wav']=str(_output_root()/receipt['wav'][len(prefix):])
     wav=Path(receipt['wav'])
     if not wav.is_relative_to(path/name):raise ValueError('Render WAV owner differs from active engine job')
     if receipt.get('route')=='note_authored' and wav!=path/name/'render/master.wav':

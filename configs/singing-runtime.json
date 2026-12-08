@@ -138,11 +138,12 @@
       "hash": "4783fe10ac3adce15ac8f358ef5462739852c569"
     }
   ],
-  "probe_sha256": "6f3bfff22f8afbbb391fd2afa7e9ccd1efe417cf8005669e0d67149b797607c0",
-  "validator_sha256": "bc26c4f58fd053c39a0c90cc61a296a71671dfe6b404016ff270671eba3b79ba",
+  "probe_sha256": "cabebb7274a48acd7241bb896cc63c7121990b278579dc4a69addfdbac21dd47",
+  "validator_sha256": "df129311fddc6ebfe8a2fb93a860782f98b48489792bfebd80c6abe33c71493b",
   "limits": [
     "Exact supplied-note/syllable control unsupported",
     "Research-only pending output rights review",
     "ASR does not replace audition"
-  ]
+  ],
+  "analyze_vocals_sha256": "6b99f4753074dee1eddb8c82357744312d0513e9b2b580bcc5a8b03720bb587d"
 }

@@ -11,6 +11,7 @@ import sys
 from typing import Any
 
 SOURCE_DIRECTORIES = ('music_pipeline', 'scripts', 'tests')
+ROOT_SOURCE_FILES = ('deliver_song.py',)
 # Retained experiments are deliberately not components of the released pipeline.
 UNRELEASED_EXPERIMENTS = frozenset({
     'music_pipeline/engines/regional.py',
@@ -35,6 +36,12 @@ def source_inventory(root: Path) -> tuple[list[str], list[str]]:
                 excluded.append(relative)
             else:
                 files.append(relative)
+    for relative in ROOT_SOURCE_FILES:
+        path = root / relative
+        if path.is_symlink():
+            raise ValueError('Source inventory must not hide symlink targets')
+        if path.is_file():
+            files.append(relative)
     files.sort()
     if not files:
         raise ValueError('No project Python source files were found')

@@ -53,6 +53,7 @@ class QualityGateTests(unittest.TestCase):
         self.assertIn('scripts/check_quality.py', report['source_files'])
         self.assertIn('music_pipeline/engines/local_llm.py', report['source_files'])
         self.assertIn('tests/test_quality_gate.py', report['source_files'])
+        self.assertIn('deliver_song.py', report['source_files'])
         self.assertEqual(report['source_file_count'], len(report['source_files']))
 
     def test_real_failure_canaries_are_not_ignored(self):

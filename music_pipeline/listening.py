@@ -2,7 +2,25 @@
 import copy
 import hashlib
 import re
+import unicodedata
 from typing import Any
+
+
+def _lyric_tokens(text: str) -> list[str]:
+    """NFC-normalize and split on whitespace while keeping Unicode combining marks inside words."""
+    normalized = unicodedata.normalize('NFC', text).replace('\u2019', "'").replace('\u2018', "'").casefold()
+    normalized = unicodedata.normalize('NFC', normalized)
+    tokens: list[str] = []
+    for chunk in normalized.split():
+        start = 0
+        end = len(chunk)
+        while start < end and unicodedata.category(chunk[start]).startswith('P'):
+            start += 1
+        while end > start and unicodedata.category(chunk[end - 1]).startswith('P'):
+            end -= 1
+        if start < end:
+            tokens.append(chunk[start:end])
+    return tokens
 
 def validate_review(packet, event):
     """Validate a declared listener's exact-take report, never self-certify release."""
@@ -38,9 +56,7 @@ def validate_review(packet, event):
         if not isinstance(row['verdict'],str) or row['verdict'] not in {'match','asr_error','singing_error','uncertain'}:
             raise ValueError('Unknown listening verdict')
         if row['verdict'] in {'match','asr_error'}:
-            heard_words = re.findall(r"\w+(?:'\w+)?", heard.casefold().replace('’', "'"))
-            reference_words = re.findall(r"\w+(?:'\w+)?", expected[identifier].casefold().replace('’', "'"))
-            if heard_words != reference_words:
+            if _lyric_tokens(heard) != _lyric_tokens(expected[identifier]):
                 raise ValueError('A match/ASR-error declaration must contain all expected words')
         else:
             problems = True
@@ -85,9 +101,21 @@ def require_lyric_review(run,*,allow_delivered=False):
     return True
 
 
+_LEGACY_OUTPUT_ROOT = '/Users/jestin/Desktop/OutPut/Music-Work'
+
+
+def _normalize_legacy_path(value: str, output_root: Path) -> str:
+    prefix = _LEGACY_OUTPUT_ROOT + '/'
+    if value == _LEGACY_OUTPUT_ROOT:
+        return str(output_root)
+    if value.startswith(prefix):
+        return str(output_root / value[len(prefix):])
+    return value
+
+
 def _verified_packet(path,*,allow_delivered=False):
     from .state import load_run
-    from .coordinator import _verify_preview, _load_receipt, verify_render, _validate_runtime
+    from .coordinator import _verify_preview, _load_receipt, verify_render, _validate_runtime, _output_root
     run = load_run(path)
     _validate_runtime(run)
     if run['evidence'].get('specialist_workflow_version')==1:
@@ -96,6 +124,7 @@ def _verified_packet(path,*,allow_delivered=False):
     if run['state'] != 'AUDITION_PENDING' and not (allow_delivered is True and run['state'] in {'DELIVERED','CLEANED'}):
         raise ValueError('Listening review requires the exact audition-pending take')
     packet_run = run
+    legacy_root: str | None = None
     expected = run['evidence'].get('preview_files')
     if not expected:
         if run['brief'].get('schema_version',1) != 1:
@@ -103,16 +132,26 @@ def _verified_packet(path,*,allow_delivered=False):
         from .versions import _read
         manifest_path = Path(__file__).resolve().parents[1]/'docs/final-manifest.json'
         manifest = json.loads(_read(manifest_path))
+        out_root = _output_root()
+        target_preview = str((path/'preview').absolute())
         matches = [row for row in manifest.get('packages',[])
-                   if row.get('package') == str(path/'preview')]
+                   if isinstance(row.get('package'), str)
+                   and _normalize_legacy_path(row['package'], out_root) == target_preview]
         if len(matches) != 1 or not isinstance(matches[0].get('files'),dict):
             raise ValueError('Legacy listening needs exact retained qualification hashes')
         expected = matches[0]['files']
         packet_run = copy.deepcopy(run)
         packet_run['evidence']['preview_files'] = expected
+        name = packet_run['evidence'].get('active_job')
+        declared_receipt = packet_run['evidence'].get('engine_receipt')
+        if isinstance(name, str) and isinstance(declared_receipt, str):
+            normalized_receipt = _normalize_legacy_path(declared_receipt, out_root)
+            if normalized_receipt == str(path/name/'receipt.json'):
+                packet_run['evidence']['engine_receipt'] = normalized_receipt
+        legacy_root = _LEGACY_OUTPUT_ROOT
     _verify_preview(path,expected,take_index=run['evidence'].get('take_index',1))
-    receipt = _load_receipt(path, run)
-    verified_audio = verify_render(receipt, run['brief'], path)
+    receipt = _load_receipt(path, packet_run, legacy_root=legacy_root)
+    verified_audio = verify_render(receipt, packet_run['brief'], path)
     if expected.get('music.wav') != verified_audio['sha256']:
         raise ValueError('Listening preview audio differs from the verified engine take')
     packet = _packet(packet_run,receipt)

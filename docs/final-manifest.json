@@ -1,7 +1,7 @@
 {
   "status": "RESEARCH_BUILD_DELIVERED_FULL_MUSICAL_ACCEPTANCE_UNMET",
-  "root": "/Users/jestin/Desktop/OutPut/Music-Work",
-  "working_checkout": "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion",
+  "root": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work",
+  "working_checkout": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Music-Creation-Pipeline/.worktrees/completion",
   "version": "research-20261202-v1",
   "active_code_digest": "a9fc90513d04d5c293c3069f4888e7202d6851cf08740c6205a7d7e96d71cd15",
   "active_components": 218,
@@ -16,7 +16,7 @@
       "process_session": "proc_aedc9c0d4fed",
       "exit_code": 0,
       "observed_test_output": "1 passed in 98.71s (0:01:38)",
-      "receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Singing-a0ea714a35/job/receipt.json",
+      "receipt": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Singing-a0ea714a35/job/receipt.json",
       "receipt_sha256": "e98061d15e2c18d6c292ed4da0f9da2d2f550593d907275809ced84eb93ce3dd",
       "lyric_fidelity": "ASR_MISMATCH_REQUIRES_REPAIR",
       "asr_word_edits": 4,
@@ -32,13 +32,13 @@
     "note": "153 passed and one native skip in the first suite; that remaining test passed separately."
   },
   "selected_qualification_count": 9,
-  "qualification_evidence": "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/evidence/qualification-3252e02e46c94242b92c83e344f2a3b8.json",
+  "qualification_evidence": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/evidence/qualification-3252e02e46c94242b92c83e344f2a3b8.json",
   "packages": [
     {
       "id": "jazz",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/jazz/runs/run-c04c9e775db3/preview",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/jazz/runs/run-c04c9e775db3/preview",
       "duration": 26,
-      "model_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/jazz/model/model-receipt.json",
+      "model_receipt": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/jazz/model/model-receipt.json",
       "decoded": true,
       "finite_samples": true,
       "duration_seconds": 26.0,
@@ -69,9 +69,9 @@
     },
     {
       "id": "electronic",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/electronic/runs/run-c7bde49eaa9f/preview",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/electronic/runs/run-c7bde49eaa9f/preview",
       "duration": 26,
-      "model_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/electronic/model/model-receipt.json",
+      "model_receipt": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/electronic/model/model-receipt.json",
       "decoded": true,
       "finite_samples": true,
       "duration_seconds": 26.0,
@@ -102,9 +102,9 @@
     },
     {
       "id": "folk",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/folk/runs/run-bd5f42a5740e/preview",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/folk/runs/run-bd5f42a5740e/preview",
       "duration": 26,
-      "model_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/folk/model/model-receipt.json",
+      "model_receipt": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/folk/model/model-receipt.json",
       "decoded": true,
       "finite_samples": true,
       "duration_seconds": 26.0,
@@ -135,9 +135,9 @@
     },
     {
       "id": "instrumental-four-minute",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/runs/run-8458d9354726/preview",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/runs/run-8458d9354726/preview",
       "duration": 240,
-      "engine_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/runs/run-8458d9354726/engine-0f934a43830b468ba65d4050bc129f1e/receipt.json",
+      "engine_receipt": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/runs/run-8458d9354726/engine-0f934a43830b468ba65d4050bc129f1e/receipt.json",
       "decoded": true,
       "finite_samples": true,
       "duration_seconds": 240.0,
@@ -168,9 +168,9 @@
     },
     {
       "id": "sung-four-minute-first",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2/preview",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2/preview",
       "duration": 240,
-      "engine_receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2/engine-df78297da2f945b1950e2f9cb4fe22c3/receipt.json",
+      "engine_receipt": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2/engine-df78297da2f945b1950e2f9cb4fe22c3/receipt.json",
       "decoded": true,
       "finite_samples": true,
       "duration_seconds": 240.0,
@@ -203,7 +203,7 @@
     },
     {
       "id": "verse-chorus",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/verse-chorus-60s",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/verse-chorus-60s",
       "duration": 60,
       "decoded": true,
       "finite_samples": true,
@@ -237,7 +237,7 @@
     },
     {
       "id": "sung-four-minute-repair-rejected",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/four-minute-sung-repair-02",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/four-minute-sung-repair-02",
       "duration": 240,
       "decoded": true,
       "finite_samples": true,
@@ -271,7 +271,7 @@
     },
     {
       "id": "orchestral-paired-A",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/A",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qwen9B-Paired-584f227e52/A",
       "duration": 26,
       "decoded": true,
       "finite_samples": true,
@@ -303,7 +303,7 @@
     },
     {
       "id": "orchestral-paired-B",
-      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/B",
+      "package": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qwen9B-Paired-584f227e52/B",
       "duration": 26,
       "decoded": true,
       "finite_samples": true,
@@ -334,7 +334,7 @@
       "scope": "Actual delivered bytes and diagnostics only; no human listening or genre-quality inference."
     }
   ],
-  "ordinary_default_9b_evidence": "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/evidence/connected-cli-9b.json",
+  "ordinary_default_9b_evidence": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/evidence/connected-cli-9b.json",
   "unmet": [
     "Four-minute exact lyric fidelity: first take 10 ASR edits, rejected repair 90",
     "Repeatable exact short-song lyrics: original fixture 0 ASR edits, fresh repeat 4",
@@ -347,9 +347,9 @@
   "task_model_server_restored_to_stopped": true,
   "source_snapshots": 37,
   "reports": [
-    "/Users/jestin/Desktop/OutPut/Music-Work/FINAL-REPORT.md",
-    "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/ACCEPTANCE.md",
-    "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/OPERATING-RUNBOOK.md"
+    "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/FINAL-REPORT.md",
+    "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/ACCEPTANCE.md",
+    "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Music-Creation-Pipeline/.worktrees/completion/docs/OPERATING-RUNBOOK.md"
   ],
   "scope": "Working local code, explicit accepted engineering primitives and real audio; no worldwide originality, model retraining or artistic-quality claim."
 }

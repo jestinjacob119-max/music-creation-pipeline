@@ -6,7 +6,7 @@ The pipeline core and fast tier use the Python standard library on POSIX. This i
 
 Absent MUSIC_PIPELINE_CONFIG, exact legacy defaults remain:
 
-- output_root: /Users/jestin/Desktop/OutPut/Music-Work
+- output_root: /Users/jestin/Desktop/OutPut/Music_Works/Music-Work
 - runtime_python: /opt/anaconda3/bin/python3
 - studio_script: /Users/jestin/.hermes/profiles/tessa/skills/music-production/scripts/studio.py
 - renderer_config: /Users/jestin/.music-skill/local-config.json
@@ -37,4 +37,4 @@ The closed unittest subset is test_contract_safety, test_study, test_novelty and
 
 A genuine clean proof uses a NEW venv --without-pip without system-site-packages, verifies pip/pytest/numpy/torch are absent and invokes the same Test-Fast.command through that interpreter. Task5 recovery retains its interpreter, raw argv/environment/results and source inventories under its task-owned evidence/scratch names; no cache/venv cleanup is implied.
 
-The complete synthetic Test.command suite is a separate required gate, not hidden by the fast subset. Historical tests that read installed renderer configuration can currently fail because the shared studio.py is empty and canonical local-config.json is absent (incident cause unknown). Do not create dummy shared files, weaken hash checks, deselect assertions, or treat a fast pass as a full pass. Legitimate asset recovery/native qualification is outside this task. Task5's report records actual gate outcomes and blockers.
+The complete synthetic Test.command suite is a separate required gate, not hidden by the fast subset. On this relocated host, the local renderer (`studio.py`) and `~/.music-skill/local-config.json` (pointing to `/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/.runtime/MS Basic.sf3`) are present; portable `MUSIC_PIPELINE_CONFIG` runs remain isolated from host defaults and do not claim portable native rendering or singing. Do not create dummy shared files, weaken hash checks, deselect assertions, or treat a fast pass as a full pass.

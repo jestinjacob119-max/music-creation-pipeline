@@ -4,15 +4,14 @@ import hashlib
 import json
 import math
 import re
-from ..contracts import validate_brief, duration_matches
+from ..contracts import validate_brief, duration_matches, normalize_lyric_language
 
 RUNTIME=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/.runtime/ace-step')
 PYTHON=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/venv/bin/python')
 PROBE=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/probe_singing.py')
 VALIDATOR=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/validate_singing.py')
+ANALYZER=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/analyze_vocals.py')
 RUNTIME_MANIFEST=Path(__file__).resolve().parents[2]/'configs'/'singing-runtime.json'
-_SINGING_LANGUAGES={'english':'en','en':'en','hindi':'hi','hi':'hi','tamil':'ta','ta':'ta'}
-_SINGING_LANGUAGE_NAMES={'en':'English','hi':'Hindi','ta':'Tamil'}
 
 
 def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
@@ -27,9 +26,10 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
         raise ValueError('Singing adapter requires an explicit sung or mixed brief')
     if brief['use']!='research':
         raise ValueError('This route is research-only pending final release review')
-    _lang_code=_SINGING_LANGUAGES.get(brief['lyrics_language'].casefold())
-    if _lang_code is None:
+    lang_info=normalize_lyric_language(brief['lyrics_language'])
+    if lang_info is None:
         raise ValueError('Requested lyric language is not yet qualified')
+    _lang_code, _lang_name = lang_info
     if not 10<=brief['duration']<=300:
         raise ValueError('Singing research duration must be 10..300 seconds')
     if not isinstance(lyrics,str) or not 1<=len(lyrics)<=10000 or not re.sub(r'\[[^\]]*\]','',lyrics).strip():
@@ -40,13 +40,13 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
     if type(tempo) not in (int,float) or not math.isfinite(tempo) or not 30<=tempo<=240:
         raise ValueError('Unsupported tempo request')
     caption=caption or ('Original '+brief['genre_or_tradition']+' song about '+brief['subject_emotional_journey']+
-        '. A clear melodic singer sings the complete original '+_SINGING_LANGUAGE_NAMES[_lang_code]+' verses and choruses, with instrumental support, musical breaths and a resolved ending. Not spoken narration. No extra words or reference voice.')
+        '. A clear melodic singer sings the complete original '+_lang_name+' verses and choruses, with instrumental support, musical breaths and a resolved ending. Not spoken narration. No extra words or reference voice.')
     controls = {}
     if brief.get('schema_version') == 2:
-        if not isinstance(caption, str):
+        if not isinstance(caption, str) or not caption.strip():
             raise ValueError('Caption must be bounded text')
-        caption += ('. Requested singing voice: ' + brief['vocal_type'] +
-                    '. Subject: ' + brief['subject'] + '. Intended emotion: ' + brief['emotion'] + '.')
+        caption = (caption.rstrip('.') + '. Requested singing voice: ' + brief['vocal_type'] +
+                   '. Subject: ' + brief['subject'] + '. Intended emotion: ' + brief['emotion'] + '.')
         controls = {'requested_vocal_type': brief['vocal_type'],
                     'vocal_type_verified': False,
                     'voice_conditioning': 'CAPTION_ONLY_REQUIRES_LISTENING',
@@ -96,47 +96,77 @@ def verify_runtime():
     manifest=json.loads(RUNTIME_MANIFEST.read_text())
     results=[verify_asset(RUNTIME/'checkpoints'/row['path'],row['bytes'],row['hash']) for row in manifest['assets']]
     if len(results)!=27:raise ValueError('Expected the exact 27 approved singing assets')
-    for key,path in (('probe_sha256',PROBE),('validator_sha256',VALIDATOR)):
-        if hashlib.sha256(path.read_bytes()).hexdigest()!=manifest[key]:
+    helper_hashes={}
+    for key,path in (('probe_sha256',PROBE),('validator_sha256',VALIDATOR),('analyze_vocals_sha256',ANALYZER)):
+        digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest!=manifest[key]:
             raise ValueError('Trusted singing helper changed')
+        helper_hashes[key]=digest
     if not PYTHON.is_file():raise ValueError('Isolated singing Python is missing')
-    return {'verified_count':len(results),'all_verified':True,'source_commit':manifest['source_commit'],'assets':results}
+    return {'verified_count':len(results),'all_verified':True,'source_commit':manifest['source_commit'],
+            'helper_hashes':helper_hashes,'assets':results}
 
-_HELPER_CODE="""import importlib.util,json,os,sys
+_HELPER_CODE="""import json,os,sys,types
 from pathlib import Path
-spec=importlib.util.spec_from_file_location('owned_music_helper',sys.argv[1])
-module=importlib.util.module_from_spec(spec)
-sys.modules[spec.name]=module
-spec.loader.exec_module(module)
-os.fchdir(int(sys.argv[2]))
-for key,value in json.loads(sys.argv[3]).items():setattr(module,key,Path(value))
+script_fd=int(sys.argv[1])
+script_label=sys.argv[2]
+with os.fdopen(script_fd,'r',encoding='utf-8') as stream:
+    source=stream.read()
+module=types.ModuleType('owned_music_helper')
+module.__file__=script_label
+sys.modules[module.__name__]=module
+exec(compile(source,script_label,'exec'),module.__dict__)
+os.fchdir(int(sys.argv[3]))
+for key,value in json.loads(sys.argv[4]).items():setattr(module,key,Path(value))
 raise SystemExit(module.main() or 0)
 """
 
 
-def _helper(python,script,job_fd,overrides,log_name,timeout):
-    """Give only a trusted helper a pinned working directory; preserve every log."""
+def _helper(python,script,job_fd,overrides,log_name,timeout,*,expected_sha256=None):
+    """Give only a trusted helper a pinned working directory and verified fd; preserve every log."""
     import os
     import signal
+    import stat
     import subprocess
-    env=dict(os.environ)
-    env.pop('PYTHONPATH',None)
-    env.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',ACESTEP_MLX_VAE_CHUNK='256')
-    command=[str(python),'-I','-c',_HELPER_CODE,str(script),str(job_fd),json.dumps(overrides)]
-    fd=os.open(log_name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=job_fd)
-    with os.fdopen(fd,'w',encoding='utf-8') as log:
-        child=subprocess.Popen(command,cwd=PROBE.parent,env=env,pass_fds=(job_fd,),
-                               stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-        try:code=child.wait(timeout=timeout)
-        except BaseException:
-            try:os.killpg(child.pid,signal.SIGTERM)
-            except ProcessLookupError:pass
-            try:child.wait(timeout=10)
-            except subprocess.TimeoutExpired:
-                try:os.killpg(child.pid,signal.SIGKILL)
+    from ..delivery import _open_directory
+    script=Path(script)
+    script_dir=_open_directory(script.parent.absolute())
+    script_fd=None
+    try:
+        script_fd=os.open(script.name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=script_dir)
+        st=os.fstat(script_fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_size>16*1024*1024:
+            raise ValueError('Trusted singing helper must be a bounded regular file')
+        if expected_sha256 is not None:
+            digest=hashlib.sha256()
+            while True:
+                chunk=os.read(script_fd,1024*1024)
+                if not chunk:break
+                digest.update(chunk)
+            if digest.hexdigest()!=expected_sha256:
+                raise ValueError('Trusted singing helper changed before execution')
+            os.lseek(script_fd,0,os.SEEK_SET)
+        env=dict(os.environ)
+        env.pop('PYTHONPATH',None)
+        env.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',HF_HUB_DISABLE_TELEMETRY='1',ACESTEP_MLX_VAE_CHUNK='256')
+        command=[str(python),'-I','-c',_HELPER_CODE,str(script_fd),str(script),str(job_fd),json.dumps(overrides)]
+        fd=os.open(log_name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600,dir_fd=job_fd)
+        with os.fdopen(fd,'w',encoding='utf-8') as log:
+            child=subprocess.Popen(command,cwd=PROBE.parent,env=env,pass_fds=(job_fd,script_fd),
+                                   stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+            try:code=child.wait(timeout=timeout)
+            except BaseException:
+                try:os.killpg(child.pid,signal.SIGTERM)
                 except ProcessLookupError:pass
-                child.wait()
-            raise
+                try:child.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    try:os.killpg(child.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    child.wait()
+                raise
+    finally:
+        if script_fd is not None:os.close(script_fd)
+        os.close(script_dir)
     if code:raise RuntimeError('Offline singing helper failed; inspect '+log_name)
     return {'helper':str(script),'python':str(python),'exit_code':code,'log':log_name}
 
@@ -151,6 +181,7 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
     from ..runtime import get_runtime
     request=build_singing_request(brief,lyrics,seed=seed,caption=caption)
     runtime=verify_runtime()
+    helper_hashes=runtime.get('helper_hashes',{})
     job=Path(workdir).absolute()
     parent=_open_directory(job.parent)
     try:
@@ -167,7 +198,8 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
     try:
         save('request.json',request)
         save('runtime-verification.json',runtime)
-        runs=[_helper(PYTHON,PROBE,directory,{'REQUEST':'request.json','OUT':'engine'},'generation.log',1800)]
+        runs=[_helper(PYTHON,PROBE,directory,{'REQUEST':'request.json','OUT':'engine'},'generation.log',1800,
+                      expected_sha256=helper_hashes.get('probe_sha256'))]
         check_fd=_open_directory(job)
         try:
             check=os.fstat(check_fd)
@@ -184,10 +216,11 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
             raise ValueError('Engine output escaped its owned job')
         fd=_open_directory(wav.parent);os.close(fd)
         runs.append(_helper(get_runtime().runtime_python,VALIDATOR,directory,
-                            {'ATTEMPT':'engine'},'independent-analysis.log',900))
+                            {'ATTEMPT':'engine'},'independent-analysis.log',900,
+                            expected_sha256=helper_hashes.get('validator_sha256')))
         raw_independent, _ = read_record(job/'engine/independent-validation.json', 1_048_576)
         independent=strict_json(raw_independent)
-        if independent.get('status')!='DECODED_AND_TRANSCRIBED_NOT_AUDITIONED':
+        if independent.get('status') not in {'DECODED_AND_TRANSCRIBED_NOT_AUDITIONED','DECODED_NON_ENGLISH_ASR_SKIPPED_NOT_AUDITIONED'}:
             raise ValueError('Blind offline validation did not finish')
         if independent['decode_exit_code']!=0 or independent['finite_samples'] is not True:
             raise ValueError('Singing WAV failed independent decoding/sample checks')

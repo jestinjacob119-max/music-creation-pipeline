@@ -178,7 +178,30 @@ def duration_matches(brief: Dict[str, Any], seconds: float) -> bool:
     return abs(seconds-normalized['duration']) <= .01
 
 
-_SUNGLYRIC_LANGUAGES = frozenset({'en', 'english', 'hi', 'hindi', 'ta', 'tamil'})
+SUPPORTED_LYRIC_LANGUAGES: dict[str, str] = {
+    'en': 'English',
+    'hi': 'Hindi',
+    'ta': 'Tamil',
+}
+LYRIC_LANGUAGE_ALIASES: dict[str, str] = {
+    'en': 'en',
+    'english': 'en',
+    'hi': 'hi',
+    'hindi': 'hi',
+    'ta': 'ta',
+    'tamil': 'ta',
+}
+_SUNGLYRIC_LANGUAGES = frozenset(LYRIC_LANGUAGE_ALIASES)
+
+
+def normalize_lyric_language(value: Any) -> tuple[str, str] | None:
+    """Return (canonical_code, display_name) for supported sung lyric languages, or None."""
+    if not isinstance(value, str):
+        return None
+    code = LYRIC_LANGUAGE_ALIASES.get(value.strip().casefold())
+    if code is None:
+        return None
+    return code, SUPPORTED_LYRIC_LANGUAGES[code]
 
 
 def require_current_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
@@ -186,7 +209,7 @@ def require_current_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     result = validate_brief(brief)
     if result.get('schema_version') != 2:
         raise ValueError('New requests require schema_version 2 intake: subject, emotion and vocal_type')
-    if result['instrumental_vs_sung'] != 'instrumental' and result['lyrics_language'].casefold() not in _SUNGLYRIC_LANGUAGES:
+    if result['instrumental_vs_sung'] != 'instrumental' and normalize_lyric_language(result['lyrics_language']) is None:
         raise ValueError('New sung intake supports English, Hindi and Tamil; other languages are deferred')
     return result
 

@@ -1,11 +1,11 @@
 # Local Music Creation Pipeline
 
-Private research repository for Jestin's existing Mac. The current local software release is measured-orchestration-20261203-v5; see docs/CURRENT-STATUS.md for its exact qualification and unresolved outcomes. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
+Private research repository for Jestin's existing Mac. The current local software release is `ready-local-20261209-v7` (relocated under `/Users/jestin/Desktop/OutPut/Music_Works/Music-Work`); see `docs/CURRENT-STATUS.md` for its exact qualification and unresolved outcomes. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
 
 ## What works, and what does not
 
 - Instrumentals: qualified compiler routes for `orchestral`, `jazz`, `electronic` and `folk`; 12TET, 4/4, 48 kHz stereo. These are limited arrangements using the installed bank or synths, not claims of genre mastery. Other traditions and locked controls fail explicitly rather than being silently approximated.
-- Vocals: an offline English, research-only ACE-Step route generated actual verse/chorus singing. The 60-second fixture had zero ASR word edits across 55 supplied words. Both four-minute WAVs decoded, but exact long-form lyrics failed: 10 edits in the first take, 90 in the repair. Keep the first take; the bounded repair is rejected. ASR and pitched-vocal corroboration are diagnostics, not listening approval.
+- Vocals: an offline research-only ACE-Step route generated actual verse/chorus singing in English (`en`) and supports `en`, `hi` (Hindi), and `ta` (Tamil) requests. The 60-second English fixture had zero ASR word edits across 55 supplied words. Both four-minute English WAVs decoded, but exact long-form lyrics failed: 10 edits in the first take, 90 in the repair. Keep the first take; the bounded repair is rejected. Non-English (`hi`/`ta`) renders skip English-only Whisper ASR (`UNVERIFIED_NON_ENGLISH_ASR`) and require human listening. ASR and pitched-vocal corroboration are diagnostics, not listening approval.
 - Exact note/syllable-controlled singing, commercial clearance, arbitrary languages/tunings and human-certified musical quality are not qualified. Fish speech is optional and is never a substitute for singing.
 - Context retrieval, validated choices, run resume, targeted revisions, explicit operator approval, attributable preferences, a declared five-item score comparison corpus, version snapshots/rollback and manifest-only cleanup are implemented. Preferences are workflow choices, not model retraining. The comparison set is finite and not a worldwide copyright search.
 - No cloud generation, paid fallback, public upload, voice cloning, provider-default change or scheduled service is performed.
@@ -25,7 +25,7 @@ Run these from that directory. `Start.command` uses a verified active snapshot i
 ./Quality.command
 ```
 
-The default test suite includes the real project-local Ruff/mypy gate and its failure canaries. `Quality.command` runs that gate alone, covering released Python sources in `music_pipeline`, `scripts` and `tests`, with both retained regional experiments explicitly excluded. It checks untyped function bodies but does not claim every JSON boundary is strictly typed. See `docs/QUALITY.md`.
+The default test suite includes the real project-local Ruff/mypy gate and its failure canaries. `Quality.command` runs that gate alone, covering released Python sources in `music_pipeline`, `scripts`, `tests`, and `deliver_song.py`, with both retained regional experiments explicitly excluded. It checks untyped function bodies but does not claim every JSON boundary is strictly typed. See `docs/QUALITY.md`.
 
 Tests are deliberately offline/fast by default. Real integrations are explicit:
 
@@ -52,9 +52,9 @@ lms server stop
 
 The pipeline itself owns no persistent daemon. No Stop.command is needed for its CLI. Leave unrelated LM Studio models/services alone.
 
-## Current English intake and duration controls
+## Current intake and duration controls
 
-New requests require `schema_version: 2`, separate `subject` and `emotion`, and explicit `vocal_type` (`male` or `female` for sung/mixed, `not_applicable` for instrumentals). A missing choice fails before creating the run. English is the only enabled sung language now; Tamil, Hindi and Malayalam are deferred. Caption conditioning forwards the requested vocal type but is not verified voice control or cloning consent.
+New requests require `schema_version: 2`, separate `subject` and `emotion`, and explicit `vocal_type` (`male` or `female` for sung/mixed, `not_applicable` for instrumentals). A missing choice fails before creating the run. English (`en`), Hindi (`hi`), and Tamil (`ta`) are enabled for sung/mixed lyrics; other languages (such as Malayalam) remain deferred. Caption conditioning forwards the requested vocal type and language name but is not verified voice control or cloning consent.
 
 Use the interactive intake to ask and confirm the settings:
 
@@ -83,7 +83,7 @@ Every normal run ends at `AUDITION_PENDING`, never automatically at `DELIVERED`.
 
 ## Singing
 
-Use a version-2 brief with separate subject/emotion, explicit male/female `vocal_type`, `duration_range`, `instrumental_vs_sung: sung`, `lyrics_language: English` and `use: research`. Supply original written lyrics with section labels. The coordinator does not silently invent missing lyrics or use a reference identity.
+Use a version-2 brief with separate subject/emotion, explicit male/female `vocal_type`, `duration_range`, `instrumental_vs_sung: sung`, `lyrics_language` (`English`/`en`, `Hindi`/`hi`, or `Tamil`/`ta`) and `use: research`. Supply original written lyrics with section labels. The coordinator does not silently invent missing lyrics or use a reference identity.
 
 ```sh
 ./Start.command new --brief /absolute/path/to/sung-brief.json --lyrics /absolute/path/to/original-lyrics.txt

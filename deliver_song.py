@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import errno
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -28,6 +29,7 @@ import shutil
 import stat
 import subprocess
 import sys
+from typing import Any
 import uuid
 
 OUT_ROOT = Path("/Users/jestin/Desktop/OutPut/Music_Works/Output files")
@@ -198,12 +200,25 @@ def _resolve_tool(name: str) -> str:
     return exe
 
 
-def validate_audio(audio: Path) -> dict:
+def _sha256_fd(fd: int) -> str:
+    os.lseek(fd, 0, os.SEEK_SET)
+    digest = hashlib.sha256()
+    while True:
+        chunk = os.read(fd, 1024 * 1024)
+        if not chunk:
+            break
+        digest.update(chunk)
+    return digest.hexdigest()
+
+
+def validate_audio_fd(audio_fd: int) -> dict[str, Any]:
     ffprobe = _resolve_tool("ffprobe")
     ffmpeg = shutil.which("ffmpeg") or str(Path(ffprobe).with_name("ffmpeg"))
     if not Path(ffmpeg).is_file():
         ffmpeg = _resolve_tool("ffmpeg")
 
+    fd_target = f"/dev/fd/{audio_fd}"
+    os.lseek(audio_fd, 0, os.SEEK_SET)
     probe_res = subprocess.run(
         [
             ffprobe,
@@ -215,10 +230,11 @@ def validate_audio(audio: Path) -> dict:
             "stream=codec_type,sample_rate,channels,codec_name:format=duration",
             "-of",
             "json",
-            str(audio),
+            fd_target,
         ],
         capture_output=True,
         text=True,
+        pass_fds=(audio_fd,),
         timeout=60,
     )
     if probe_res.returncode != 0:
@@ -246,10 +262,12 @@ def validate_audio(audio: Path) -> dict:
     if sample_rate <= 0 or channels <= 0 or duration <= 0:
         raise ValueError("Audio metadata has non-positive sample_rate, channels, or duration")
 
+    os.lseek(audio_fd, 0, os.SEEK_SET)
     decode_res = subprocess.run(
-        [ffmpeg, "-v", "error", "-nostdin", "-i", str(audio), "-f", "null", "-"],
+        [ffmpeg, "-v", "error", "-nostdin", "-i", fd_target, "-f", "null", "-"],
         capture_output=True,
         text=True,
+        pass_fds=(audio_fd,),
         timeout=120,
     )
     if decode_res.returncode != 0:
@@ -257,6 +275,14 @@ def validate_audio(audio: Path) -> dict:
         raise ValueError(f"ffmpeg decode failed: {detail}")
 
     return info
+
+
+def validate_audio(audio: Path) -> dict[str, Any]:
+    audio_fd = _open_regular_nofollow(audio)
+    try:
+        return validate_audio_fd(audio_fd)
+    finally:
+        os.close(audio_fd)
 
 
 def _publish_exclusive_dir(out_fd: int, stage_name: str, dest_name: str) -> None:
@@ -362,7 +388,8 @@ def deliver(
                 os.close(src_fd)
                 raise
 
-        info = validate_audio(audio)
+        source_sha256 = _sha256_fd(audio_fd)
+        validate_audio_fd(audio_fd)
 
         out_root_abs = Path(out_root).absolute()
         out_fd = _ensure_directory_nofollow(out_root_abs)
@@ -384,6 +411,15 @@ def deliver(
                 stage_fd = os.open(stage_name, _DIR_FLAGS, dir_fd=out_fd)
                 try:
                     _copy_fd_exclusive(audio_fd, stage_fd, wav_name)
+                    staged_fd = os.open(wav_name, _FILE_READ_FLAGS, dir_fd=stage_fd)
+                    try:
+                        if not stat.S_ISREG(os.fstat(staged_fd).st_mode):
+                            raise ValueError("Staged WAV must be a regular file")
+                        if _sha256_fd(staged_fd) != source_sha256:
+                            raise ValueError("Staged WAV checksum differs from opened source audio")
+                        info = validate_audio_fd(staged_fd)
+                    finally:
+                        os.close(staged_fd)
                     _write_bytes_exclusive(stage_fd, "Description.md", (desc + "\n").encode("utf-8"))
                     _write_bytes_exclusive(stage_fd, "Tags.md", (", ".join(tags) + "\n").encode("utf-8"))
                     for name, src_fd in copy_fds:

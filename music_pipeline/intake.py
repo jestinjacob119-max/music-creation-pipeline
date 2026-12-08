@@ -1,4 +1,4 @@
-"""Explicit English brief collection; no generation and no inferred singer."""
+"""Explicit brief collection (English, Hindi, and Tamil sung lyrics); no generation and no inferred singer."""
 from .contracts import require_current_brief
 
 

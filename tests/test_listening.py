@@ -180,3 +180,55 @@ class ListeningTests(unittest.TestCase):
         self.assertEqual(packet['status'],'AWAITING_HUMAN_LISTENING')
         self.assertIs(packet['audition_approved'],False)
         self.assertIsNone(packet['reviewer'])
+
+    def test_hindi_and_tamil_unicode_combining_marks_are_preserved_in_review_validation(self):
+        import unicodedata
+        module = self.module()
+        hi_line = 'तेरी आँखों में वो सुबह है'
+        ta_line = 'உன் கண்களில் மொழி தொடும்'
+        unicode_run = {
+            '_path': '/owned/unicode-fixture',
+            'state': 'AUDITION_PENDING',
+            'brief': {'instrumental_vs_sung': 'sung', 'vocal_type': 'female'},
+            'evidence': {
+                'preview': '/owned/unicode-fixture/preview',
+                'take_index': 1,
+                'preview_files': {'music.wav': 'c' * 64},
+                'lyrics': f'[Verse 1]\n{hi_line}\n{ta_line}',
+            },
+        }
+        packet = module._packet(unicode_run, {'asr': {'status': 'SKIPPED_NON_ENGLISH'}})
+        nfd_hi = unicodedata.normalize('NFD', hi_line) + '।'
+        nfd_ta = unicodedata.normalize('NFD', ta_line) + ','
+        good_event = {
+            'source': 'human',
+            'reviewer': 'SIMULATED UNICODE FIXTURE, not a person',
+            'audio_sha256': packet['audio_sha256'],
+            'lyrics_sha256': packet['lyrics_sha256'],
+            'take_index': 1,
+            'heard_full_audio': True,
+            'phrasing_pass': True,
+            'ending_pass': True,
+            'vocal_type_match': True,
+            'judgments': [
+                {'line_id': 1, 'heard_text': nfd_hi, 'verdict': 'match'},
+                {'line_id': 2, 'heard_text': nfd_ta, 'verdict': 'match'},
+            ],
+        }
+        confirmed = module.validate_review(packet, good_event)
+        self.assertEqual(confirmed['status'], 'LYRICS_CONFIRMED_BY_DECLARED_LISTENER')
+        self.assertTrue(confirmed['pilot_listening_pass'])
+
+        # Mutating a single matra / vowel sign / pulli must fail validation.
+        for bad_line_1, bad_line_2 in (
+            ('तेरा आँखों में वो सुबह है', ta_line),
+            ('तेरी आंखों में वो सुबह है', ta_line),
+            (hi_line, 'உன் கணகளில் மொழி தொடும்'),
+            (hi_line, 'உன் கண்களின் மொழி தொடும்'),
+            (hi_line, 'உன் கண்களில் மெழி தொடும்'),
+        ):
+            bad_event = copy.deepcopy(good_event)
+            bad_event['judgments'][0]['heard_text'] = bad_line_1
+            bad_event['judgments'][1]['heard_text'] = bad_line_2
+            with self.subTest(bad_line_1=bad_line_1, bad_line_2=bad_line_2), self.assertRaises(ValueError):
+                module.validate_review(packet, bad_event)

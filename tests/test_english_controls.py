@@ -148,6 +148,19 @@ class EnglishControlTests(unittest.TestCase):
         self.assertIn('female', prompts[-1])
         self.assertIn('leaving home', prompts[-1])
 
+    def test_intake_and_metadata_support_hindi_and_tamil(self):
+        from music_pipeline.intake import collect_brief
+        from music_pipeline.coordinator import metadata_for
+        for lang_input, expected_name in (('hi', 'Hindi'), ('Hindi', 'Hindi'), ('ta', 'Tamil'), ('Tamil', 'Tamil')):
+            with self.subTest(lang_input=lang_input):
+                answers = iter(['morning light', 'tender', 'sung', 'female', 'folk', lang_input, '20,30', 'yes'])
+                brief = collect_brief(lambda _prompt: next(answers))
+                self.assertEqual(brief['lyrics_language'], lang_input)
+                description, _tags = metadata_for(brief, {'audio': {'duration': 25.0, 'sample_rate': 48000}})
+                self.assertIn(f'Original {expected_name} lyrics', description)
+                self.assertNotIn('Original English lyrics', description)
+                self.assertTrue(170 <= len(description.split()) <= 190)
+
 
     def test_new_legacy_request_is_refused_before_creating_its_root(self):
         import tempfile
