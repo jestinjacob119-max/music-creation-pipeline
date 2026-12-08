@@ -1,5 +1,6 @@
 """Trusted process-operator settings. Musical/model JSON never selects paths."""
 from dataclasses import dataclass
+import errno
 import hashlib
 import json
 import os
@@ -28,15 +29,62 @@ def _path(value: object) -> Path:
     return path
 
 
+def _check_operator_stat(st: os.stat_result) -> None:
+    if st.st_uid not in (0, os.getuid()) or st.st_mode & 0o022:
+        raise ValueError('Operator parent chain must not permit untrusted replacement')
+
+
+def _open_directory_from_ancestor(path: Path, blocked_index: int) -> int:
+    """Open path when an intermediate ancestor (e.g. macOS TCC Desktop) blocks open."""
+    parts = path.parts[1:]
+    for index in range(blocked_index):
+        prefix = Path(path.anchor, *parts[:index + 1])
+        st = os.lstat(prefix)
+        if stat.S_ISLNK(st.st_mode):
+            raise OSError(errno.ELOOP, os.strerror(errno.ELOOP), str(prefix))
+        _check_operator_stat(st)
+    for index in range(blocked_index, len(parts)):
+        prefix = Path(path.anchor, *parts[:index + 1])
+        st = os.lstat(prefix)
+        if stat.S_ISLNK(st.st_mode):
+            raise OSError(errno.ELOOP, os.strerror(errno.ELOOP), str(prefix))
+        if index < len(parts) - 1:
+            _check_operator_stat(st)
+        try:
+            fd = os.open(prefix, _DIR_FLAGS)
+        except PermissionError:
+            if index == len(parts) - 1:
+                raise
+            continue
+        try:
+            for component in parts[index + 1:]:
+                _check_operator_stat(os.fstat(fd))
+                child = os.open(component, _DIR_FLAGS, dir_fd=fd)
+                os.close(fd)
+                fd = child
+            directory = os.fstat(fd)
+            if directory.st_uid not in (0, os.getuid()) or directory.st_mode & 0o022:
+                raise ValueError('Operator directory must not be shared-write')
+            return fd
+        except BaseException:
+            os.close(fd)
+            raise
+    raise PermissionError(errno.EPERM, os.strerror(errno.EPERM), str(path))
+
+
 def _directory(path: Path) -> int:
     """Return an opened no-follow directory, including every parent component."""
     fd = os.open(path.anchor, _DIR_FLAGS)
+    parts = path.parts[1:]
     try:
-        for component in path.parts[1:]:
-            parent = os.fstat(fd)
-            if parent.st_uid not in (0, os.getuid()) or parent.st_mode & 0o022:
-                raise ValueError('Operator parent chain must not permit untrusted replacement')
-            child = os.open(component, _DIR_FLAGS, dir_fd=fd)
+        for index, component in enumerate(parts):
+            _check_operator_stat(os.fstat(fd))
+            try:
+                child = os.open(component, _DIR_FLAGS, dir_fd=fd)
+            except PermissionError:
+                os.close(fd)
+                fd = -1
+                return _open_directory_from_ancestor(path, index)
             os.close(fd)
             fd = child
         directory = os.fstat(fd)
@@ -44,7 +92,8 @@ def _directory(path: Path) -> int:
             raise ValueError('Operator directory must not be shared-write')
         return fd
     except BaseException:
-        os.close(fd)
+        if fd >= 0:
+            os.close(fd)
         raise
 
 
@@ -139,7 +188,7 @@ def load_config(config_path: str | Path | None = None) -> RuntimeConfig:
     selection = config_path if config_path is not None else os.environ.get('MUSIC_PIPELINE_CONFIG')
     if selection is None:
         return RuntimeConfig(
-            Path('/Users/jestin/Desktop/OutPut/Music-Work'),
+            Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work'),
             Path('/opt/anaconda3/bin/python3'),
             Path('/Users/jestin/.hermes/profiles/tessa/skills/music-production/scripts/studio.py'),
             Path('/Users/jestin/.music-skill/local-config.json'))
@@ -181,3 +230,11 @@ def get_runtime() -> RuntimeConfig:
             _selected = load_config()
         _selected.assert_unchanged()
         return _selected
+
+
+def runtime_output_root() -> Path:
+    return get_runtime().output_root
+
+
+def runtime_renderer_config() -> Path:
+    return get_runtime().renderer_config

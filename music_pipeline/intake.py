@@ -8,6 +8,8 @@ def collect_brief(input_fn=input):
         subject = input_fn('What is the subject? ').strip()
         emotion = input_fn('What emotion should the music convey? ').strip()
         mode = input_fn('Mode (instrumental/sung/mixed): ').strip().casefold()
+        if mode not in {'instrumental', 'sung', 'mixed'}:
+            raise ValueError("brief['instrumental_vs_sung'] must be one of: instrumental, sung, mixed")
         vocal = ('not_applicable' if mode == 'instrumental' else
                  input_fn('Singing voice (male/female): ').strip().casefold())
         genre = input_fn('Genre or tradition: ').strip()

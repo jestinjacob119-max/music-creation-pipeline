@@ -7,7 +7,7 @@ sys.path.insert(0,str(PROJECT))
 from music_pipeline.engines.singing import render_singing
 from music_pipeline.coordinator import metadata_for,verify_render
 from music_pipeline.delivery import export_piece
-Q=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778')
+Q=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778')
 brief=json.loads((Q/'four-minute-sung-brief.json').read_text())
 lyrics=(Q/'four-minute-lyrics.txt').read_text()
 caption=('A complete four-minute acoustic folk song in English, one warm melodic lead singer, fingerpicked acoustic guitar, restrained bass and brushed percussion. '

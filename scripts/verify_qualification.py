@@ -59,7 +59,7 @@ def verify_package(package,expected_duration):
 
 
 def main():
-    q=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778')
+    q=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778')
     prior=json.loads((q/'instrumental-results.json').read_bytes())
     cases=[{'id':row['id'],'package':row['package'],'duration':26,'model_receipt':row['model_receipt']} for row in prior]
     states=[('instrumental-four-minute',q/'instrumental-four-minute/runs/run-8458d9354726',240),
@@ -69,8 +69,8 @@ def main():
         cases.append({'id':identifier,'package':state['evidence']['preview'],'duration':duration,'engine_receipt':state['evidence']['engine_receipt']})
     cases.extend([{'id':'verse-chorus','package':str(q/'verse-chorus-60s'),'duration':60},
         {'id':'sung-four-minute-repair-rejected','package':str(q/'four-minute-sung-repair-02'),'duration':240},
-        {'id':'orchestral-paired-A','package':'/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/A','duration':26},
-        {'id':'orchestral-paired-B','package':'/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/B','duration':26}])
+        {'id':'orchestral-paired-A','package':'/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qwen9B-Paired-584f227e52/A','duration':26},
+        {'id':'orchestral-paired-B','package':'/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qwen9B-Paired-584f227e52/B','duration':26}])
     if len(cases)!=9 or len({row['id'] for row in cases})!=9:raise ValueError('Qualification inventory does not reconcile')
     results=[]
     for case in cases:

@@ -4,8 +4,8 @@ This is a research build, not a promise of finished artistic quality. Use the ex
 
 ## Prerequisites
 
-Project root: `~/Desktop/OutPut/Music-Work`.
-Working checkout: `Music-Creation-Pipeline/.worktrees/completion` below that root.
+Project root: `~/Desktop/OutPut/Music_Works/Music-Work`.
+Working checkout: `Music-Creation-Pipeline/.worktrees/ready-local` below that root.
 Coordinator Python: `/opt/homebrew/bin/python3.12` (stdlib path).
 Renderer Python: the existing `/opt/anaconda3/bin/python3` in `~/.music-skill/local-config.json`. Do not install NumPy into another Python just because `doctor` was invoked with the wrong interpreter.
 

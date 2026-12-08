@@ -3,5 +3,8 @@
   "approval_source": "UNRECORDED",
   "approved_by": "",
   "brief_adherence_pass": false,
-  "rights_status": "UNKNOWN"
+  "rights_status": "UNKNOWN",
+  "run": "",
+  "take_index": null,
+  "audio_sha256": ""
 }

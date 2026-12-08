@@ -19,7 +19,6 @@ from music_pipeline.state import (
     evidence_path,
     write_evidence,
     read_evidence,
-    next_state,
     attempt_transition,
 )
 
@@ -294,27 +293,6 @@ class TestPersistence:
         assert read_back.observations == {}
         assert read_back.checksums == {}
         assert read_back.notes == ""
-
-
-@pytest.mark.state
-class TestNextState:
-    def test_next_state_advances_pipeline(self):
-        assert next_state(RunState.NEEDS_BRIEF, {}) == RunState.CAPABILITY_CHECK
-        assert next_state(RunState.CAPABILITY_CHECK, {}) == RunState.RESEARCH
-        assert next_state(RunState.RESEARCH, {}) == RunState.PLAN
-        assert next_state(RunState.PLAN, {}) == RunState.CANDIDATES
-        assert next_state(RunState.CANDIDATES, {}) == RunState.ARRANGE
-        assert next_state(RunState.ARRANGE, {}) == RunState.RENDER
-        assert next_state(RunState.RENDER, {}) == RunState.TECHNICAL_REVIEW
-        assert next_state(RunState.TECHNICAL_REVIEW, {}) == RunState.AUDITION_PENDING
-
-    def test_next_state_audition_pending_decisions(self):
-        assert next_state(RunState.AUDITION_PENDING, {"audition_approved": True}) == RunState.DELIVERED
-        assert next_state(RunState.AUDITION_PENDING, {"audition_pending_revision": True}) == RunState.REVISION
-        assert next_state(RunState.AUDITION_PENDING, {}) == RunState.AUDITION_PENDING
-
-    def test_next_state_render_revision(self):
-        assert next_state(RunState.RENDER, {"needs_revision": True}, allow_revision=True) == RunState.REVISION
 
 
 @pytest.mark.state

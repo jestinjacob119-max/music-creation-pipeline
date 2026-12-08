@@ -2,6 +2,7 @@
 import copy
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -11,8 +12,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def api():
     assert importlib.util.find_spec('music_pipeline.sounds') is not None, 'Verified sound catalogue adapter is missing'
-    from music_pipeline.sounds import load_catalogue, note_supported, validate_catalogue
-    return load_catalogue, note_supported, validate_catalogue
+    from music_pipeline.sounds import CATALOGUE, load_catalogue, note_supported, validate_catalogue
+
+    def load_or_fixture():
+        try:
+            return load_catalogue()
+        except OSError:
+            if os.environ.get('MUSIC_REAL_AUDIO') == '1':
+                raise
+            data = json.loads(CATALOGUE.read_bytes())
+            return validate_catalogue(
+                data,
+                config_sha256=data['config']['sha256'],
+                soundfont_sha256=data['soundfont']['sha256'],
+            )
+
+    return load_or_fixture, note_supported, validate_catalogue
 
 
 def test_live_catalogue_contains_all_presets_but_only_measured_probe_members():

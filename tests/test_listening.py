@@ -105,10 +105,12 @@ class ListeningTests(unittest.TestCase):
             path = create_run(Path(tmp), CURRENT)
             partial = load_run(path)
             partial['state'] = 'AUDITION_PENDING'  # incomplete mechanical state fixture, no rendered evidence
+            partial['evidence']['preview_files'] = {'music.wav':'0'*64}  # not audio evidence
             _atomic_persist_run(path, partial)
             event = {'audition_approved':True,'approval_source':'human',
                      'approved_by':'SIMULATED UNIT FIXTURE, not a real listener',
-                     'brief_adherence_pass':True,'rights_status':'RESEARCH_ALLOWED'}
+                     'brief_adherence_pass':True,'rights_status':'RESEARCH_ALLOWED',
+                     'run':str(path),'take_index':1,'audio_sha256':'0'*64}
             with self.assertRaisesRegex(ValueError,'lyric|listening'):
                 approve_run(path,event)
             self.assertFalse(list(path.glob('delivery-*')))
@@ -117,7 +119,7 @@ class ListeningTests(unittest.TestCase):
     def test_legacy_packet_uses_retained_hashes_without_migrating_frozen_state(self):
         import tempfile
         from pathlib import Path
-        root = Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2')
+        root = Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/sung-runs/run-b68b00c3ccc2')
         if not root.is_dir():
             self.skipTest('Retained original fixture is not installed on this host')
         before = (root/'state.json').read_bytes()

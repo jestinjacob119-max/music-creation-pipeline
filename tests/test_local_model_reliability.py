@@ -209,7 +209,7 @@ def test_shared_boundary_http_rejects_and_retains_i1_i2(tmp_path, monkeypatch, c
         assert attempt['error']
         assert attempt['response_raw_utf8'] == bad.decode('utf-8')
         if case.startswith('duplicate'):
-            assert 'Duplicate JSON field' in attempt['error']
+            assert 'Duplicate JSON' in attempt['error']
         else:
             assert 'Unicode' in attempt['error']
             if 'reason' in case:

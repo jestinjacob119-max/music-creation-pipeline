@@ -16,6 +16,14 @@ APPROVAL = {'audition_approved':True,'approval_source':'human','approved_by':LAB
             'brief_adherence_pass':True,'rights_status':'RESEARCH_ALLOWED'}
 
 
+def approval_for(path):
+    """Bind the explicitly synthetic contract declaration to its current fixture."""
+    run = load_run(Path(path))
+    return {**APPROVAL, 'run': str(Path(path)),
+            'take_index': run['evidence'].get('take_index', 1),
+            'audio_sha256': run['evidence']['preview_files']['music.wav']}
+
+
 @pytest.fixture(autouse=True)
 def owned(tmp_path,monkeypatch):
     monkeypatch.setattr(c,'OUTPUT_ROOT',tmp_path)
@@ -36,7 +44,7 @@ def test_real_approved_delivery_triggers_registered_synthetic_deletion(tmp_path,
     for name in ('cache/model.gguf','tmp/lyrics.txt','tmp/motif.json','cache/retained.wav','inputs/original.mid'):
         file = path/name;file.parent.mkdir(exist_ok=True);file.write_bytes(LABEL.encode())
         protected[file] = hashlib.sha256(file.read_bytes()).hexdigest()
-    delivered = c.approve_run(path,APPROVAL)
+    delivered = c.approve_run(path,approval_for(path))
     assert delivered['state'] == 'CLEANED'
     assert not (path/'tmp/fixture.tmp').exists()
     assert delivered['evidence']['cleanup_result']['removed'] == ['tmp/fixture.tmp']
@@ -90,7 +98,7 @@ def test_cleanup_failure_preserves_delivery_and_recovery_is_truthful(tmp_path,mo
         if case == 'unlink':scoped.setattr(cleanup.os,'unlink',unlink)
         elif case == 'quarantine':scoped.setattr(cleanup,'_publish_exclusive',publish)
         else:scoped.setattr(cleanup,'_persist_journal',persist)
-        result = c.approve_run(path,APPROVAL)
+        result = c.approve_run(path,approval_for(path))
     assert result['state'] == 'DELIVERED'
     assert result['evidence']['cleanup_status'] == 'INCOMPLETE'
     final = Path(result['evidence']['final_package'])
@@ -119,7 +127,7 @@ def test_registered_inode_and_link_races_refused(tmp_path,monkeypatch):
     run = pending(tmp_path,monkeypatch);path = Path(run['_path'])
     cleanup.create_disposable(path,'tmp/owned.tmp',b'owned',producer=LABEL)
     os.link(path/'tmp/owned.tmp',path/'tmp/hardlink')
-    delivered = c.approve_run(path,APPROVAL)
+    delivered = c.approve_run(path,approval_for(path))
     assert delivered['state'] == 'DELIVERED'
     assert (path/'tmp/owned.tmp').exists()
     assert delivered['evidence']['cleanup_status'] == 'INCOMPLETE'
@@ -135,7 +143,7 @@ def test_state_commit_failure_after_deletion_is_explicit_and_resumable(tmp_path,
         return original(run,expected,next_state,evidence)
     with monkeypatch.context() as scoped:
         scoped.setattr(contracts,'transition',transition)
-        result=c.approve_run(path,APPROVAL)
+        result=c.approve_run(path,approval_for(path))
     assert result['state']=='DELIVERED' and result['evidence']['cleanup_status']=='INCOMPLETE'
     assert not (path/'tmp/owned.tmp').exists()
     again=c.resume(path)
@@ -153,7 +161,7 @@ def test_manifest_publication_interruption_adopts_only_exact_owned_manifest(tmp_
         return result
     with monkeypatch.context() as scoped:
         scoped.setattr(cleanup,'publish_record',interrupted)
-        with pytest.raises(KeyboardInterrupt):c.approve_run(path,APPROVAL)
+        with pytest.raises(KeyboardInterrupt):c.approve_run(path,approval_for(path))
     assert load_run(path)['state']=='DELIVERED' and (path/'tmp/owned.tmp').exists()
     recovered=c.resume(path)
     assert recovered['state']=='CLEANED'
@@ -183,7 +191,7 @@ def test_f1_approval_returns_confirmed_newer_completed_state_without_retries(tmp
     monkeypatch.setattr(c,'render_choices',forbidden)
     monkeypatch.setattr(c,'request_choice',forbidden)
     monkeypatch.setattr(specialist_workflow,'invoke',forbidden)
-    result=c.approve_run(path,APPROVAL)
+    result=c.approve_run(path,approval_for(path))
     assert result['state']=='CLEANED' and result['evidence']['cleanup_status']=='COMPLETE'
     assert ((path/'state.json').read_bytes(),(path/'state.json').stat().st_mtime_ns)==commits[0]
     assert len(exports)==1 and len(applications)==1 and len(commits)==1

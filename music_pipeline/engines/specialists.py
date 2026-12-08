@@ -114,7 +114,7 @@ def _packet_sources(packet: dict[str, Any]) -> list[dict[str, str]]:
             if len(raw) > 65536:
                 raise ValueError('Knowledge card exceeds byte bound')
             data = json.loads(raw)
-            if any(data.get(key) != value for key, value in reference.items()):
+            if _canonical(reference) != _canonical(knowledge.project_card(data,study=group=='studies')):
                 raise ValueError('Knowledge bytes changed during prompt construction')
             receipts.append({'path': path, 'sha256': hashlib.sha256(raw).hexdigest()})
     return receipts

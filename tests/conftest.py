@@ -11,9 +11,11 @@ ROOT = Path(__file__).parent.absolute()
 SCRATCH = Path('/Users/jestin/.hermes/profiles/tessa/cache/scratch')
 
 
-def _owned_fixture(value):
+def _owned_fixture(value, basetemp=None):
     path = Path(value).absolute()
-    return (path.is_relative_to(ROOT) and path != ROOT) or path.is_relative_to(SCRATCH)
+    if (path.is_relative_to(ROOT) and path != ROOT) or path.is_relative_to(SCRATCH):
+        return True
+    return basetemp is not None and path.is_relative_to(Path(basetemp).absolute())
 
 
 def pytest_addoption(parser):
@@ -33,20 +35,21 @@ def pytest_configure(config):
 
 
 @pytest.fixture(autouse=True)
-def task3_side_effect_barriers(monkeypatch,request):
+def task3_side_effect_barriers(monkeypatch,request,tmp_path_factory):
     if request.config.getoption('music_test_lane')!='synthetic':return
+    basetemp = tmp_path_factory.getbasetemp()
     from music_pipeline import coordinator, delivery
 
     approve = coordinator.approve_run
     export = delivery.export_piece
 
     def guarded_approve(path, approval):
-        if not _owned_fixture(path):
+        if not _owned_fixture(path, basetemp):
             raise PermissionError('TASK3_GUARD: real take approval forbidden')
         return approve(path, approval)
 
     def guarded_export(source, destination, *args, **kwargs):
-        if not _owned_fixture(source) or not _owned_fixture(destination):
+        if not _owned_fixture(source, basetemp) or not _owned_fixture(destination, basetemp):
             raise PermissionError('TASK3_GUARD: export requires owned synthetic fixture')
         return export(source, destination, *args, **kwargs)
 

@@ -50,17 +50,12 @@ def validate_tree(value, *, depth=0, counter=None):
 
 
 def decode(raw):
-    def pairs(rows):
-        result={}
-        for k,v in rows:
-            if k in result:raise ValueError('Duplicate source data key')
-            result[k]=v
-        return result
+    from .owned_records import strict_json
     try:
-        value=json.loads(raw.decode('utf-8'),object_pairs_hook=pairs)
+        value = strict_json(raw)
         validate_tree(value)
         return value
-    except (UnicodeError,RecursionError,OverflowError) as exc:
+    except (UnicodeError, RecursionError, OverflowError) as exc:
         raise ValueError('Invalid bounded UTF8 source JSON') from exc
 
 

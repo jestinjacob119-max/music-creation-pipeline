@@ -5,7 +5,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from music_pipeline.coordinator import new_run
-Q=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778')
+Q=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778')
 brief=json.loads((Q/'four-minute-sung-brief.json').read_text())
 lyrics=(Q/'four-minute-lyrics.txt').read_text()
 result=new_run(brief,Q/'sung-runs',lyrics=lyrics)

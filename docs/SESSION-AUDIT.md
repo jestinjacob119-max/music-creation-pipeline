@@ -34,6 +34,6 @@ Historical process failures do not establish present unfixed run-state defects. 
 
 ## Static and musical limits
 
-Touched adapter/tests pass the exercised Ruff F checks. The wider baseline has pre-existing unused-import/unused-variable/style findings; this audit does not claim a globally clean lint or full type-check report. Exact release test counts, skipped native-singing gate, post-test digest, ordinary CLI evidence and rollback readback belong to the final external verification receipt, not predicted numbers in this document.
+The current released-source inventory passes `./Quality.command` (Ruff F checks and `mypy` across all released Python files); this audit does not claim a globally clean optional-rule lint or full strict type-check report across JSON boundaries. Exact release test counts, skipped native-singing gate, post-test digest, ordinary CLI evidence and rollback readback belong to the final external verification receipt, not predicted numbers in this document.
 
 No paid call, public upload, voice cloning, model-weight download, new singing generation, fake listener judgment or repair-budget reset is part of this audit.

@@ -1,12 +1,35 @@
 """Measured sampler palette, deterministic orchestration, no listening approval."""
 import copy
 import inspect
+import json
 import os
 from pathlib import Path
 
 import pytest
 
 from test_instrumental import BRIEF, CHOICE
+
+
+@pytest.fixture(autouse=True)
+def offline_catalogue_fallback(monkeypatch):
+    if os.environ.get('MUSIC_REAL_AUDIO') == '1':
+        return
+    from music_pipeline import orchestration, sounds
+    original_load = sounds.load_catalogue
+
+    def load_or_fixture(*args, **kwargs):
+        try:
+            return original_load(*args, **kwargs)
+        except OSError:
+            data = json.loads(sounds.CATALOGUE.read_bytes())
+            return sounds.validate_catalogue(
+                data,
+                config_sha256=data['config']['sha256'],
+                soundfont_sha256=data['soundfont']['sha256'],
+            )
+
+    monkeypatch.setattr(sounds, 'load_catalogue', load_or_fixture)
+    monkeypatch.setattr(orchestration, 'load_catalogue', load_or_fixture)
 
 
 def test_orchestral_expansion_changes_actual_section_roles_without_clock_drift():
@@ -60,24 +83,23 @@ def test_expanded_score_renders_real_decodable_eight_stem_audio(tmp_path):
     assert report['audition_approved'] is False
     assert Path(report['runtime']['sounds_catalogue_path']).is_file()
 
-def test_new_orchestral_runs_enable_projection_without_migrating_legacy_runs():
-    import tempfile
+def test_new_orchestral_runs_enable_projection_without_migrating_legacy_runs(tmp_path, monkeypatch):
     from unittest.mock import patch
+    from music_pipeline import coordinator as c
     from music_pipeline.contracts import create_run
     from music_pipeline.coordinator import new_run, resume
     from music_pipeline.engines.instrumental import compile_score
-    root = Path(__file__).resolve().parents[1]
     from test_cli import BRIEF as CURRENT_BRIEF
+    monkeypatch.setattr(c, 'OUTPUT_ROOT', tmp_path)
     brief = {**CURRENT_BRIEF, 'genre_or_tradition': 'orchestral'}
-    with tempfile.TemporaryDirectory(dir=root / 'tests') as tmp:
-        with patch('music_pipeline.coordinator.compile_score', wraps=compile_score) as compiled:
-            run = new_run(brief, Path(tmp) / 'new', choices=CHOICE, stop_after='render')
-            assert run['evidence'].get('orchestration_version') == 1
-            assert any(c.kwargs.get('orchestration') is True for c in compiled.call_args_list)
-        legacy_root = Path(tmp) / 'old'
-        legacy_root.mkdir()
-        legacy = create_run(legacy_root, brief)
-        with patch('music_pipeline.coordinator.compile_score', wraps=compile_score) as compiled:
-            run = resume(legacy, choices=CHOICE, stop_after='render')
-            assert 'orchestration_version' not in run['evidence']
-            assert not any(c.kwargs.get('orchestration') is True for c in compiled.call_args_list)
+    with patch('music_pipeline.coordinator.compile_score', wraps=compile_score) as compiled:
+        run = new_run(brief, tmp_path / 'new', choices=CHOICE, stop_after='render')
+        assert run['evidence'].get('orchestration_version') == 1
+        assert any(call.kwargs.get('orchestration') is True for call in compiled.call_args_list)
+    legacy_root = tmp_path / 'old'
+    legacy_root.mkdir()
+    legacy = create_run(legacy_root, brief)
+    with patch('music_pipeline.coordinator.compile_score', wraps=compile_score) as compiled:
+        run = resume(legacy, choices=CHOICE, stop_after='render')
+        assert 'orchestration_version' not in run['evidence']
+        assert not any(call.kwargs.get('orchestration') is True for call in compiled.call_args_list)

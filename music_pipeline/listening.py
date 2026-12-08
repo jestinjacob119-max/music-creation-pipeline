@@ -87,8 +87,9 @@ def require_lyric_review(run,*,allow_delivered=False):
 
 def _verified_packet(path,*,allow_delivered=False):
     from .state import load_run
-    from .coordinator import _verify_preview, _load_receipt, verify_render
+    from .coordinator import _verify_preview, _load_receipt, verify_render, _validate_runtime
     run = load_run(path)
+    _validate_runtime(run)
     if run['evidence'].get('specialist_workflow_version')==1:
         from .specialist_workflow import validate_existing
         validate_existing(run)
@@ -111,7 +112,9 @@ def _verified_packet(path,*,allow_delivered=False):
         packet_run['evidence']['preview_files'] = expected
     _verify_preview(path,expected,take_index=run['evidence'].get('take_index',1))
     receipt = _load_receipt(path, run)
-    verify_render(receipt, run['brief'], path)
+    verified_audio = verify_render(receipt, run['brief'], path)
+    if expected.get('music.wav') != verified_audio['sha256']:
+        raise ValueError('Listening preview audio differs from the verified engine take')
     packet = _packet(packet_run,receipt)
     packet['integrity_basis'] = ('CURRENT_RUN_PACKAGE_HASHES' if 'preview_files' in run['evidence']
                                  else 'RETAINED_QUALIFICATION_MANIFEST')
@@ -121,7 +124,7 @@ def _verified_packet(path,*,allow_delivered=False):
 def prepare_review(run_path, output):
     """Publish one exclusive run-bound review packet without altering music."""
     from .coordinator import _owned, _mkdir, _lease
-    from .delivery import (_open_directory, _write_at, _publish_exclusive,
+    from .delivery import (_open_directory, _write_at, _publish_exclusive_dir,
                            _DIRECTORY_FLAGS, _assert_bindings)
     path, target = _owned(run_path), _owned(output)
     with _lease(path):
@@ -149,7 +152,7 @@ def prepare_review(run_path, output):
                 files.append(filename);_write_at(directory,filename,payload)
             os.fsync(directory)
             _assert_bindings(target.parent,parent,parent,(target.name,))
-            _publish_exclusive(parent,name,parent,target.name)
+            _publish_exclusive_dir(parent,name,parent,target.name)
             published=True;os.fsync(parent)
         finally:
             if directory is not None:
@@ -199,9 +202,10 @@ def _packet(run, receipt):
         text = re.sub(r'\[[^\]]*\]', '', line).strip()
         if text:
             lines.append({'line_id': len(lines)+1, 'expected': text, 'status': 'UNREVIEWED'})
+    from .coordinator import _preview_name
     return {'schema_version': 1, 'run': run['_path'],
             'take_index': evidence.get('take_index', 1),
-            'audio_path': str(Path(evidence['preview'])/'music.wav'),
+            'audio_path': str(Path(run['_path'])/_preview_name(evidence.get('take_index', 1))/'music.wav'),
             'audio_sha256': evidence['preview_files']['music.wav'],
             'lyrics': lyrics, 'lyrics_sha256': hashlib.sha256(lyrics.encode('utf-8')).hexdigest(),
             'requested_vocal_type': run['brief'].get('vocal_type'),

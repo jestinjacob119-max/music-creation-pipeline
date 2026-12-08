@@ -14,7 +14,7 @@ import test_cleanup
 from test_cli import BRIEF, CHOICE
 from test_local_model_reliability import local_http_fixture
 from test_specialist_integration import replies, synthetic_engine
-from test_task3_cleanup import APPROVAL, LABEL
+from test_task3_cleanup import approval_for, LABEL
 from test_task3_learning import feedback
 
 
@@ -136,7 +136,7 @@ def test_actual_specialist_delivery_cleanup_and_revision_preserve_snapshot(tmp_p
         second=c.resume(path)
         assert second['evidence']['choice']['rhythm_id']==CHOICE['rhythm_id']
         assert second['evidence']['choice_origin']['preference_application']=='disabled_explicit_revision'
-        final=c.approve_run(path,APPROVAL)
+        final=c.approve_run(path,approval_for(path))
         assert final['state']=='CLEANED' and len(sent)==11
         provenance=json.loads((Path(final['evidence']['final_package'])/'production.json').read_text())['provenance']
         assert provenance['specialist_evidence']==c._specialist_provenance(final)['specialist_evidence']
@@ -148,7 +148,7 @@ def test_legacy_delivery_never_automatically_creates_cleanup(tmp_path,monkeypatc
     from music_pipeline.contracts import create_run
     synthetic_engine(monkeypatch);root=tmp_path/'legacy';root.mkdir()
     pending=c.resume(create_run(root,BRIEF),choices=CHOICE)
-    delivered=c.approve_run(pending['_path'],APPROVAL)
+    delivered=c.approve_run(pending['_path'],approval_for(pending['_path']))
     assert delivered['state']=='DELIVERED'
     assert not (Path(delivered['_path'])/'cleanup-manifest.json').exists()
     assert c.resume(delivered['_path'])['state']=='DELIVERED'
@@ -159,7 +159,7 @@ def test_cleaned_resume_rechecks_proofs_without_inference(tmp_path,monkeypatch,m
     synthetic_engine(monkeypatch)
     run=c.new_run(BRIEF,tmp_path/'runs',choices=CHOICE)
     cleanup.create_disposable(run['_path'],'tmp/synthetic.tmp',b'explicit disposable',producer=LABEL)
-    run=c.approve_run(run['_path'],APPROVAL);assert run['state']=='CLEANED'
+    run=c.approve_run(run['_path'],approval_for(run['_path']));assert run['state']=='CLEANED'
     path=Path(run['_path'])
     if mutation=='journal-missing':(path/'cleanup-journal.json').unlink()
     elif mutation=='journal-status':

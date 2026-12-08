@@ -177,7 +177,7 @@ class ParentDeliverySafetyTests(unittest.TestCase):
                 with self.subTest(tags=tags):
                     dst = base/f'target-{index}'
                     with self.assertRaises(ValueError):
-                        delivery.export_piece(src, dst, DESCRIPTION, tags, {})
+                        delivery.export_piece(src, dst, DESCRIPTION, tags, {}, output_root=base)
                     self.assertFalse(dst.exists())
 
     def test_intermediate_symlink_swap_after_validation_cannot_escape(self):
@@ -214,7 +214,7 @@ class ParentDeliverySafetyTests(unittest.TestCase):
                 return original(*args)
             with mock.patch.object(delivery, '_publish_exclusive', create_other_target):
                 with self.assertRaises(FileExistsError):
-                    delivery.export_piece(src, dst, DESCRIPTION, ['instrumental'], {})
+                    delivery.export_piece(src, dst, DESCRIPTION, ['instrumental'], {}, output_root=base)
             self.assertEqual(dst.stat().st_ino, observed[0])
             self.assertEqual(list(dst.iterdir()), [])
             self.assertEqual(list(base.glob('.music-delivery-*')), [])
@@ -245,7 +245,7 @@ class ParentDeliverySafetyTests(unittest.TestCase):
             make_wav(src)
             provenance = {'source_commit': 'exact-fixture-revision', 'rights_status': 'RESEARCH_ONLY',
                           'audition_status': 'PENDING', 'lyrics': 'original test fixture'}
-            delivery.export_piece(src, dst, DESCRIPTION, ['instrumental'], provenance)
+            delivery.export_piece(src, dst, DESCRIPTION, ['instrumental'], provenance, output_root=base)
             receipt = json.loads((dst/'production.json').read_text())
             self.assertEqual(receipt['provenance'], provenance)
             self.assertEqual(receipt['tag_validation_status'], 'UNVERIFIED')
@@ -260,7 +260,7 @@ class ParentDeliverySafetyTests(unittest.TestCase):
             # Header still advertises 32,000 payload bytes; 20,000 remains.
             src.write_bytes(raw[:20044])
             with self.assertRaisesRegex(ValueError, 'truncated'):
-                delivery.export_piece(src, dst, DESCRIPTION, ['instrumental'], {})
+                delivery.export_piece(src, dst, DESCRIPTION, ['instrumental'], {}, output_root=base)
             self.assertFalse(dst.exists())
 
 

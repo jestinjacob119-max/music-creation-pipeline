@@ -13,7 +13,9 @@ class ApprovalTests(unittest.TestCase):
             run=coordinator.new_run(BRIEF,Path(tmp)/'runs',choices=CHOICE)
             preview=Path(run['evidence']['preview']);before=(preview/'music.wav').read_bytes()
             approval={'audition_approved':True,'approval_source':'model','approved_by':'not a listener',
-                      'brief_adherence_pass':True,'rights_status':'RESEARCH_ALLOWED'}
+                      'brief_adherence_pass':True,'rights_status':'RESEARCH_ALLOWED',
+                      'run':run['_path'],'take_index':run['evidence'].get('take_index',1),
+                      'audio_sha256':run['evidence']['preview_files']['music.wav']}
             with self.assertRaises(ValueError):coordinator.approve_run(run['_path'],approval)
             self.assertEqual(list(Path(run['_path']).glob('delivery-*')),[])
             # A synthetic operator event verifies mechanics only, never real listening approval.

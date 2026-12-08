@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 import pytest
 
 from music_pipeline import coordinator as c, specialist_workflow as wf
+_ORIGINAL_APPROVE_RUN = c.approve_run
 from music_pipeline.engines import instrumental, singing
 from music_pipeline.listening import prepare_review
 from music_pipeline.state import load_run, save_run
@@ -20,6 +21,8 @@ from test_plan_stage import PLAN
 from test_specialist_integration import controls, notes, replies, synthetic_engine
 
 
+_GLOBAL_PORTS: set[int] = set()
+
 def forbidden(*args, **kwargs):
     raise AssertionError('FIX1_GUARD: undeclared engine/network/approval/export boundary')
 
@@ -27,21 +30,22 @@ def forbidden(*args, **kwargs):
 @pytest.fixture(autouse=True)
 def isolated(tmp_path, monkeypatch):
     """Before every test, refuse native seams and all undeclared publication/calls."""
-    for name, value in {'TMPDIR': '/Users/jestin/.hermes/profiles/tessa/cache/scratch',
-                        'PYTHONPATH': '/Users/jestin/Desktop/OutPut/Music-Work/Tests/task2-parent-guard-e584f1',
-                        'MUSIC_REAL_AUDIO': '0', 'MUSIC_REAL_MODEL': '0', 'MUSIC_REAL_SINGING': '0',
+    for name, value in {'MUSIC_REAL_AUDIO': '0', 'MUSIC_REAL_MODEL': '0', 'MUSIC_REAL_SINGING': '0',
                         'PYTHONDONTWRITEBYTECODE': '1'}.items():
         assert os.environ.get(name) == value
     monkeypatch.setattr(c, 'OUTPUT_ROOT', tmp_path)
     for module, name in ((c, 'render_choices'), (instrumental, 'render_choices'),
                          (singing, 'render_singing')):
         monkeypatch.setattr(module, name, forbidden)
-    original_export, original_approval = c.export_piece, c.approve_run
+    from music_pipeline import delivery as _delivery_mod
+    original_export = _delivery_mod.export_piece
+    original_approval = _ORIGINAL_APPROVE_RUN
     monkeypatch.setattr(c, 'export_piece', forbidden)
     monkeypatch.setattr(c, 'approve_run', forbidden)
     import http.client
     original_connect = http.client.HTTPConnection.connect
-    ports: set[int] = set()
+    ports: set[int] = _GLOBAL_PORTS
+    _GLOBAL_PORTS.clear()
 
     def connect(connection):
         assert connection.host == '127.0.0.1' and connection.port in ports
@@ -101,7 +105,10 @@ def fixture_approval(path, monkeypatch, isolated):
     monkeypatch.setattr(c, 'approve_run', approve)
     return {'audition_approved': True, 'approval_source': 'human',
             'approved_by': 'SYNTHETIC CONTRACT FIXTURE - NOT A LISTENER',
-            'brief_adherence_pass': True, 'rights_status': 'RESEARCH_ALLOWED'}
+            'brief_adherence_pass': True, 'rights_status': 'RESEARCH_ALLOWED',
+            'run': str(path),
+            'take_index': run['evidence'].get('take_index', 1),
+            'audio_sha256': run['evidence']['preview_files']['music.wav']}
 
 
 def snapshot(path):

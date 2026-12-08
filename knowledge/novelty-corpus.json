@@ -21,7 +21,7 @@
       1.4,
       1.4
     ],
-    "source_path": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/jazz/choice.json",
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/jazz/choice.json",
     "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
     "scope": "Eight-pitch declared model choice, not an audio transcription."
   },
@@ -47,7 +47,7 @@
       1.4,
       1.4
     ],
-    "source_path": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/electronic/choice.json",
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/electronic/choice.json",
     "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
     "scope": "Eight-pitch declared model choice, not an audio transcription."
   },
@@ -73,7 +73,7 @@
       1.4,
       1.4
     ],
-    "source_path": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/folk/choice.json",
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/folk/choice.json",
     "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
     "scope": "Eight-pitch declared model choice, not an audio transcription."
   },
@@ -99,7 +99,7 @@
       1.4,
       1.4
     ],
-    "source_path": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/choice.json",
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/choice.json",
     "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
     "scope": "Eight-pitch declared model choice, not an audio transcription."
   },
@@ -163,7 +163,7 @@
       2.0,
       1.0
     ],
-    "source_path": "/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/knowledge/sources/openscore-string-quartets/beethoven-op18-no1.musicxml",
+    "source_path": "knowledge/sources/openscore-string-quartets/beethoven-op18-no1.musicxml",
     "rights": "OpenScore digital edition CC0; exact retained acquisition/license in adjacent source directory.",
     "scope": "Document-order part 1 voice 1 pitched notes in measures 1\u20138 only; not a performance transcription."
   }

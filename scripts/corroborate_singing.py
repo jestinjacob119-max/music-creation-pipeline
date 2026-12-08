@@ -7,9 +7,9 @@ PROJECT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT))
 from music_pipeline.engines.singing import _helper
 from music_pipeline.delivery import _open_directory
-Q=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778')
+Q=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778')
 long=json.loads((Q/'four-minute-sung-result.json').read_text())
-jobs=[Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Singing-9fcae11427/job'),Path(long['evidence']['engine_receipt']).parent]
+jobs=[Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Singing-9fcae11427/job'),Path(long['evidence']['engine_receipt']).parent]
 rows=[]
 for job in jobs:
     target=job/'engine/derived-analysis'

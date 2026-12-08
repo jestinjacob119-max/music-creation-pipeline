@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -88,6 +87,7 @@ def load_run(path: Path) -> Dict[str, Any]:
 
     import stat
     from .delivery import _open_directory
+    from .owned_records import strict_json
     directory = _open_directory(path.absolute())
     try:
         fd = os.open(RUN_STATE_FILENAME, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
@@ -98,7 +98,7 @@ def load_run(path: Path) -> Dict[str, Any]:
             content = stream.read(1_048_577)
             if len(content) > 1_048_576:
                 raise ValueError('Run state exceeds the one-megabyte limit')
-            raw = json.loads(content)
+            raw = strict_json(content)
     finally:
         os.close(directory)
 
@@ -171,12 +171,18 @@ def evidence_path(path: Path, stage: str) -> Path:
     import re
     if not isinstance(stage, str) or not re.fullmatch(r'[a-z][a-z0-9_-]{0,63}', stage):
         raise ValueError('Evidence stage must be a bounded identifier, never a path')
-    ev_dir = path / "evidence"
-    ev_dir.mkdir(parents=True, exist_ok=True)
     from .delivery import _open_directory
-    fd = _open_directory(ev_dir.absolute())
-    os.close(fd)
-    return ev_dir / f"{stage}.json"
+    run_fd = _open_directory(path.absolute())
+    try:
+        try:
+            os.mkdir("evidence", 0o700, dir_fd=run_fd)
+        except FileExistsError:
+            pass
+        ev_fd = os.open("evidence", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=run_fd)
+        os.close(ev_fd)
+    finally:
+        os.close(run_fd)
+    return path / "evidence" / f"{stage}.json"
 
 
 def write_evidence(path: Path, stage: str, envelope: EvidenceEnvelope) -> None:
@@ -187,66 +193,21 @@ def write_evidence(path: Path, stage: str, envelope: EvidenceEnvelope) -> None:
 
 def read_evidence(path: Path, stage: str) -> EvidenceEnvelope:
     """Read an EvidenceEnvelope from the run's evidence folder."""
+    from .owned_records import read_record, strict_json
     p = evidence_path(path, stage)
-    if not p.exists():
+    try:
+        raw, _ = read_record(p, 1_048_576)
+    except FileNotFoundError:
         return EvidenceEnvelope(stage=stage)
-    with open(p, "r", encoding="utf-8") as f:
-        d = json.load(f)
+    d = strict_json(raw)
+    if not isinstance(d, dict):
+        raise ValueError("Evidence envelope must be a JSON object")
     return EvidenceEnvelope.from_dict(d)
 
 
 # ---------------------------------------------------------------------------
 # State-transition convenience wrappers
 # ---------------------------------------------------------------------------
-
-def next_state(current: RunState, evidence: Dict[str, Any], *, allow_revision: bool = False) -> RunState:
-    """Determine the next valid RunState from the current state given evidence.
-
-    This is a simplified decision helper; the full graph is in contracts._TRANSITION_GRAPH.
-    If allow_revision is True and the current state supports a REVISION exit,
-    REVISION is returned when evidence suggests the current plan needs reworking.
-
-    Raises ValueError if no valid next state can be determined.
-    """
-    # Simple policy: advance along the monotonic pipeline unless evidence
-    # suggests a revision is needed.
-    order = [
-        RunState.NEEDS_BRIEF,
-        RunState.CAPABILITY_CHECK,
-        RunState.RESEARCH,
-        RunState.PLAN,
-        RunState.CANDIDATES,
-        RunState.ARRANGE,
-        RunState.RENDER,
-        RunState.TECHNICAL_REVIEW,
-        RunState.AUDITION_PENDING,
-    ]
-
-    try:
-        idx = order.index(current)
-    except ValueError:
-        raise ValueError(f"current state {current!r} not in known pipeline order")
-
-    # If at AUDITION_PENDING, evidence may push to DELIVERED or REVISION
-    if current == RunState.AUDITION_PENDING:
-        if evidence.get("audition_approved") is True:
-            return RunState.DELIVERED
-        if evidence.get("audition_pending_revision") is True:
-            return RunState.REVISION
-        # Default: stay in AUDITION_PENDING (no transition decision yet)
-        return current
-
-    # If revision is requested and allowed
-    if allow_revision and current == RunState.RENDER:
-        if evidence.get("needs_revision") is True:
-            return RunState.REVISION
-
-    # Advance one step if not at the end
-    if idx + 1 < len(order):
-        return order[idx + 1]
-
-    # At CLEANED or DELIVERED — stay put
-    return current
 
 
 def attempt_transition(

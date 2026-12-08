@@ -59,7 +59,7 @@ def study_facts(observation):
             'Pitch spans by part: '+', '.join(str(p['pitch_span']) for p in observation['parts'])+'.']
 
 
-def verify_study(data, study_id, root):
+def verify_study(data, study_id, root, *, inventory=None):
     from .knowledge import STAGES, load_inventory
     identifier(study_id)
     if type(data) is not dict or data.get('id')!=study_id or type(data.get('schema_version')) is not int or data['schema_version'] not in (1,2):
@@ -68,7 +68,9 @@ def verify_study(data, study_id, root):
             'mechanism','uncertainty','original_exercise','context_exceptions','confidence','trusted_instructions'}
     if set(data)!=fields or data['trusted_instructions'] is not False or data['evidence_kind']!='SCORE_DERIVED_NOT_AUDIO':
         raise ValueError('Invalid study shape/trust boundary')
-    for key, choices in [('stage',STAGES),('styles',set(load_inventory()['styles']))]:
+    if inventory is None:
+        inventory = load_inventory()
+    for key, choices in [('stage',STAGES),('styles',set(inventory['styles']))]:
         values=data[key]
         if type(values) is not list or not values or any(type(v) is not str or v not in choices for v in values) or len(set(values))!=len(values):
             raise ValueError('Invalid registered study applicability')

@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import random
+import shutil
 import subprocess
 import sys
 import uuid
@@ -13,16 +14,29 @@ sys.path.insert(0,str(PROJECT))
 from music_pipeline.engines.local_llm import request_choice
 from music_pipeline.engines.instrumental import render_choices
 from music_pipeline.delivery import export_piece
+from music_pipeline.runtime import get_runtime
 
-ROOT=Path('/Users/jestin/Desktop/OutPut/Music-Work')
 BRIEF={'genre_or_tradition':'orchestral',
        'subject_emotional_journey':'hesitation becoming quiet resolve',
        'duration':26.0,'instrumental_vs_sung':'instrumental','use':'research',
        '_user_locked_tempo':80,'_user_locked_tuning':'12TET','_user_locked_meter':[4,4]}
 
 
+def _ffmpeg_binary() -> str:
+    config_path = get_runtime().renderer_config
+    try:
+        config = json.loads(config_path.read_text())
+        configured = config.get('ffmpeg', {}).get('path')
+        if isinstance(configured, str) and configured:
+            return configured
+    except OSError:
+        pass
+    return shutil.which('ffmpeg') or 'ffmpeg'
+
+
 def main():
-    case=ROOT/'Tests'/('Qwen9B-Paired-'+uuid.uuid4().hex[:10])
+    root=get_runtime().output_root
+    case=root/'Tests'/('Qwen9B-Paired-'+uuid.uuid4().hex[:10])
     case.mkdir(parents=True,exist_ok=False)
     conditions=[False,True]
     random.Random(20261202).shuffle(conditions)
@@ -58,9 +72,9 @@ def main():
         provenance={'condition_label':label,'assisted':assisted,'model_receipt':str(case/('model-'+label)/'model-receipt.json'),
                     'engine_receipt':str(case/('engine-'+label)/'receipt.json'),'tag_vocabulary':tags,
                     'rights_status':'RESEARCH_ONLY; no publication clearance inferred','audition_status':'PENDING'}
-        package=export_piece(Path(audio['wav']),case/label,description,tags,provenance,output_root=ROOT)
+        package=export_piece(Path(audio['wav']),case/label,description,tags,provenance,output_root=root)
         delivered=package/'music.wav'
-        subprocess.run(['/opt/homebrew/Cellar/ffmpeg/9.0.2/bin/ffmpeg','-v','error','-nostdin','-i',str(delivered),'-f','null','-'],check=True,capture_output=True)
+        subprocess.run([_ffmpeg_binary(),'-v','error','-nostdin','-i',str(delivered),'-f','null','-'],check=True,capture_output=True)
         assert hashlib.sha256(delivered.read_bytes()).hexdigest()==audio['audio']['sha256']
         files={file.name:{'bytes':file.stat().st_size,'sha256':hashlib.sha256(file.read_bytes()).hexdigest()} for file in package.iterdir()}
         assert set(files)=={'music.wav','Description.md','Tags.md','production.json'}

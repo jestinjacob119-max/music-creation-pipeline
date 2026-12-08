@@ -9,7 +9,16 @@ from pathlib import Path
 CATALOGUE = Path(__file__).resolve().parents[1] / 'knowledge/sounds/ms-basic.json'
 from .runtime import get_runtime
 
-CONFIG = get_runtime().renderer_config
+
+def __getattr__(name: str) -> Path:
+    if name == 'CONFIG':
+        return get_runtime().renderer_config
+    raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
+
+
+def _default_config() -> Path:
+    override = globals().get('CONFIG')
+    return override if isinstance(override, Path) else get_runtime().renderer_config
 
 
 def _pair(value):
@@ -76,9 +85,11 @@ def validate_catalogue(value, *, config_sha256, soundfont_sha256):
     return copy.deepcopy(value)
 
 
-def load_catalogue(*, config_path=CONFIG):
+def load_catalogue(*, config_path=None):
     """Bind the pinned catalogue to actual local configuration and SoundFont bytes."""
     get_runtime().assert_unchanged()
+    if config_path is None:
+        config_path = _default_config()
     from .versions import _read
     raw = _read(CATALOGUE)
     if len(raw) > 2_000_000:

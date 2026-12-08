@@ -122,6 +122,26 @@ def _preflight_ownership(root,rows):
     encode_record(_delivery_manifest(root,rows,finals),limit=MAX_METADATA_BYTES)
 
 
+def _registration(run):
+    pending=run['evidence'].get('disposable_registration')
+    if pending is None:return None
+    root=Path(run['_path'])
+    if (type(pending) is not dict or set(pending)!={'schema_version','record_path','stage_path','row','staged'} or
+            pending['schema_version']!=1 or type(pending['staged']) is not bool or
+            type(pending['record_path']) is not str or type(pending['stage_path']) is not str):
+        raise ValueError('Malformed disposable registration reservation')
+    receipt=Path(pending['record_path'])
+    if receipt.parent!=root/'evidence' or not re.fullmatch(r'disposable-[0-9a-f]{32}\.json',receipt.name):
+        raise ValueError('Disposable registration owner differs')
+    token=receipt.stem.removeprefix('disposable-')
+    if pending['stage_path']!=str(root/'evidence'/('.disposable-stage-'+token+'.tmp')):
+        raise ValueError('Disposable registration stage owner differs')
+    _rows([pending['row']],owned=True)
+    if pending['row']['owner']!=str(root) or _blocked(_relative(pending['row']['path'])):
+        raise ValueError('Disposable registration target differs')
+    return pending
+
+
 def create_disposable(run_path, relative, content, *, producer, kind='temporary', references=None):
     """Produce AND register a small run-owned disposable, never adopt a directory scan.
 
@@ -142,22 +162,56 @@ def create_disposable(run_path, relative, content, *, producer, kind='temporary'
         row = {'path':str(relative),'sha256':hashlib.sha256(content).hexdigest(),'kind':kind,
                'disposable':True,'references':[] if references is None else references,
                'owner':str(root),'producer':producer,'bytes':len(content),'inode':0,'device':0}
+        pending=_registration(run)
+        fields=set(row)-{'inode','device'}
+        if pending is None:
+            for prior,ref in zip(rows,run['evidence'].get('cleanup_inventory',[])):
+                if prior['path']==str(relative):
+                    if any(prior[k]!=row[k] for k in fields):raise ValueError('Registered disposable request changed')
+                    _check_target(root/relative,prior)
+                    return {**prior,'record_path':ref['path'],'record_sha256':ref['sha256']}
         _rows([*rows,row],owned=True)  # Validate every field and aggregate BEFORE publication.
         _preflight_ownership(root,[*rows,{**row,'inode':MAX_FILE_ID,'device':MAX_FILE_ID}])
         target = root/relative; _mkdir(target.parent)
-        fd = _open_directory(target.parent)
-        try:
-            _write_at(fd,relative.name,content); os.fsync(fd)
-        finally:
-            os.close(fd)
-        raw, st = read_record(target,MAX_TARGET_BYTES)
-        if raw != content:
-            raise ValueError('Disposable changed during creation')
-        row.update(inode=st.st_ino,device=st.st_dev)
-        _rows([row],owned=True)
-        receipt = root/'evidence'/('disposable-'+uuid.uuid4().hex+'.json')
-        checksum = publish_record(receipt,row,limit=MAX_OWNERSHIP_BYTES)
+        if pending is None:
+            if target.exists() or target.is_symlink():raise FileExistsError('Unregistered disposable target already exists')
+            token=uuid.uuid4().hex
+            pending={'schema_version':1,'row':row,'staged':False,
+                     'record_path':str(root/'evidence'/('disposable-'+token+'.json')),
+                     'stage_path':str(root/'evidence'/('.disposable-stage-'+token+'.tmp'))}
+            run['evidence']['disposable_registration']=pending;save_run(run)
+            pending=run['evidence']['disposable_registration']
+        elif any(pending['row'][k]!=row[k] for k in fields):
+            raise ValueError('Pending disposable registration request changed')
+        row=pending['row'];stage=Path(pending['stage_path']);receipt=Path(pending['record_path'])
+        if not pending['staged']:
+            try:raw,st=read_record(stage,MAX_TARGET_BYTES)
+            except FileNotFoundError:
+                fd=_open_directory(stage.parent)
+                try:_write_at(fd,stage.name,content);os.fsync(fd)
+                finally:os.close(fd)
+                raw,st=read_record(stage,MAX_TARGET_BYTES)
+            if raw!=content:raise ValueError('Reserved disposable stage changed')
+            row.update(inode=st.st_ino,device=st.st_dev)
+            pending['staged']=True;save_run(run)  # Record the original inode BEFORE publication.
+        if target.exists() or target.is_symlink():
+            _check_target(target,row)
+            if stage.exists() or stage.is_symlink():raise ValueError('Duplicate staged/published disposable')
+        else:
+            _check_target(stage,row)
+            source=_open_directory(stage.parent);destination=_open_directory(target.parent)
+            try:
+                _publish_exclusive(source,stage.name,destination,target.name)
+                os.fsync(source);os.fsync(destination)
+            finally:os.close(source);os.close(destination)
+        _check_target(target,row)
+        try:checksum=publish_record(receipt,row,limit=MAX_OWNERSHIP_BYTES)
+        except FileExistsError:
+            raw,_=read_record(receipt,MAX_OWNERSHIP_BYTES)
+            if raw!=encode_record(row,limit=MAX_OWNERSHIP_BYTES):raise ValueError('Reserved disposable receipt changed') from None
+            checksum=hashlib.sha256(raw).hexdigest()
         run['evidence'].setdefault('cleanup_inventory',[]).append({'path':str(receipt),'sha256':checksum})
+        run['evidence'].pop('disposable_registration')
         save_run(run)
         return {**row,'record_path':str(receipt),'record_sha256':checksum}
 
@@ -182,6 +236,14 @@ def ownership_inventory(run):
             raise ValueError('Disposable owner differs from run')
         rows.append(row)
     _rows(rows,owned=True)
+    pending=_registration(run)
+    if pending is not None:
+        target=Path(pending['record_path'])
+        if target.exists() or target.is_symlink():
+            raw,_=read_record(target,MAX_OWNERSHIP_BYTES)
+            if str(target) in seen or raw!=encode_record(pending['row'],limit=MAX_OWNERSHIP_BYTES):
+                raise ValueError('Pending disposable registration receipt differs')
+            seen.add(str(target))
     actual: set[str]=set()
     directory=_open_directory(root/'evidence')
     try:
@@ -297,7 +359,7 @@ def _load_journal(root):
     for index,(target,row) in enumerate(zip(targets,value['plan']['eligible'])):
         if (type(target) is not dict or set(target)!={'path','name','disposition'} or target['path']!=row['path'] or
                 target['name']!='item-'+str(index) or type(target['disposition']) is not str or
-                target['disposition'] not in {'pending','quarantined','unlinking','removed'}):
+                target['disposition'] not in {'pending','quarantined','restoring','unlinking','removed'}):
             raise ValueError('Malformed cleanup target disposition')
     return value
 
@@ -409,6 +471,16 @@ def apply_cleanup(plan, *, dry_run=True):
         for row,target in zip(plan['eligible'],journal['targets']):
             original=root/_relative(row['path']); quarantined=root/journal['quarantine']/target['name']
             disposition=target['disposition']
+            if disposition=='restoring':
+                try:_check_target(quarantined,row)
+                except FileNotFoundError:
+                    _check_target(original,row);target['disposition']='pending'
+                else:
+                    if original.exists() or original.is_symlink():
+                        raise ValueError('Duplicate original/quarantine target during restore')
+                    target['disposition']='quarantined'
+                _persist_journal(root,journal)
+                disposition=target['disposition']
             if disposition=='unlinking':raise ValueError('Uncertain unlink disposition; explicit operator recovery required')
             if disposition=='removed':
                 if original.exists() or original.is_symlink() or quarantined.exists() or quarantined.is_symlink():
@@ -478,10 +550,12 @@ def apply_cleanup(plan, *, dry_run=True):
                     except FileNotFoundError:continue
                     original=root/_relative(row['path']);parent=_open_directory(original.parent)
                     try:
+                        target['disposition']='restoring';_persist_journal(root,durable)
                         _publish_exclusive(qfd,target['name'],parent,original.name)
                         os.fsync(parent);os.fsync(qfd)
                     finally:os.close(parent)
                     target['disposition']='pending'
+                    _persist_journal(root,durable)
                 durable['status']='INCOMPLETE';_persist_journal(root,durable)
             raise
         finally:
@@ -536,13 +610,29 @@ def _confirmed_cleaned(root,run):
             any(t['disposition']!='removed' for t in journal['targets']) or
             run['evidence'].get('cleanup_status')!='COMPLETE' or 'cleanup_result' not in run['evidence']):
         raise ValueError('Completed cleanup journal/state evidence missing or contradictory')
+    _verify_completion(root,plan,run['evidence']['cleanup_result'])
+    return run
+
+
+def _verify_completion(root,plan,result):
+    """Recheck the final lease handoff and its complete outcome partition."""
+    journal=_load_journal(root)
+    if (journal is None or journal['plan']!=plan or journal['status']!='COMPLETE' or
+            any(t['disposition']!='removed' for t in journal['targets'])):
+        raise ValueError('Completed cleanup journal is missing or incomplete')
+    if (type(result) is not dict or set(result)!={'status','removed','already_absent','incomplete','protected'} or
+            result['status']!='REMOVED_MANIFEST_OWNED_DISPOSABLES' or result['incomplete']!=[] or
+            result['protected']!=plan['protected'] or
+            any(type(result[k]) is not list or any(type(p) is not str for p in result[k])
+                for k in ('removed','already_absent'))):
+        raise ValueError('Completed cleanup result is missing or contradictory')
+    paths=result['removed']+result['already_absent']
+    if len(paths)!=len(set(paths)) or set(paths)!={r['path'] for r in plan['eligible']}:
+        raise ValueError('Completed cleanup result differs from journal targets')
     for row,target in zip(plan['eligible'],journal['targets']):
         original=root/_relative(row['path']);quarantined=root/journal['quarantine']/target['name']
         if original.exists() or original.is_symlink() or quarantined.exists() or quarantined.is_symlink():
             raise ValueError('Completed cleanup target reappeared')
-    return run
-
-
 def _finish_delivery(run_path):
     """Release/reacquire protocol; export has already committed, never republish on error."""
     from .coordinator import _owned, _lease, verify_delivered
@@ -571,11 +661,22 @@ def _finish_delivery(run_path):
             run['evidence']['cleanup_manifest_sha256']=checksum
             run['evidence']['cleanup_status']='PENDING';save_run(run)
         plan=cleanup_plan(root)
+        # Prove the largest outcome partition fits before any target is moved/deleted.
+        from copy import deepcopy
+        from .contracts import _encode_run_state
+        projected=deepcopy({k:v for k,v in run.items() if k not in {'_path','_loaded_state','_loaded_revision'}})
+        projected['state']='CLEANED';projected['revision']+=1
+        worst={'status':'REMOVED_MANIFEST_OWNED_DISPOSABLES','removed':[r['path'] for r in plan['eligible']],
+               'already_absent':[],'incomplete':[],'protected':plan['protected']}
+        projected['evidence'].update(cleanup_status='COMPLETE',cleanup_result=worst)
+        if len(_encode_run_state(projected).decode('utf-8'))+128>1048576:
+            raise ValueError('Completed cleanup state exceeds its reader size bound')
     result=apply_cleanup(plan,dry_run=False)
     with _lease(root):
         run=load_run(root);verify_delivered(run)
         if cleanup_plan(root)!=plan:
             raise ValueError('Cleanup proof changed before state commit')
+        _verify_completion(root,plan,result)
         if run['state']=='CLEANED':return run
         return transition(run,RunState.DELIVERED,RunState.CLEANED,
                           {'cleanup_status':'COMPLETE','cleanup_result':result})

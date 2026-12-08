@@ -3,10 +3,10 @@
   "status": "ENUMERATED_WITH_REPRESENTATIVE_RAW_RENDER_PROBES_NOT_LISTENER_QUALIFIED",
   "config": {
     "path": "/Users/jestin/.music-skill/local-config.json",
-    "sha256": "1adbb3d124ffb3c58220b2867d225a9b629f2fdf2356b5475fd36d710f5acde7"
+    "sha256": "dfbff6292cb2de74550ecd08e250eaf8b881573b5976624803358751380dd4d1"
   },
   "soundfont": {
-    "path": "/Users/jestin/Desktop/OutPut/Music-Work/.runtime/MS Basic.sf3",
+    "path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/.runtime/MS Basic.sf3",
     "sha256": "5ea2375e8bd7d8e71def1036978c1621e85b66934169b6a2744b27b9b3c2d99c",
     "version": "MuseScore repository commit 32f0a26e5b70d784a891a3637f32124431abed6f",
     "license": "MIT; retain named sample-author notices",
@@ -99642,7 +99642,7 @@
     "listening_approvals": 0
   },
   "zone_extractor": {
-    "path": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Nine-Fixes-20261203-668e5ede/sound-catalogue-probes/parent-verified/finalize_catalogue.py",
+    "path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Nine-Fixes-20261203-668e5ede/sound-catalogue-probes/parent-verified/finalize_catalogue.py",
     "sha256": "e239651f6a4bc9c2cb61b02f4ccc223206fac5cf256b4bb9dac6abcdf5e14342",
     "implementation_sha256": "532b1c425b3c269b839da2e14db1bd434fd1ffc5e61410c96b2ea106e2a779b1"
   }

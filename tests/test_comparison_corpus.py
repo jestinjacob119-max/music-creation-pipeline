@@ -10,7 +10,11 @@ class ComparisonCorpusTests(unittest.TestCase):
         corpus=json.loads(path.read_bytes())
         self.assertEqual(len(corpus),5)
         self.assertEqual(len({row['id'] for row in corpus}),5)
-        for row in corpus:self.assertTrue(Path(row['source_path']).is_file())
+        for row in corpus:
+            src=Path(row['source_path'])
+            if not src.is_absolute():
+                src=path.parents[1]/src
+            self.assertTrue(src.is_file())
         found=motif_similarity(corpus[0],corpus)
         self.assertEqual(found['status'],'ASSESSED_LIMITED_CORPUS')
         self.assertTrue(found['review_required'])

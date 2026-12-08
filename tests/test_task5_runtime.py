@@ -31,7 +31,7 @@ def config_fixture(tmp_path, monkeypatch):
 def test_exact_legacy_defaults_do_not_require_installed_assets(monkeypatch):
     monkeypatch.delenv('MUSIC_PIPELINE_CONFIG', raising=False)
     selected = r.load_config()
-    assert selected.output_root == Path('/Users/jestin/Desktop/OutPut/Music-Work')
+    assert selected.output_root == Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work')
     assert selected.renderer_config == Path('/Users/jestin/.music-skill/local-config.json')
     assert selected.runtime_python == Path('/opt/anaconda3/bin/python3')
     assert selected.studio_script == Path('/Users/jestin/.hermes/profiles/tessa/skills/music-production/scripts/studio.py')

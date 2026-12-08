@@ -49,7 +49,7 @@ assert coordinator.OUTPUT_ROOT == delivery.DEFAULT_ROOT == cli.OUTPUT_ROOT == r.
 assert instrumental.RUNTIME_PYTHON == r.runtime_python
 assert instrumental.STUDIO == r.studio_script
 assert instrumental.CANONICAL_CONFIG == sounds.CONFIG == r.renderer_config
-assert coordinator.new_run.__defaults__[0] == r.output_root / 'Runs'
+assert coordinator.new_run.__defaults__[0] is None
 print(json.dumps(r.identity()))
 ''')
         self.assertEqual(result.returncode, 0, result.stderr)

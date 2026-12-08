@@ -6,7 +6,7 @@ import math
 import re
 from ..contracts import validate_brief, duration_matches
 
-RUNTIME=Path('/Users/jestin/Desktop/OutPut/Music-Work/.runtime/ace-step')
+RUNTIME=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/.runtime/ace-step')
 PYTHON=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/venv/bin/python')
 PROBE=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/probe_singing.py')
 VALIDATOR=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/validate_singing.py')
@@ -141,8 +141,11 @@ def _helper(python,script,job_fd,overrides,log_name,timeout):
 def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
     """Produce real full-audio singing and blind ASR evidence, never an audition pass."""
     import os
+    import stat
     import time
     from ..delivery import _open_directory
+    from ..owned_records import read_record, strict_json
+    from ..runtime import get_runtime
     request=build_singing_request(brief,lyrics,seed=seed,caption=caption)
     runtime=verify_runtime()
     job=Path(workdir).absolute()
@@ -168,7 +171,8 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
             if (check.st_dev,check.st_ino)!=(identity.st_dev,identity.st_ino):
                 raise ValueError('Singing job directory moved during generation')
         finally:os.close(check_fd)
-        engine=json.loads((job/'engine/result.json').read_text())
+        raw_engine, _ = read_record(job/'engine/result.json', 1_048_576)
+        engine=strict_json(raw_engine)
         if engine.get('engine_success') is not True or len(engine.get('audio',[]))!=1:
             raise ValueError('Singing engine did not produce one successful WAV')
         wav=Path(engine['audio'][0]['path'])
@@ -176,9 +180,10 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
         if '..' in wav.parts or not wav.is_relative_to(job) or wav.is_symlink():
             raise ValueError('Engine output escaped its owned job')
         fd=_open_directory(wav.parent);os.close(fd)
-        runs.append(_helper(Path('/opt/anaconda3/bin/python3'),VALIDATOR,directory,
+        runs.append(_helper(get_runtime().runtime_python,VALIDATOR,directory,
                             {'ATTEMPT':'engine'},'independent-analysis.log',900))
-        independent=json.loads((job/'engine/independent-validation.json').read_text())
+        raw_independent, _ = read_record(job/'engine/independent-validation.json', 1_048_576)
+        independent=strict_json(raw_independent)
         if independent.get('status')!='DECODED_AND_TRANSCRIBED_NOT_AUDITIONED':
             raise ValueError('Blind offline validation did not finish')
         if independent['decode_exit_code']!=0 or independent['finite_samples'] is not True:
@@ -186,7 +191,17 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
         validate_analysis_format(brief, independent)
         if not 0<independent['peak_amplitude']<1 or independent['rms_amplitude']<=0:
             raise ValueError('Singing WAV is silent or clipped')
-        if hashlib.sha256(wav.read_bytes()).hexdigest()!=independent['sha256']:
+        wav_dir=_open_directory(wav.parent)
+        try:
+            wav_fd=os.open(wav.name,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK,dir_fd=wav_dir)
+            with os.fdopen(wav_fd,'rb') as wav_stream:
+                wav_stat=os.fstat(wav_stream.fileno())
+                if not stat.S_ISREG(wav_stat.st_mode):
+                    raise ValueError('Singing WAV must be a regular file')
+                wav_sha256=hashlib.file_digest(wav_stream,'sha256').hexdigest()
+                wav_bytes=wav_stat.st_size
+        finally:os.close(wav_dir)
+        if wav_sha256!=independent['sha256']:
             raise ValueError('Singing WAV changed after independent analysis')
         asr=independent['asr']
         receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'approximate_full_audio_singing',
@@ -194,7 +209,7 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
             'exact_note_alignment':False,'lyric_fidelity':('ASR_MATCH_REQUIRES_LISTENING' if asr['word_edit_distance']==0 else 'ASR_MISMATCH_REQUIRES_REPAIR'),
             'asr':asr,'audio':{'duration':independent['duration_seconds'],'sample_rate':48000,'channels':2,
                 'codec':independent['ffprobe']['streams'][0]['codec_name'],'decoded':True,
-                'sha256':independent['sha256'],'bytes':wav.stat().st_size},
+                'sha256':independent['sha256'],'bytes':wav_bytes},
             'runtime_seconds':time.monotonic()-started,'runtime':runtime,'executions':runs,
             'rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
             'limitations':['ASR is fallible on singing and is not an audition.','Exact melody/syllable timing and true generated stems are unsupported.',
@@ -202,6 +217,9 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
         save('receipt.json',receipt)
         return receipt
     except BaseException as exc:
-        save('failure.json',{'error_type':type(exc).__name__,'message':str(exc),'audition_approved':False})
+        try:
+            save('failure.json',{'error_type':type(exc).__name__,'message':str(exc),'audition_approved':False})
+        except BaseException as save_exc:
+            raise exc from save_exc
         raise
     finally:os.close(directory)

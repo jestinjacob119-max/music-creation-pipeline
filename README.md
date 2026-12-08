@@ -15,7 +15,7 @@ Private research repository for Jestin's existing Mac. The current local softwar
 
 Working checkout:
 
-`/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion`
+`/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Music-Creation-Pipeline/.worktrees/ready-local`
 
 Run these from that directory. `Start.command` uses a verified active snapshot in `Music-Work/Versions` if one has been explicitly activated; otherwise it uses this checkout. No-argument launch prints help and starts no service.
 
@@ -59,7 +59,7 @@ New requests require `schema_version: 2`, separate `subject` and `emotion`, and 
 Use the interactive intake to ask and confirm the settings:
 
 ```sh
-./Start.command brief --output /Users/jestin/Desktop/OutPut/Music-Work/my-brief.json
+./Start.command brief --output /Users/jestin/Desktop/OutPut/Music_Works/Music-Work/my-brief.json
 ```
 
 Its default range is 240–300 seconds. `duration` is a target inside `duration_range`, not an exact cutoff. The instrumental compiler selects whole phrases at the selected tempo within that interval. An impossible range/tempo combination fails rather than stretching audio or padding silence. Natural musical completion still requires listening. Explicit short fixtures may provide a shorter range; they do not qualify long-form vocals.
@@ -103,7 +103,7 @@ A changed take uses `preview-r2`, etc., while preserving the first take and inva
 Prepare a local exact-take lyric packet without generating new music:
 
 ```sh
-./Start.command listening-pack --run /absolute/path/to/run --output /Users/jestin/Desktop/OutPut/Music-Work/my-listening-review
+./Start.command listening-pack --run /absolute/path/to/run --output /Users/jestin/Desktop/OutPut/Music_Works/Music-Work/my-listening-review
 ./Start.command adjudicate --run /absolute/path/to/run --event /absolute/path/to/actual-listening-declaration.json
 ```
 
@@ -133,7 +133,7 @@ Version primitives live in `music_pipeline.versions`: `stage_version`, `verify_v
 
 ## Current English improvement evidence
 
-`docs/ENGLISH-CONTROLS-SPEC.md`, `docs/reviews/english-controls-review.md` and `docs/ENGLISH-VOCAL-FEASIBILITY.md` distinguish implemented software controls from the still-uninstalled controlled vocalist and unresolved listening. Current-run evidence is retained in `/Users/jestin/Desktop/OutPut/Music-Work/Tests/English-Controls-9252172594/`. Historical `docs/final-manifest.json` remains the old qualification inventory and must not be rewritten as the new release manifest.
+`docs/ENGLISH-CONTROLS-SPEC.md`, `docs/reviews/english-controls-review.md` and `docs/ENGLISH-VOCAL-FEASIBILITY.md` distinguish implemented software controls from the still-uninstalled controlled vocalist and unresolved listening. Current-run evidence is retained in `/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/English-Controls-9252172594/`. Historical `docs/final-manifest.json` remains the old qualification inventory and must not be rewritten as the new release manifest.
 
 ## Evidence and operating manual
 
@@ -153,4 +153,4 @@ Source history and the improvement backlog live here. Verified historical final 
 - [Open improvement backlog](docs/ROADMAP.md)
 - [Private research release and music downloads](https://github.com/jestinjacob119-max/music-creation-pipeline/releases/tag/local-v5-20261203)
 
-Publication verification: both final WAVs, the58-file editable companion archive and the asset manifest are uploaded. All four GitHub asset digests match local SHA-256; the small uploaded companions were independently downloaded and checked. This is selected project backup, not all large local files.
+Publication verification: both final WAVs, the 58-file editable companion archive and the asset manifest are uploaded. All four GitHub asset digests match local SHA-256; the small uploaded companions were independently downloaded and checked. This is selected project backup, not all large local files.

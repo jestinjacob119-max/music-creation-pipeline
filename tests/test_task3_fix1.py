@@ -135,11 +135,11 @@ def test_i2_aggregate_manifest_budget_preflight_before_new_creation(tmp_path):
 
 def test_i2_oversize_manifest_never_published_at_delivery(tmp_path,monkeypatch):
     from test_specialist_integration import synthetic_engine
-    from test_task3_cleanup import APPROVAL
+    from test_task3_cleanup import approval_for
     synthetic_engine(monkeypatch)
     run=c.new_run(BRIEF,tmp_path/'runs',choices=CHOICE);root=Path(run['_path'])
     large_inventory(root)
-    result=c.approve_run(root,APPROVAL)
+    result=c.approve_run(root,approval_for(root))
     assert result['state']=='DELIVERED' and result['evidence']['cleanup_status']=='INCOMPLETE'
     assert not (root/'cleanup-manifest.json').exists()
     assert 'cleanup_manifest_sha256' not in result['evidence']
@@ -148,14 +148,14 @@ def test_i2_oversize_manifest_never_published_at_delivery(tmp_path,monkeypatch):
 
 def test_i2_valid_unicode_reference_receipt_is_readable_and_protected(tmp_path,monkeypatch):
     from test_specialist_integration import synthetic_engine
-    from test_task3_cleanup import APPROVAL
+    from test_task3_cleanup import approval_for
     synthetic_engine(monkeypatch)
     run=c.new_run(BRIEF,tmp_path/'runs',choices=CHOICE);root=Path(run['_path'])
     row=cleanup.create_disposable(root,'tmp/referenced.tmp',b'retain referenced synthetic',producer=LABEL,
                                   references=['active synthetic reference தமிழ்'])
     assert cleanup.ownership_inventory(load_run(root))[0]['references']==row['references']
     assert len(Path(row['record_path']).read_bytes())<=32768
-    result=c.approve_run(root,APPROVAL)
+    result=c.approve_run(root,approval_for(root))
     assert result['state']=='CLEANED'
     assert result['evidence']['cleanup_result']['removed']==[]
     assert (root/'tmp/referenced.tmp').read_bytes()==b'retain referenced synthetic'
@@ -216,14 +216,14 @@ def test_i3_synthetic_policy_keeps_environment_and_network_denial():
 
 def delivered_checkpoint(tmp_path,monkeypatch):
     from test_specialist_integration import synthetic_engine
-    from test_task3_cleanup import APPROVAL
+    from test_task3_cleanup import approval_for
     synthetic_engine(monkeypatch)
     run=c.new_run(BRIEF,tmp_path/'runs',choices=CHOICE);root=Path(run['_path'])
     cleanup.create_disposable(root,'tmp/owned.tmp',b'explicit synthetic disposable',producer=LABEL)
     def interrupted(*args,**kwargs):raise KeyboardInterrupt('synthetic interruption after persisted approved delivery')
     with monkeypatch.context() as scoped:
         scoped.setattr(cleanup,'finish_delivery',interrupted)
-        with pytest.raises(KeyboardInterrupt):c.approve_run(root,APPROVAL)
+        with pytest.raises(KeyboardInterrupt):c.approve_run(root,approval_for(root))
     delivered=load_run(root)
     assert delivered['state']=='DELIVERED'
     hashes=c._preview_hashes(Path(delivered['evidence']['final_package']))

@@ -12,11 +12,11 @@ from music_pipeline.engines.instrumental import compile_score
 
 
 def main():
-    root=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests')/('Qualification-'+uuid.uuid4().hex[:10])
+    root=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests')/('Qualification-'+uuid.uuid4().hex[:10])
     root.mkdir(exist_ok=False)
     cases=[('jazz',26,80),('electronic',26,80),('folk',26,80),('instrumental-four-minute',240,120)]
     manifest: dict[str, Any]={'status':'DECISIONS_IN_PROGRESS','root':str(root),'cases':[],
-              'existing_orchestral_example':'/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/A/music.wav',
+              'existing_orchestral_example':'/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qwen9B-Paired-584f227e52/A/music.wav',
               'limitations':['Fixtures demonstrate rendering, not human-certified genre authenticity.']}
     for name,duration,tempo in cases:
         case=root/name;case.mkdir()

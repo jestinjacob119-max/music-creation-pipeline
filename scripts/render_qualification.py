@@ -6,7 +6,7 @@ import sys
 PROJECT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(PROJECT))
 from music_pipeline.coordinator import new_run
-Q=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778')
+Q=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778')
 manifest=json.loads((Q/'qualification.json').read_text())
 results=[]
 for case in manifest['cases']:

@@ -30,7 +30,7 @@ def _read(path):
 def _relative(value):
     if not isinstance(value,str):raise ValueError('Explicit relative component names required')
     path=PurePosixPath(value)
-    if path.is_absolute() or '..' in path.parts or not path.parts or path.parts[0].startswith('.'):
+    if path.is_absolute() or '..' in path.parts or not path.parts or any(p.startswith('.') for p in path.parts):
         raise ValueError('Version component traversal is forbidden')
     return path
 

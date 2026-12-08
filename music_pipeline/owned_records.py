@@ -26,6 +26,12 @@ def strict_json(raw):
         raise ValueError('Malformed bounded JSON') from exc
 
 
+def data_digest(value):
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    ).hexdigest()
+
+
 def identity(st):
     return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_nlink)
 

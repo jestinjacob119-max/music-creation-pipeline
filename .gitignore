@@ -16,6 +16,7 @@ __pycache__/
 *.tmp
 .worktrees/
 .pytest_cache/
+tests/tmp*/
 *.npz
 runs/
 .execution.json

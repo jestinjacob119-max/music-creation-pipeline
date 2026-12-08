@@ -214,12 +214,25 @@ def compile_score(brief, choice, *, plan=None, orchestration=False, controls=Non
 # Trusted operator/runtime configuration, never supplied by model output.
 from pathlib import Path
 from ..runtime import get_runtime
-STUDIO = get_runtime().studio_script
-RUNTIME_PYTHON = get_runtime().runtime_python
-CANONICAL_CONFIG = get_runtime().renderer_config
 
 
-def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan=None, orchestration=False, controls=None):
+def __getattr__(name: str) -> Path:
+    attr = {
+        'STUDIO': 'studio_script',
+        'RUNTIME_PYTHON': 'runtime_python',
+        'CANONICAL_CONFIG': 'renderer_config',
+    }.get(name)
+    if attr is None:
+        raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
+    return getattr(get_runtime(), attr)
+
+
+def _runtime_setting(name: str, attr: str) -> Path:
+    override = globals().get(name)
+    return override if isinstance(override, Path) else getattr(get_runtime(), attr)
+
+
+def render_choices(brief, choice, workdir, *, config_path=None, plan=None, orchestration=False, controls=None):
     """Compile, validate and render in a fresh job, independently decoding its WAV."""
     import hashlib
     import json
@@ -228,6 +241,10 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
     import time
     from ..delivery import _open_directory
     get_runtime().assert_unchanged()
+    studio = _runtime_setting('STUDIO', 'studio_script')
+    runtime_python = _runtime_setting('RUNTIME_PYTHON', 'runtime_python')
+    if config_path is None:
+        config_path = _runtime_setting('CANONICAL_CONFIG', 'renderer_config')
     score = compile_score(brief,choice,plan=plan,orchestration=orchestration,controls=controls)
     workdir = Path(workdir).absolute()
     parent_fd = _open_directory(workdir.parent)
@@ -247,14 +264,14 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
     config_path = Path(config_path).absolute()
     config = json.loads(config_path.read_text())
     commands = [
-        [str(RUNTIME_PYTHON),str(STUDIO),'doctor','--config',str(config_path)],
-        [str(RUNTIME_PYTHON),str(STUDIO),'validate',str(workdir/'score.json')],
-        [str(RUNTIME_PYTHON),str(STUDIO),'render',str(workdir/'score.json'),'--config',str(config_path),'--output',str(workdir/'render')]]
+        [str(runtime_python),str(studio),'doctor','--config',str(config_path)],
+        [str(runtime_python),str(studio),'validate',str(workdir/'score.json')],
+        [str(runtime_python),str(studio),'render',str(workdir/'score.json'),'--config',str(config_path),'--output',str(workdir/'render')]]
     execution = []
     env = dict(os.environ)
     env.pop('PYTHONPATH',None)
     for index,command in enumerate(commands):
-        result = subprocess.run(command,cwd=STUDIO.parent,env=env,capture_output=True,text=True,timeout=900)
+        result = subprocess.run(command,cwd=studio.parent,env=env,capture_output=True,text=True,timeout=900)
         (workdir/f'tool-{index}.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
         execution.append({'command':command,'exit_code':result.returncode})
         if result.returncode:
@@ -276,13 +293,23 @@ def render_choices(brief, choice, workdir, *, config_path=CANONICAL_CONFIG, plan
         raise ValueError('Actual WAV differs from the planned score clock')
     if not duration_matches(brief,seconds) or audio_stream['sample_rate']!='48000' or audio_stream['channels']!=2 or audio_stream['codec_name']!='pcm_s24le':
         raise ValueError('Actual WAV differs from duration or output format contract')
+    import stat
+    wav_dir = _open_directory(wav.parent)
+    try:
+        wav_fd = os.open(wav.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=wav_dir)
+        with os.fdopen(wav_fd, 'rb') as wav_stream:
+            if not stat.S_ISREG(os.fstat(wav_stream.fileno()).st_mode):
+                raise ValueError('Rendered WAV must be a regular file')
+            wav_sha256 = hashlib.file_digest(wav_stream, 'sha256').hexdigest()
+    finally:
+        os.close(wav_dir)
     receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'note_authored','planned_duration_seconds':planned,
              'wav':str(wav),'score':str(workdir/'score.json'),'midi':str(rendered/'composition.mid'),
              'report':str(rendered/'report.json'), 'audition_approved':False,
              'audio':{'duration':seconds,'sample_rate':int(audio_stream['sample_rate']),'channels':audio_stream['channels'],'codec':audio_stream['codec_name'],'decoded':True,
-                      'bytes':wav.stat().st_size,'sha256':hashlib.sha256(wav.read_bytes()).hexdigest()},
+                      'bytes':wav.stat().st_size,'sha256':wav_sha256},
              'runtime_seconds':time.monotonic()-started,'executions':execution,'bounded_plan':plan,'orchestration':orchestration,
-             'runtime':{'python':str(RUNTIME_PYTHON),'studio_sha256':hashlib.sha256(STUDIO.read_bytes()).hexdigest(),
+             'runtime':{'python':str(runtime_python),'studio_sha256':hashlib.sha256(studio.read_bytes()).hexdigest(),
                         'config_path':str(config_path),'config_sha256':hashlib.sha256(config_path.read_bytes()).hexdigest(),
                         'soundfont_sha256':config['soundfont']['sha256']},
              'limitations':['General-MIDI/builtin synth fixture; timbre and genre adherence require listening.','No score-controlled singing.']}

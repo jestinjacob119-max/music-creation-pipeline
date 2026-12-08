@@ -53,8 +53,13 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         raise ValueError('Brief keys must be strings')
     current: Dict[str, Any] = {}
     new_fields = {'subject', 'emotion', 'vocal_type', 'duration_range'}
-    if version == 1 and new_fields.intersection(brief):
-        raise ValueError('Explicit intake fields require schema_version 2; never discard them')
+    if version == 1:
+        if new_fields.intersection(brief):
+            raise ValueError('Explicit intake fields require schema_version 2; never discard them')
+        allowed_v1 = {'schema_version', 'genre_or_tradition', 'subject_emotional_journey',
+                      'duration', 'instrumental_vs_sung', 'lyrics_language', 'use'}
+        if any(key not in allowed_v1 and not key.startswith('_user_locked_') for key in brief):
+            raise ValueError('Unknown brief field')
     if version == 2:
         allowed = new_fields | {'schema_version', 'genre_or_tradition',
             'subject_emotional_journey', 'duration', 'instrumental_vs_sung',
@@ -92,8 +97,9 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     # --- genre_or_tradition: explicit, no default ---
     genre = brief.get("genre_or_tradition")
     _reject_nan_inf_bools(genre, "genre_or_tradition")
-    if not isinstance(genre, str) or not genre.strip():
-        raise ValueError("brief['genre_or_tradition'] must be a non-empty explicit string (no default)")
+    if (not isinstance(genre, str) or not genre.strip()
+            or any(ord(c) < 32 or ord(c) == 127 for c in genre)):
+        raise ValueError("brief['genre_or_tradition'] must be a non-empty explicit string without control characters")
 
     # --- subject_emotional_journey: non-empty string ---
     subject = brief.get("subject_emotional_journey")
@@ -122,7 +128,7 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         if not isinstance(ll, str) or not ll.strip():
             raise ValueError("lyrics_language is required when instrumental_vs_sung == 'sung'")
     else:
-        # When instrumental or mixed, lyrics_language is optional (absent/None is fine)'  
+        # When instrumental, lyrics_language is optional (absent/None is fine).
         ll = None
 
     # --- use: controlled vocabulary ---
@@ -323,33 +329,6 @@ class TransitionError(ValueError):
     """Raised when a state transition is illegal under the graph or revision rules."""
 
 
-def _check_monotonic_revision(run: Dict[str, Any], next_state: RunState) -> None:
-    """Ensure the run's revision counter is monotonically non-decreasing.
-
-    The run dict must contain a "revision" integer key.  If the next state
-    advances forward, revision must increase.  If the next state goes backward
-    (only allowed via REVISION), revision may stay the same or increase but not
-    decrease below the last peak.
-    """
-    last_revision = run.get("revision", 0)
-    if not isinstance(last_revision, int):
-        raise TransitionError(f"run['revision'] must be an integer, got {type(last_revision).__name__}")
-
-    # BLOCKED runs cannot transition anywhere
-    if run.get("state") == RunState.BLOCKED:
-        raise TransitionError("cannot transition from BLOCKED state")
-
-    # If going to REVISION, allow revision to stay or increase, but never decrease
-    if next_state == RunState.REVISION:
-        # revision may stay the same or go up; never down
-        pass  # caller must ensure revision doesn't decrease
-        return
-
-    # All other forward transitions require revision to increase by exactly 1
-    # (or we just ensure it doesn't go down)
-    # We'll validate the caller passes the correct new revision
-
-
 def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunState, evidence: Dict[str, Any]) -> Dict[str, Any]:
     """Public contract: transition a run to next_state, validating the graph,
     expected-state match, and monotonic revision.
@@ -369,7 +348,10 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     """
     if not isinstance(run, dict):
         raise TransitionError("run must be a dict")
-    run = json.loads(json.dumps(run, allow_nan=False))
+    try:
+        run = json.loads(json.dumps(run, allow_nan=False))
+    except (TypeError, ValueError) as error:
+        raise TransitionError("run must contain valid finite JSON data") from error
     if not isinstance(expected_state, RunState) or not isinstance(next_state, RunState):
         raise TransitionError('Expected and next states must be RunState members')
     if type(run.get('revision')) is not int or run['revision'] < 1:
@@ -458,6 +440,13 @@ def transition(run: Dict[str, Any], expected_state: RunState, next_state: RunSta
     return run
 
 
+def _encode_run_state(run):
+    """Match load_run's character bound before replacing any persisted state."""
+    text=json.dumps(run,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+'\n'
+    if len(text)>1048576:raise ValueError('Run state exceeds the one-megabyte character limit')
+    return text.encode('utf-8')
+
+
 def _atomic_persist_run(run_path: Path, run: Dict[str, Any], *, expected_revision: int | None = None, expected_state: str | None = None) -> None:
     """Persist JSON under a no-follow directory lock and optional compare-and-swap.
 
@@ -469,7 +458,8 @@ def _atomic_persist_run(run_path: Path, run: Dict[str, Any], *, expected_revisio
     from .delivery import _open_directory
     run_path = Path(run_path)
     target = run_path if run_path.name.endswith('.json') else run_path / 'state.json'
-    payload = (json.dumps(run, indent=2, sort_keys=True, allow_nan=False) + '\n').encode('utf-8')
+    payload = (_encode_run_state(run) if target.name=='state.json' else
+               (json.dumps(run, indent=2, sort_keys=True, allow_nan=False) + '\n').encode('utf-8'))
     directory = _open_directory(target.parent.absolute())
     lock = None
     temporary = '.run.tmp.' + uuid.uuid4().hex
@@ -482,9 +472,10 @@ def _atomic_persist_run(run_path: Path, run: Dict[str, Any], *, expected_revisio
             lock = os.open('.run.lock', os.O_RDWR | os.O_NOFOLLOW, dir_fd=directory)
         fcntl.flock(lock, fcntl.LOCK_EX)
         if expected_revision is not None:
+            from .owned_records import strict_json
             fd = os.open(target.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory)
             with os.fdopen(fd, 'r', encoding='utf-8') as current_file:
-                current = json.load(current_file)
+                current = strict_json(current_file.read(1_048_577))
             if current.get('revision') != expected_revision or current.get('state') != expected_state:
                 raise TransitionError('Stale state/revision: another writer already committed')
         fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
@@ -520,7 +511,7 @@ def create_run(root: Path, brief: Dict[str, Any]) -> Path:
     """
     import hashlib
     import uuid
-    from .delivery import (_open_directory, _write_at, _publish_exclusive,
+    from .delivery import (_open_directory, _write_at, _publish_exclusive_dir,
                            _DIRECTORY_FLAGS, _assert_bindings)
     root = Path(root).absolute()
     if '..' in root.parts:
@@ -549,7 +540,7 @@ def create_run(root: Path, brief: Dict[str, Any]) -> Path:
             _write_at(stage_fd, filename, payload)
         os.fsync(stage_fd)
         _assert_bindings(root, root_fd, root_fd, (name,))
-        _publish_exclusive(root_fd, stage_name, root_fd, name)
+        _publish_exclusive_dir(root_fd, stage_name, root_fd, name)
         published = True
         os.fsync(root_fd)
     finally:

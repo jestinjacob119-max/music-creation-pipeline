@@ -8,7 +8,7 @@ class RealSingingTests(unittest.TestCase):
     def test_original_verse_and_chorus_reach_an_independently_decoded_wav(self):
         from music_pipeline.engines import singing
         self.assertTrue(callable(getattr(singing,'render_singing',None)), 'A usable singing render adapter is missing')
-        root=Path('/Users/jestin/Desktop/OutPut/Music-Work/Tests')/('Singing-'+uuid.uuid4().hex[:10])
+        root=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests')/('Singing-'+uuid.uuid4().hex[:10])
         root.mkdir()
         brief={'genre_or_tradition':'folk','subject_emotional_journey':'a hesitant departure becomes a shared road',
                'duration':60,'instrumental_vs_sung':'sung','lyrics_language':'English','use':'research'}

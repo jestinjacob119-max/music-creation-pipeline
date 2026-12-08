@@ -100,7 +100,7 @@ def _source_bytes(entry,*,project_root=None):
 
 
 # Validate a card has required fields
-def validate_card(card_data):
+def validate_card(card_data, *, inventory=None):
     """Validate meaningful source receipts, not the presence of field labels."""
     data = card_data.get('data') if isinstance(card_data, dict) else None
     if not isinstance(data, dict):
@@ -123,7 +123,8 @@ def validate_card(card_data):
     if (type(dependencies) is not list or len(dependencies)>64 or
             any(type(row) is not dict or set(row)!={'path','exists'} or type(row['path']) is not str or type(row['exists']) is not bool for row in dependencies)):
         errors.append('bounded declared dependencies')
-    entry = next((row for row in load_inventory()['skills'] if row['name'] == data['id']), None)
+    inv = load_inventory() if inventory is None else inventory
+    entry = next((row for row in inv['skills'] if row['name'] == data['id']), None)
     if entry is None:
         return False, ['unregistered skill']
     source = data['source']
@@ -163,13 +164,15 @@ def validate_card(card_data):
 
 
 # Validate all 37 cards
-def validate_all_cards():
+def validate_all_cards(*, cards=None, inventory=None):
     """Validate all loaded cards have required fields. Returns (passed, failed_list)."""
-    cards = load_cards()
-    inventory = load_inventory()
+    if cards is None:
+        cards = load_cards()
+    if inventory is None:
+        inventory = load_inventory()
     results = []
     for name, card in cards.items():
-        valid, missing = validate_card(card)
+        valid, missing = validate_card(card, inventory=inventory)
         results.append({
             "skill": name,
             "valid": valid,
@@ -251,18 +254,21 @@ STUDIES_DIR = Path(__file__).resolve().parents[1] / 'knowledge' / 'studies'
 STUDY_REGISTRY_FILE = Path(__file__).resolve().parents[1] / 'knowledge' / 'study-registry.json'
 
 
-def retrieve_study(study_id, *, style, stage):
+def retrieve_study(study_id, *, style, stage, inventory=None, cards=None):
     """Retrieve a local primary-source study with pinned material and explicit scope."""
     from .registered_study import verify_study,registry_cards
     from .source_data import decode
     identifier(study_id)
-    if type(style) is not str or style not in load_inventory()['styles'] or type(stage) is not str or stage not in STAGES:
+    if inventory is None:
+        inventory = load_inventory()
+    if type(style) is not str or style not in inventory['styles'] or type(stage) is not str or stage not in STAGES:
         raise ValueError('Unsupported study style/stage')
-    cards=registry_cards(STUDIES_DIR,STUDY_REGISTRY_FILE)
+    if cards is None:
+        cards = registry_cards(STUDIES_DIR, STUDY_REGISTRY_FILE)
     if study_id not in cards:
         return None
     try:
-        data = verify_study(decode(cards[study_id]),study_id,Path(__file__).resolve().parents[1])
+        data = verify_study(decode(cards[study_id]),study_id,Path(__file__).resolve().parents[1],inventory=inventory)
         if style not in data['styles'] or stage not in data['stage']:
             return None
         return data
@@ -276,16 +282,17 @@ STAGES = {'intake', 'research', 'plan', 'motif', 'harmony', 'arrangement',
 
 def build_context(stage, style, *, max_chars=6000, max_bytes=6000, max_cards=4):
     """Compile whole attributed cards into one exact bounded JSON data packet."""
-    if stage not in STAGES or style not in load_inventory()['styles']:
+    inventory = load_inventory()
+    if stage not in STAGES or style not in inventory['styles']:
         raise ValueError('Unsupported tradition or stage; research is required')
     if any(type(n) is not int or not 512 <= n <= 100000 for n in (max_chars, max_bytes)):
         raise ValueError('Packet budgets must be bounded positive integers >=512')
     if type(max_cards) is not int or not 1 <= max_cards <= 8:
         raise ValueError('Expected 1..8 cards')
-    passed, _, failed = validate_all_cards()
+    cards = load_cards()
+    passed, _, failed = validate_all_cards(cards=cards, inventory=inventory)
     if not passed:
         raise ValueError('Incomplete or invalid knowledge: ' + str([row['skill'] for row in failed]))
-    cards = load_cards()
     selected = [row for row in cards.values() if row['data']['stage'] == stage
                 and ('general' in row['data']['styles'] or style in row['data']['styles'])]
     selected.sort(key=lambda row: ('general' in row['data']['styles'], row['data']['id']))
@@ -296,11 +303,12 @@ def build_context(stage, style, *, max_chars=6000, max_bytes=6000, max_cards=4):
     source_ids: list[str] = []
     omitted: list[str] = []
     from .registered_study import registry_cards
-    for study_id in sorted(registry_cards(STUDIES_DIR,STUDY_REGISTRY_FILE)):
-        study = retrieve_study(study_id, style=style, stage=stage)
+    study_cards = registry_cards(STUDIES_DIR, STUDY_REGISTRY_FILE)
+    for study_id in sorted(study_cards):
+        study = retrieve_study(study_id, style=style, stage=stage, inventory=inventory, cards=study_cards)
         if study is None:
             continue
-        summary = {key: study[key] for key in ('id','facts','source','rights','uncertainty','original_exercise','context_exceptions','evidence_kind')}
+        summary = project_card(study, study=True)
         payload['studies'].append(summary)
         text = encode()
         if len(source_ids) >= max_cards or len(text) > max_chars or len(text.encode()) > max_bytes:
@@ -310,8 +318,7 @@ def build_context(stage, style, *, max_chars=6000, max_bytes=6000, max_cards=4):
             source_ids.append(study['id'])
     for row in selected:
         data = row['data']
-        reference = {key:data[key] for key in ('id','facts','source','rights','uncertainty',
-                    'context_exceptions','pipeline_adaptation','original_exercise','confidence')}
+        reference = project_card(data)
         payload['references'].append(reference)
         encoded = encode()
         if len(source_ids) >= max_cards or len(encoded) > max_chars or len(encoded.encode()) > max_bytes:
@@ -323,6 +330,13 @@ def build_context(stage, style, *, max_chars=6000, max_bytes=6000, max_cards=4):
     return {'content':content, 'source_ids':source_ids, 'omitted':omitted,
             'characters':len(content), 'utf8_bytes':len(content.encode()),
             'exact_tokens':None, 'token_note':'Characters/UTF-8 bytes bounded; no exact tokenizer count claimed.'}
+
+
+def project_card(data, *, study=False):
+    """Whole attributed projection; card IDs alone never establish consumption."""
+    keys: tuple[str, ...] = ('id','facts','source','rights','uncertainty','original_exercise','context_exceptions')
+    keys+=('evidence_kind',) if study else ('pipeline_adaptation','confidence')
+    return {key:data[key] for key in keys}
 
 
 # Run validation on import and expose results

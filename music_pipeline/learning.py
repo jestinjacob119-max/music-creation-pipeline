@@ -180,7 +180,7 @@ def apply_preferences(choice, selection):
 
 def freeze_preferences(run, *, explicit=False):
     """CANDIDATES checkpoint, under coordinator lease, before ANY motif reservation."""
-    from .coordinator import OUTPUT_ROOT, _data_digest
+    from .coordinator import _data_digest, _output_root
     from .state import save_run
     if run['evidence'].get('preference_snapshot_version') != 1:
         return None
@@ -194,7 +194,7 @@ def freeze_preferences(run, *, explicit=False):
         pass
     else:
         raise ValueError('Orphan preference snapshot; explicit recovery required')
-    history = History() if explicit else load_history(OUTPUT_ROOT/'Feedback')
+    history = History() if explicit else load_history(_output_root()/'Feedback')
     selection = choose_preferences(run['brief'], history)
     value = {'schema_version':1, 'owner':run['_path'], 'brief_sha256':_data_digest(run['brief']),
              'mode':'disabled_explicit_choice' if explicit else 'selected', 'selection':selection}

@@ -13,6 +13,7 @@ import re
 import uuid
 
 from .delivery import _open_directory, _write_at
+from .owned_records import data_digest as digest
 from .state import save_run
 from .versions import _read
 from .engines.local_llm import _load_json, validate_endpoint
@@ -21,11 +22,6 @@ ROOT = Path(__file__).resolve().parents[1]
 ORDER = ('motif', 'plan', 'harmony', 'arrangement', 'performance', 'review')
 DEFAULTS = {'assisted': True, 'endpoint': 'http://127.0.0.1:1234/v1',
             'model': 'music-pipeline-completion-9b', 'seed': None, 'max_repairs': 2}
-
-
-def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
-                                    separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
 def settings_for(run, **provided):
@@ -65,7 +61,10 @@ def source_identity(stage, assisted):
         if assisted:
             paths.extend([ROOT / f'instructions/stages/{stage}.md', ROOT / f'instructions/examples/{stage}.bounded.json'])
     if assisted:
-        paths.extend(p for p in (ROOT/'knowledge').rglob('*') if p.is_file())
+        paths.extend(
+            p for p in (ROOT / 'knowledge').rglob('*')
+            if p.is_file() and not any(part.startswith('.') for part in p.relative_to(ROOT / 'knowledge').parts)
+        )
         paths.extend([ROOT/'docs/skill-integration.json', ROOT/'docs/discovery/skill-inventory.json'])
     return {p.relative_to(ROOT).as_posix():hashlib.sha256(_read(p)).hexdigest() for p in sorted(paths)}
 
@@ -137,6 +136,12 @@ def _validate_wire(stage, report, settings, inputs, request):
     if type(messages) is not list or len(messages)<2 or messages[0].get('role')!='system' or messages[1].get('role')!='user':
         raise ValueError('Specialist actual wire messages incomplete')
     wire = _load_json(messages[1]['content'])
+    if stage=='plan':
+        from .engines.local_llm import plan_system
+        from .engines.instrumental import compile_score
+        if (messages[0].get('content')!=plan_system() or
+                digest(wire.get('tool_computed_clock'))!=digest(compile_score(inputs['brief'],inputs['choice'])['clock'])):
+            raise ValueError('PLAN actual wire system/computed clock mismatch')
     brief = copy.deepcopy(inputs['brief'])
     if brief.get('schema_version')==2:
         brief.pop('subject_emotional_journey',None)
@@ -207,20 +212,26 @@ def _validate_report(stage, report, target, settings, inputs, sources):
     key = {'motif':'choice', 'plan':'plan'}.get(stage,'decision')
     value = report.get(key)
     if stage == 'motif':
-        decision = validate_choice(value, allowed_source_ids=ids)
+        validator = lambda value: validate_choice(value, allowed_source_ids=ids)
     elif stage == 'plan':
-        decision = validate_plan(value, allowed_source_ids=ids)
+        validator = lambda value: validate_plan(value, allowed_source_ids=ids)
     else:
-        decision = validate_specialist(stage,value,genre=inputs['brief']['genre_or_tradition'],allowed_source_ids=ids)
+        validator = lambda value: validate_specialist(stage,value,genre=inputs['brief']['genre_or_tradition'],allowed_source_ids=ids)
+    decision = validator(value)
     attempts = report.get('attempts')
     if type(attempts) is not list or not 1 <= len(attempts) <= settings['max_repairs']+1:
         raise ValueError('Incomplete specialist attempt allowance evidence')
     hashes = {}
+    expected_attempts={f'attempt-{index}.json' for index in range(1,len(attempts)+1)}
+    if {p.name for p in target.parent.glob('attempt-*.json')}!=expected_attempts:
+        raise ValueError('Specialist attempt inventory differs from reserved report')
     for index, attempt in enumerate(attempts,1):
         raw = _read(target.parent/f'attempt-{index}.json')
         if _load_json(raw) != attempt or attempt.get('attempt') != index:
             raise ValueError('Specialist attempt evidence changed')
         request = attempt['request']
+        if index==1 and len(request.get('messages',[]))!=2:
+            raise ValueError('Specialist first request contains unreserved wire messages')
         _validate_wire(stage,report,settings,inputs,request)
         if (request['model'] != settings['model'] or request['seed'] != settings['seed'] or
                 request.get('stream') is not False):
@@ -230,7 +241,9 @@ def _validate_report(stage, report, target, settings, inputs, sources):
     response = _load_json(final['response_raw_utf8'])
     if response != final.get('response') or response.get('model') != settings['model'] or 'error' in final:
         raise ValueError('Specialist actual response evidence mismatch')
-    if _load_json(response['choices'][0]['message']['content']) != decision:
+    from .engines.local_llm import _parse_object
+    actual = validator(_parse_object(response['choices'][0]['message']['content']))
+    if digest(actual) != digest(decision):
         raise ValueError('Specialist decision differs from actual response')
     return decision, hashes
 
@@ -336,6 +349,9 @@ def ensure(run, stage, *, completed_only=False):
     if 'failure_receipt_sha256' in job:
         if hashlib.sha256(raw).hexdigest()!=job['failure_receipt_sha256']:
             raise ValueError('Failed specialist raw receipt changed; no reroll')
+        actual_attempts={p.name:hashlib.sha256(_read(p)).hexdigest() for p in target.parent.glob('attempt-*.json')}
+        if actual_attempts!=job['failure_attempt_sha256']:
+            raise ValueError('Failed specialist raw attempt inventory changed; no reroll')
         raise ValueError(stage.upper()+' budget exhausted; retained failed receipt, no reroll')
     if 'receipt_sha256' in job and hashlib.sha256(raw).hexdigest() != job['receipt_sha256']:
         raise ValueError(stage.upper()+' receipt changed after validation')

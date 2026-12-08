@@ -20,6 +20,9 @@ def apply_controls(score, controls):
     """After orchestration, preserve explicit melodic owners while shaping support."""
     result = copy.deepcopy(score)
     textures = controls['arrangement']['section_texture']
+    bars = result['clock']['bars']
+    has_release_bar = any('Reserve the final written bar' in d for d in result.get('decisions', []))
+    max_performance_end = bars * 4 - 4 if has_release_bar else bars * 4
     resolutions = []
     for track in result['tracks']:
         # Specialist timing is the effective decision, not additive hidden swing.
@@ -40,7 +43,7 @@ def apply_controls(score, controls):
                 extra['id'] += '_support'
                 extra['on'] += .5
                 extra['duration'] = min(extra['duration'], .4)
-                end = next((s['start_bar']+s['bars'])*4 for s in result['sections'] if s['id']==note['phrase'])
+                end = min(next((s['start_bar']+s['bars'])*4 for s in result['sections'] if s['id']==note['phrase']), max_performance_end)
                 if extra['on'] + extra['duration'] <= end:
                     kept.append(extra)
                     track['performance']['notes'][extra['id']] = copy.deepcopy(track['performance']['notes'][note['id']])
@@ -70,7 +73,7 @@ def apply_controls(score, controls):
             # Positive <=18ms phrase breathing; no negative onset or clock drift.
             timing = 18 if control['timing']=='phrase_breathe' and note['on']%4 != 0 else 0
             gate = .98 if control['gate']=='connected' else .62
-            end = next((s['start_bar']+s['bars'])*4 for s in result['sections'] if s['id']==note['phrase'])
+            end = min(next((s['start_bar']+s['bars'])*4 for s in result['sections'] if s['id']==note['phrase']), max_performance_end)
             room = max(0, end - note['on'] - note['duration']*gate)
             timing = min(timing, room*60000/bpm)
             p.update(velocity=velocity, timing_ms=timing, gate=gate)
