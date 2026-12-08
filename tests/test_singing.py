@@ -67,7 +67,7 @@ class SingingContractTests(unittest.TestCase):
                     if caption is None:
                         self.assertIn(f'original {expected_name} verses and choruses', req['caption'])
 
-    def test_render_singing_non_english_uses_pinned_python_and_marks_unverified_asr(self):
+    def test_render_singing_non_english_marks_unverified_asr_and_uses_asr_python(self):
         import hashlib, json, tempfile, wave
         from pathlib import Path
         from unittest import mock
@@ -143,12 +143,15 @@ class SingingContractTests(unittest.TestCase):
                     'helper_hashes': {'probe_sha256': 'a' * 64, 'validator_sha256': 'b' * 64},
                     'assets': [],
                 }
+                from music_pipeline import runtime as runtime_mod
+                fake_rt = mock.Mock(runtime_python=Path('/fake/asr-python'), configured=True)
                 with mock.patch.object(singing, 'verify_runtime', return_value=fake_runtime), \
+                        mock.patch.object(runtime_mod, 'get_runtime', return_value=fake_rt), \
                         mock.patch.object(singing, '_helper', side_effect=fake_helper):
                     receipt = singing.render_singing(brief, sample_lyrics, workdir)
                 self.assertEqual(receipt['lyric_fidelity'], 'UNVERIFIED_NON_ENGLISH_ASR')
                 self.assertEqual(receipt['asr']['status'], 'SKIPPED_NON_ENGLISH')
                 self.assertEqual(seen_calls, [
                     (singing.PYTHON, singing.PROBE, 'a' * 64),
-                    (singing.PYTHON, singing.VALIDATOR, 'b' * 64),
+                    (Path('/fake/asr-python'), singing.VALIDATOR, 'b' * 64),
                 ])
