@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "count": 37,
+  "status": "SOURCE_RETRIEVAL_AND_MATCHED_PROBE_VERIFIED_AUDITION_PENDING",
+  "styles": [
+    "chinese-pop",
+    "cinematic",
+    "citypop-rnb",
+    "electronic",
+    "folk",
+    "general",
+    "hiphop",
+    "jazz",
+    "jpop",
+    "latin",
+    "orchestral",
+    "rock"
+  ],
+  "precedence": [
+    "safety_and_privacy",
+    "explicit_user_brief",
+    "verified_engine_capabilities",
+    "sourced_style_context",
+    "generic_heuristics"
+  ],
+  "skills": [
+    {
+      "name": "songwriting-and-ai-music",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/creative/songwriting-and-ai-music/SKILL.md",
+      "source_sha256": "41bed5d028d21a18b388f87e9f004f5f195afe3ff8b2df35732c300cc0f9aff9",
+      "card": "knowledge/cards/songwriting-and-ai-music.json",
+      "stage": "lyrics",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/songwriting-and-ai-music.md"
+    },
+    {
+      "name": "daw-cli",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/daw-cli/SKILL.md",
+      "source_sha256": "84bfad9f0479e0b191bb94f2e43c3f7e0f600ad94962ac511232e4bd56ecd78b",
+      "card": "knowledge/cards/daw-cli.json",
+      "stage": "render",
+      "styles": [
+        "general"
+      ],
+      "disposition": "CONDITIONAL_TOOL",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/daw-cli.md"
+    },
+    {
+      "name": "mc-ai-tell-audit",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-ai-tell-audit/SKILL.md",
+      "source_sha256": "a5de7f5772ee8bdcd2692e82cb25f2392891f010ed11a9b5bd006d37bf20e69f",
+      "card": "knowledge/cards/mc-ai-tell-audit.json",
+      "stage": "review",
+      "styles": [
+        "general"
+      ],
+      "disposition": "ADAPTED_REFERENCE",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. No universal numerical artistic threshold or AI-authorship certification is accepted.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-ai-tell-audit.md"
+    },
+    {
+      "name": "mc-arrangement-arch",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-arrangement-arch/SKILL.md",
+      "source_sha256": "065523596a9b0ee9f70ee939c9012e46cd1a23704486548e3a8b5f2b9e5d71bb",
+      "card": "knowledge/cards/mc-arrangement-arch.json",
+      "stage": "plan",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-arrangement-arch.md"
+    },
+    {
+      "name": "mc-case-studies",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-case-studies/SKILL.md",
+      "source_sha256": "e98c7a18d139317b89f4d924dcc1ae3dc379fe47a35bb94ec9ec31c14e8575bb",
+      "card": "knowledge/cards/mc-case-studies.json",
+      "stage": "research",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-case-studies.md"
+    },
+    {
+      "name": "mc-counterpoint",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-counterpoint/SKILL.md",
+      "source_sha256": "54caf1d58d49ae1e49a1d94da142c742f747b23589414ac3be498ea5c04b2de8",
+      "card": "knowledge/cards/mc-counterpoint.json",
+      "stage": "arrangement",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-counterpoint.md"
+    },
+    {
+      "name": "mc-development",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-development/SKILL.md",
+      "source_sha256": "76f6b25b32f6a8ae72d0caf9c9f9301291b3986d0d2b8223f98f91a68763b201",
+      "card": "knowledge/cards/mc-development.json",
+      "stage": "motif",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-development.md"
+    },
+    {
+      "name": "mc-form",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-form/SKILL.md",
+      "source_sha256": "89ce7943d77e00d59def0ae2bcba09cbced8df9cd4401d6a4d1010ba07eb2be4",
+      "card": "knowledge/cards/mc-form.json",
+      "stage": "plan",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-form.md"
+    },
+    {
+      "name": "mc-harmony",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-harmony/SKILL.md",
+      "source_sha256": "7af2f0bff5a0b3a6a366c48f68658723fe34c2ba94a54b68ac71f9ae1aeff32d",
+      "card": "knowledge/cards/mc-harmony.json",
+      "stage": "harmony",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-harmony.md"
+    },
+    {
+      "name": "mc-melody",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-melody/SKILL.md",
+      "source_sha256": "cfa4ec9b32ff17f94b880ded46b1b358c39895844745320ca62f25e8a903617d",
+      "card": "knowledge/cards/mc-melody.json",
+      "stage": "motif",
+      "styles": [
+        "general"
+      ],
+      "disposition": "ADAPTED_REFERENCE",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Climax positions and phrase shapes are contextual, not mandatory fractions of every piece.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-melody.md"
+    },
+    {
+      "name": "mc-mix-intent",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-mix-intent/SKILL.md",
+      "source_sha256": "ebcc3bf4b653b0023965e114eeecb3d0f58ce3ef6e591c6090dbfde67d5543a4",
+      "card": "knowledge/cards/mc-mix-intent.json",
+      "stage": "mix",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-mix-intent.md"
+    },
+    {
+      "name": "mc-modulation",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-modulation/SKILL.md",
+      "source_sha256": "2112a493b01e5de7fe676148a3e72d56186150f47b5bc3aecf41605dae0154b4",
+      "card": "knowledge/cards/mc-modulation.json",
+      "stage": "harmony",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-modulation.md"
+    },
+    {
+      "name": "mc-orchestration",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-orchestration/SKILL.md",
+      "source_sha256": "3a01e3e75740ba5c09a6849b375032322715f4f052e36ce113448a5bd9c37835",
+      "card": "knowledge/cards/mc-orchestration.json",
+      "stage": "arrangement",
+      "styles": [
+        "general",
+        "orchestral"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-orchestration.md"
+    },
+    {
+      "name": "mc-progressions",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-progressions/SKILL.md",
+      "source_sha256": "9f7dc53fd7001b0eab4dac691f32b309ceba28d9a086e7f11e206faef28f59e0",
+      "card": "knowledge/cards/mc-progressions.json",
+      "stage": "harmony",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-progressions.md"
+    },
+    {
+      "name": "mc-render-compile",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-render-compile/SKILL.md",
+      "source_sha256": "350a1af8d767b28d9c464087a38874734920f43db25e53523285e5db3690ef61",
+      "card": "knowledge/cards/mc-render-compile.json",
+      "stage": "render",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-render-compile.md"
+    },
+    {
+      "name": "mc-rhythm-groove",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-groove/SKILL.md",
+      "source_sha256": "3ea0782c76b996f6d5fc002398f95ba5a0d45ff81abe790bffb0bf8bc876569a",
+      "card": "knowledge/cards/mc-rhythm-groove.json",
+      "stage": "performance",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-rhythm-groove.md"
+    },
+    {
+      "name": "mc-rhythm-section",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-section/SKILL.md",
+      "source_sha256": "beac557eb5125c40c1d6011841ed7b8a68a0c1c1e70edc6a4225c94440aa1c69",
+      "card": "knowledge/cards/mc-rhythm-section.json",
+      "stage": "performance",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-rhythm-section.md"
+    },
+    {
+      "name": "mc-sound-design",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-sound-design/SKILL.md",
+      "source_sha256": "e3bbcaa67eaec1bf9d9401034564a0453b06f848d286e342dabaf4428be44dd2",
+      "card": "knowledge/cards/mc-sound-design.json",
+      "stage": "arrangement",
+      "styles": [
+        "general",
+        "electronic"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-sound-design.md"
+    },
+    {
+      "name": "mc-style-chinese-pop",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-chinese-pop/SKILL.md",
+      "source_sha256": "ad86345f1f854a911ea977d883ec8c07a796af0829a0283c8ea5dcc447541dde",
+      "card": "knowledge/cards/mc-style-chinese-pop.json",
+      "stage": "plan",
+      "styles": [
+        "chinese-pop"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-chinese-pop.md"
+    },
+    {
+      "name": "mc-style-cinematic",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-cinematic/SKILL.md",
+      "source_sha256": "755dfb5641710fa125c66b0a9bfcd851546feb9adf16e3d9d6babe23a3fed789",
+      "card": "knowledge/cards/mc-style-cinematic.json",
+      "stage": "plan",
+      "styles": [
+        "cinematic",
+        "orchestral"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-cinematic.md"
+    },
+    {
+      "name": "mc-style-citypop-rnb",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-citypop-rnb/SKILL.md",
+      "source_sha256": "f2caaf9d95be01b8d300a222c55283d9d308324989df9083d6d02397ff89bf38",
+      "card": "knowledge/cards/mc-style-citypop-rnb.json",
+      "stage": "performance",
+      "styles": [
+        "citypop-rnb"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-citypop-rnb.md"
+    },
+    {
+      "name": "mc-style-edm",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-edm/SKILL.md",
+      "source_sha256": "8723e71df930b45b34fba377c604fe55bbfe282b188160995646fdce89973d6f",
+      "card": "knowledge/cards/mc-style-edm.json",
+      "stage": "plan",
+      "styles": [
+        "electronic"
+      ],
+      "disposition": "ADAPTED_REFERENCE",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Fully quantized performance can be intentional; no compulsory off-grid part.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-edm.md"
+    },
+    {
+      "name": "mc-style-hiphop",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-hiphop/SKILL.md",
+      "source_sha256": "8976c2b09f0409a4a0e17017d55bcd31b1729f229b45642c6428651fc2fcc3e7",
+      "card": "knowledge/cards/mc-style-hiphop.json",
+      "stage": "performance",
+      "styles": [
+        "hiphop"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-hiphop.md"
+    },
+    {
+      "name": "mc-style-jazz",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-jazz/SKILL.md",
+      "source_sha256": "f21b848dd4e9d1a373a592322d79b8c8473cbfe0c34bf2f1271c945edf144614",
+      "card": "knowledge/cards/mc-style-jazz.json",
+      "stage": "harmony",
+      "styles": [
+        "jazz"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-jazz.md"
+    },
+    {
+      "name": "mc-style-jpop",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-jpop/SKILL.md",
+      "source_sha256": "f94e15eab2f4bd1e9b5824754586306e9b0fdb24405e16b446698f8a3a32a275",
+      "card": "knowledge/cards/mc-style-jpop.json",
+      "stage": "plan",
+      "styles": [
+        "jpop"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-jpop.md"
+    },
+    {
+      "name": "mc-style-latin",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-latin/SKILL.md",
+      "source_sha256": "11ca9d38d9bd7a116ca4b9a85083e78ddf4b2d1c65732c1b410e77c1e909f096",
+      "card": "knowledge/cards/mc-style-latin.json",
+      "stage": "performance",
+      "styles": [
+        "latin"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-latin.md"
+    },
+    {
+      "name": "mc-style-rock-band",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-rock-band/SKILL.md",
+      "source_sha256": "2098fbbb76ad257e4faba119f9060cbab64a83ab48df2a8aa0b59c8c89c9bcad",
+      "card": "knowledge/cards/mc-style-rock-band.json",
+      "stage": "arrangement",
+      "styles": [
+        "rock"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-style-rock-band.md"
+    },
+    {
+      "name": "mc-symbolic-score",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-symbolic-score/SKILL.md",
+      "source_sha256": "2e802aa8e0467be214e10e1843e41f2147a8b4dc06e61c6a58026e46e8f88b0e",
+      "card": "knowledge/cards/mc-symbolic-score.json",
+      "stage": "render",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-symbolic-score.md"
+    },
+    {
+      "name": "mc-texture-layering",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-texture-layering/SKILL.md",
+      "source_sha256": "ba1628d0b724ebf7e28d884af3fea7b9a1195733483c54f96676151f8627e4ef",
+      "card": "knowledge/cards/mc-texture-layering.json",
+      "stage": "arrangement",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-texture-layering.md"
+    },
+    {
+      "name": "mc-vocal-direction",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-vocal-direction/SKILL.md",
+      "source_sha256": "68254f6c6c23eceabe8d23850aaf9ace4174c331211a4a5e8ab51fa324056d08",
+      "card": "knowledge/cards/mc-vocal-direction.json",
+      "stage": "lyrics",
+      "styles": [
+        "general"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-vocal-direction.md"
+    },
+    {
+      "name": "mc-workflow",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-workflow/SKILL.md",
+      "source_sha256": "0cacb929b309b22ed9fc55260faac6c6fb2db4fbf78a93177e19880199ff0ff1",
+      "card": "knowledge/cards/mc-workflow.json",
+      "stage": "intake",
+      "styles": [
+        "general"
+      ],
+      "disposition": "ADAPTED_REFERENCE",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not force asymmetric section lengths or a chromatic chord into every tradition.",
+      "source_snapshot": "knowledge/sources/installed-skills/mc-workflow.md"
+    },
+    {
+      "name": "songsee",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/media/songsee/SKILL.md",
+      "source_sha256": "d9d8d1394c630bd83329cd54cd8f18e0e3cd140debe31c3ccf5d9667f054de07",
+      "card": "knowledge/cards/songsee.json",
+      "stage": "review",
+      "styles": [
+        "general"
+      ],
+      "disposition": "CONDITIONAL_TOOL",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/songsee.md"
+    },
+    {
+      "name": "midi-generation",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/midi-agent-skill/SKILL.md",
+      "source_sha256": "a19c5131bb605e510bcdcbebb28f1442ca42a5cdef9c0b402ad78360948439bd",
+      "card": "knowledge/cards/midi-generation.json",
+      "stage": "render",
+      "styles": [
+        "general"
+      ],
+      "disposition": "ADAPTED_REFERENCE",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not enforce the blanket semitone ban or root/fifth-only bass rule; use the qualified renderer MIDI export without enabling MCP.",
+      "source_snapshot": "knowledge/sources/installed-skills/midi-generation.md"
+    },
+    {
+      "name": "music-composer",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/music-composer/SKILL.md",
+      "source_sha256": "30992b7b2b6eb33057b7d88e2de4f8f29116e17292d11d9906cc092e766701a1",
+      "card": "knowledge/cards/music-composer.json",
+      "stage": "motif",
+      "styles": [
+        "general"
+      ],
+      "disposition": "CONDITIONAL_TOOL",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/music-composer.md"
+    },
+    {
+      "name": "music-production",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/music-production/SKILL.md",
+      "source_sha256": "b13ed1468492ad127e1664cc8605908d71d4b22571325243ea6ca5ef5bc0f76c",
+      "card": "knowledge/cards/music-production.json",
+      "stage": "render",
+      "styles": [
+        "general",
+        "folk",
+        "orchestral",
+        "jazz",
+        "electronic"
+      ],
+      "disposition": "REFERENCE_INTEGRATED",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "PRIOR_RENDER_PROBE",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/music-production.md"
+    },
+    {
+      "name": "fish-s2-local-voice",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/voice/fish-s2-local-voice/SKILL.md",
+      "source_sha256": "f1f7f298350160d4950fb835e9f4b8b0ae92cc1a94733d5d6ea70c33fae612df",
+      "card": "knowledge/cards/fish-s2-local-voice.json",
+      "stage": "lyrics",
+      "styles": [
+        "general"
+      ],
+      "disposition": "CONDITIONAL_TOOL",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/fish-s2-local-voice.md"
+    },
+    {
+      "name": "voicestudio",
+      "source_path": "/Users/jestin/.hermes/profiles/tessa/skills/voicestudio/SKILL.md",
+      "source_sha256": "619b1c90992d453f23a402f4847d86bcd33eb6621d3182056ef2c9ec34cd0d1e",
+      "card": "knowledge/cards/voicestudio.json",
+      "stage": "lyrics",
+      "styles": [
+        "general"
+      ],
+      "disposition": "CONDITIONAL_TOOL",
+      "dependency_check": "REFERENCED_FILES_EXIST; runtime not inferred",
+      "runtime_status": "NOT_CLAIMED",
+      "test_ids": [
+        "knowledge_inventory_identity",
+        "source_hash_integrity",
+        "scoped_retrieval"
+      ],
+      "conflict_resolution": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+      "source_snapshot": "knowledge/sources/installed-skills/voicestudio.md"
+    }
+  ],
+  "matched_probe": "docs/evidence/assisted-unassisted-pair.json"
+}

@@ -1,0 +1,44 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "arrangement",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "roles": [
+      {
+        "part": "lead",
+        "function": "foreground idea",
+        "register": [
+          60,
+          84
+        ]
+      },
+      {
+        "part": "harmony",
+        "function": "warm support",
+        "register": [
+          48,
+          72
+        ]
+      },
+      {
+        "part": "bass",
+        "function": "grounded motion",
+        "register": [
+          36,
+          55
+        ]
+      }
+    ],
+    "entry_plan": "lead alone, add support, subtract during contrast",
+    "doubling": "optional deliberate return doubling"
+  },
+  "source_ids": [
+    "mc-counterpoint",
+    "mc-orchestration",
+    "mc-sound-design"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

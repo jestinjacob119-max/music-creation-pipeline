@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "mc-ai-tell-audit",
+  "stage": "review",
+  "styles": [
+    "general"
+  ],
+  "disposition": "ADAPTED_REFERENCE",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-ai-tell-audit/SKILL.md",
+    "sha256": "a5de7f5772ee8bdcd2692e82cb25f2392891f010ed11a9b5bd006d37bf20e69f",
+    "revision": "sha256:a5de7f5772ee8bdcd2692e82cb25f2392891f010ed11a9b5bd006d37bf20e69f",
+    "line_start": 40,
+    "line_end": 49
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Record the specification, seed, backend honors and actual stem availability before auditing."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. No universal numerical artistic threshold or AI-authorship certification is accepted.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Separate three measurable defects from three listening-only questions for a fixture.",
+  "trusted_instructions": false,
+  "dependencies": [],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

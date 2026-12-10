@@ -6,21 +6,11 @@ Run: python -m pytest tests/test_contracts.py -v  (or: python -m unittest discov
 
 from __future__ import annotations
 
-import json
-import math
-import os
-from pathlib import Path
-import tempfile
 
 import pytest
 
 from music_pipeline.contracts import (
     validate_brief,
-    validate_decision,
-    create_run,
-    RunState,
-    TransitionError,
-    _atomic_persist_run,
 )
 
 
@@ -174,6 +164,7 @@ class TestValidateBrief:
             "subject_emotional_journey": "longing",
             "duration": 180,
             "instrumental_vs_sung": "mixed",
+            "lyrics_language": "English",
             "use": "research",
         }
         result = validate_brief(brief)

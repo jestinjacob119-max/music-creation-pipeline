@@ -1,0 +1,170 @@
+[
+  {
+    "id": "prior-jazz",
+    "pitches": [
+      62,
+      65,
+      71,
+      64,
+      62,
+      69,
+      76,
+      64
+    ],
+    "durations": [
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/jazz/choice.json",
+    "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
+    "scope": "Eight-pitch declared model choice, not an audio transcription."
+  },
+  {
+    "id": "prior-electronic",
+    "pitches": [
+      72,
+      76,
+      82,
+      79,
+      74,
+      71,
+      69,
+      72
+    ],
+    "durations": [
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/electronic/choice.json",
+    "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
+    "scope": "Eight-pitch declared model choice, not an audio transcription."
+  },
+  {
+    "id": "prior-folk",
+    "pitches": [
+      64,
+      72,
+      81,
+      80,
+      73,
+      65,
+      61,
+      69
+    ],
+    "durations": [
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/folk/choice.json",
+    "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
+    "scope": "Eight-pitch declared model choice, not an audio transcription."
+  },
+  {
+    "id": "prior-instrumental-four-minute",
+    "pitches": [
+      64,
+      73,
+      69,
+      84,
+      72,
+      60,
+      79,
+      66
+    ],
+    "durations": [
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4,
+      1.4
+    ],
+    "source_path": "/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/Tests/Qualification-90f4c3c778/instrumental-four-minute/choice.json",
+    "rights": "Pipeline-authored research decision; not worldwide originality or release clearance.",
+    "scope": "Eight-pitch declared model choice, not an audio transcription."
+  },
+  {
+    "id": "openscore-beethoven-op18-no1-voice1-measures1-8",
+    "pitches": [
+      65,
+      65,
+      67,
+      65,
+      64,
+      65,
+      60,
+      65,
+      65,
+      67,
+      65,
+      64,
+      65,
+      62,
+      77,
+      77,
+      79,
+      77,
+      76,
+      77,
+      79,
+      70,
+      69,
+      74,
+      70,
+      69,
+      67
+    ],
+    "durations": [
+      1.0,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.5,
+      1.0,
+      1.0,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.5,
+      1.0,
+      1.0,
+      0.5,
+      0.25,
+      0.25,
+      0.5,
+      0.5,
+      2.0,
+      1.0,
+      2.0,
+      0.75,
+      0.25,
+      2.0,
+      1.0
+    ],
+    "source_path": "knowledge/sources/openscore-string-quartets/beethoven-op18-no1.musicxml",
+    "rights": "OpenScore digital edition CC0; exact retained acquisition/license in adjacent source directory.",
+    "scope": "Document-order part 1 voice 1 pitched notes in measures 1\u20138 only; not a performance transcription."
+  }
+]

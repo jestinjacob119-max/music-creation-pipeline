@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "id": "music-production",
+  "stage": "render",
+  "styles": [
+    "general",
+    "folk",
+    "orchestral",
+    "jazz",
+    "electronic"
+  ],
+  "disposition": "REFERENCE_INTEGRATED",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/music-production/SKILL.md",
+    "sha256": "b13ed1468492ad127e1664cc8605908d71d4b22571325243ea6ca5ef5bc0f76c",
+    "revision": "sha256:b13ed1468492ad127e1664cc8605908d71d4b22571325243ea6ca5ef5bc0f76c",
+    "line_start": 19,
+    "line_end": 33
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Deliver actual verified WAV, preserve editable sources, and keep technical pass separate from audition."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "\"MIT; scripts/surge_host.py and scripts/surgefx_host.py are GPL-3.0-or-later (LICENSES/GPL-3.0-or-later.txt)\"",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Render one accepted score and independently check the exact delivered WAV and metadata.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "references/adaptive-production.md",
+      "exists": true
+    },
+    {
+      "path": "references/anime-opening.md",
+      "exists": true
+    },
+    {
+      "path": "references/arrangement.md",
+      "exists": true
+    },
+    {
+      "path": "references/baroque.md",
+      "exists": true
+    },
+    {
+      "path": "references/beats.md",
+      "exists": true
+    },
+    {
+      "path": "references/building-blocks.md",
+      "exists": true
+    },
+    {
+      "path": "references/character-words.md",
+      "exists": true
+    },
+    {
+      "path": "references/climax-and-melody.md",
+      "exists": true
+    },
+    {
+      "path": "references/commands.md",
+      "exists": true
+    },
+    {
+      "path": "references/development-and-groove.md",
+      "exists": true
+    },
+    {
+      "path": "references/electronic-sounds.md",
+      "exists": true
+    },
+    {
+      "path": "references/electronic.md",
+      "exists": true
+    },
+    {
+      "path": "references/film-score.md",
+      "exists": true
+    },
+    {
+      "path": "references/game-music.md",
+      "exists": true
+    },
+    {
+      "path": "references/harmony.md",
+      "exists": true
+    },
+    {
+      "path": "references/jazz-and-funk.md",
+      "exists": true
+    },
+    {
+      "path": "references/measuring.md",
+      "exists": true
+    },
+    {
+      "path": "references/moods.md",
+      "exists": true
+    },
+    {
+      "path": "references/noise.md",
+      "exists": true
+    },
+    {
+      "path": "references/orchestration.md",
+      "exists": true
+    },
+    {
+      "path": "references/organ.md",
+      "exists": true
+    },
+    {
+      "path": "references/outputs.md",
+      "exists": true
+    },
+    {
+      "path": "references/performance-and-mix.md",
+      "exists": true
+    },
+    {
+      "path": "references/piano-and-chamber.md",
+      "exists": true
+    },
+    {
+      "path": "references/pop-and-ballad.md",
+      "exists": true
+    },
+    {
+      "path": "references/processing.md",
+      "exists": true
+    },
+    {
+      "path": "references/reference-video-analysis.md",
+      "exists": true
+    },
+    {
+      "path": "references/rock-and-metal.md",
+      "exists": true
+    },
+    {
+      "path": "references/scene-music.md",
+      "exists": true
+    },
+    {
+      "path": "references/schema.md",
+      "exists": true
+    },
+    {
+      "path": "references/setup.md",
+      "exists": true
+    },
+    {
+      "path": "references/sound-selection.md",
+      "exists": true
+    },
+    {
+      "path": "references/soundbank-building.md",
+      "exists": true
+    },
+    {
+      "path": "references/soundbank-measurements.md",
+      "exists": true
+    },
+    {
+      "path": "references/soundbank-presets.md",
+      "exists": true
+    },
+    {
+      "path": "references/soundbanks.md",
+      "exists": true
+    },
+    {
+      "path": "references/sources-and-rights.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-beats.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-chinese.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-electronic.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-folk.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-game.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-horror.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-jazz.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-jpop.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-latin.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-orchestral.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-pop.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-map-rock.md",
+      "exists": true
+    },
+    {
+      "path": "references/style-maps.md",
+      "exists": true
+    },
+    {
+      "path": "scripts/studio.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/surge_host.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/surgefx_host.py",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

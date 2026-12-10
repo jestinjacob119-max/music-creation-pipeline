@@ -1,0 +1,145 @@
+{
+  "status": "TECHNICAL_PAIR_PASS_AUDITION_PENDING",
+  "case": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52",
+  "brief": {
+    "genre_or_tradition": "orchestral",
+    "subject_emotional_journey": "hesitation becoming quiet resolve",
+    "duration": 26.0,
+    "instrumental_vs_sung": "instrumental",
+    "use": "research",
+    "_user_locked_tempo": 80,
+    "_user_locked_tuning": "12TET",
+    "_user_locked_meter": [
+      4,
+      4
+    ]
+  },
+  "model": "music-pipeline-completion-9b",
+  "quantization": "Q4_K_M",
+  "candidate_budget_per_condition": 1,
+  "repair_budget_per_candidate": 2,
+  "seed": 20261202,
+  "labels_randomized": true,
+  "human_feedback": null,
+  "listening_approval": false,
+  "results": [
+    {
+      "label": "A",
+      "assisted": true,
+      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/A",
+      "audio": {
+        "duration": 26.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "codec": "pcm_s24le",
+        "decoded": true,
+        "bytes": 7488102,
+        "sha256": "2664e43ed38ce12381975f03d2bf23e5dc83114b140245e14e4fb18cde3a9f5c"
+      },
+      "word_count": 177,
+      "files": {
+        "music.wav": {
+          "bytes": 7488102,
+          "sha256": "2664e43ed38ce12381975f03d2bf23e5dc83114b140245e14e4fb18cde3a9f5c"
+        },
+        "production.json": {
+          "bytes": 922,
+          "sha256": "af84e7f004c535bbdbe910e17cbd82b6b39056170c644be7f581513d81024db6"
+        },
+        "Description.md": {
+          "bytes": 1266,
+          "sha256": "eedcce735721f162e13459fee8e3b94e9448a346f4848a8e1cb62201b6be7c91"
+        },
+        "Tags.md": {
+          "bytes": 82,
+          "sha256": "99038dfaa05b139e16c4c2d88cf826ac055f9f7c10554ec667e63cdab12ec1be"
+        }
+      },
+      "model_attempts": 1,
+      "usage": {
+        "prompt_tokens": 1409,
+        "completion_tokens": 128,
+        "total_tokens": 1537,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "actual_clock": {
+        "bars": 8,
+        "meter": [
+          4,
+          4
+        ],
+        "tempo": [
+          [
+            0,
+            80.0
+          ]
+        ],
+        "tail_seconds": 2.0
+      },
+      "source_ids_supplied": [
+        "beethoven-op18-no1-opening",
+        "mc-development"
+      ]
+    },
+    {
+      "label": "B",
+      "assisted": false,
+      "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qwen9B-Paired-584f227e52/B",
+      "audio": {
+        "duration": 26.0,
+        "sample_rate": 48000,
+        "channels": 2,
+        "codec": "pcm_s24le",
+        "decoded": true,
+        "bytes": 7488102,
+        "sha256": "645cdf95ece66dc2903946df8140ffc4ba5cabe68d4e390d41946ff709372ed7"
+      },
+      "word_count": 177,
+      "files": {
+        "music.wav": {
+          "bytes": 7488102,
+          "sha256": "645cdf95ece66dc2903946df8140ffc4ba5cabe68d4e390d41946ff709372ed7"
+        },
+        "production.json": {
+          "bytes": 923,
+          "sha256": "77be038e2bb2ce3abdbfbf1f0e3e3885fdfb664554d719684e590e41f8a62069"
+        },
+        "Description.md": {
+          "bytes": 1266,
+          "sha256": "bde090b8d2f0ea57c8892ab814870798e9ec99c992ec977cde59d290108a744c"
+        },
+        "Tags.md": {
+          "bytes": 82,
+          "sha256": "99038dfaa05b139e16c4c2d88cf826ac055f9f7c10554ec667e63cdab12ec1be"
+        }
+      },
+      "model_attempts": 1,
+      "usage": {
+        "prompt_tokens": 320,
+        "completion_tokens": 116,
+        "total_tokens": 436,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "actual_clock": {
+        "bars": 8,
+        "meter": [
+          4,
+          4
+        ],
+        "tempo": [
+          [
+            0,
+            80.0
+          ]
+        ],
+        "tail_seconds": 2.0
+      },
+      "source_ids_supplied": []
+    }
+  ],
+  "scope": "One matched brief and clock. Technical feasibility only, not proof of musical improvement or a formal blinded study."
+}

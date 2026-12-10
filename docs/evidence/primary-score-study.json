@@ -1,0 +1,104 @@
+{
+  "title": "String Quartet No.1, Op.18 No.1",
+  "composers": [
+    "Ludwig van Beethoven"
+  ],
+  "measure_scope": [
+    [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
+  ],
+  "parts": 4,
+  "pitched_events_per_part": [
+    27,
+    22,
+    24,
+    20
+  ],
+  "first_part_voice1_events": 27,
+  "repeated_three_interval_patterns": [
+    {
+      "intervals": [
+        0,
+        2,
+        -2
+      ],
+      "count": 3
+    },
+    {
+      "intervals": [
+        2,
+        -2,
+        -1
+      ],
+      "count": 3
+    },
+    {
+      "intervals": [
+        -2,
+        -1,
+        1
+      ],
+      "count": 3
+    },
+    {
+      "intervals": [
+        -1,
+        1,
+        -5
+      ],
+      "count": 1
+    },
+    {
+      "intervals": [
+        1,
+        -5,
+        5
+      ],
+      "count": 1
+    }
+  ],
+  "source_normalized_sha256": "0da62ae13374ec63f4feeaa31a2488b7bc8dcf69f32d5a13820061a28957d476",
+  "limitations": [
+    "Opening measures only; no audio or tempo-performance inference.",
+    "Document order is not onset order across multiple voices; chord flags retained.",
+    "Intervals are successive notated pitched notes, not verified perceptual motifs; rests are not represented in this interval statistic."
+  ]
+}

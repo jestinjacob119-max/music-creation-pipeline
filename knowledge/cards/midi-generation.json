@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "midi-generation",
+  "stage": "render",
+  "styles": [
+    "general"
+  ],
+  "disposition": "ADAPTED_REFERENCE",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/midi-agent-skill/SKILL.md",
+    "sha256": "a19c5131bb605e510bcdcbebb28f1442ca42a5cdef9c0b402ad78360948439bd",
+    "revision": "sha256:a19c5131bb605e510bcdcbebb28f1442ca42a5cdef9c0b402ad78360948439bd",
+    "line_start": 11,
+    "line_end": 17
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Use a verified MIDI route and keep instrumental channels and note data explicit."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not enforce the blanket semitone ban or root/fifth-only bass rule; use the qualified renderer MIDI export without enabling MCP.",
+  "rights": {
+    "declared_guidance_license": "MIT",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Export an original fixture and confirm intentional semitone tensions are not universally banned.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "midi_types/gm_instruments.py",
+      "exists": true
+    },
+    {
+      "path": "resources/chord-progressions.md",
+      "exists": true
+    },
+    {
+      "path": "resources/counterpoint.md",
+      "exists": true
+    },
+    {
+      "path": "resources/modes-scales.md",
+      "exists": true
+    },
+    {
+      "path": "resources/music-theory.md",
+      "exists": true
+    },
+    {
+      "path": "resources/orchestration.md",
+      "exists": true
+    },
+    {
+      "path": "resources/rhythm-patterns.md",
+      "exists": true
+    },
+    {
+      "path": "resources/voice-leading.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

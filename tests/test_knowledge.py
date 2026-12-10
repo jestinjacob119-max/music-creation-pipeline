@@ -15,8 +15,9 @@ Test categories (from REQUIREMENTS):
 
 import sys
 import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 from music_pipeline import knowledge
-from pathlib import Path
 
 
 def test_known_skill_retrieval():
@@ -79,8 +80,8 @@ def test_injection_not_trusted():
     assert "content" in str(result), "Should contain content data"
     # Verify no command-like structures in the return
     content_str = str(result)
-    disallowed = ["exec(", "system(", "$(", "`"]
     content_lower = content_str.lower()
+    disallowed = ["exec(", "system(", "$(", "`"]
     for d in disallowed:
         assert d not in content_lower, f"Result should not contain {d}"
     print("  PASS: External content treated as untrusted")
@@ -92,10 +93,10 @@ def test_style_filter_conflict_precedence():
     This test should FAIL (RED) initially.
     """
     # Test that we can check conflict precedence for a skill
-    result = knowledge.retrieve_skill("mc-lyrics-prosody")
+    result = knowledge.retrieve_skill("mc-vocal-direction")
     assert result is not None, "Should retrieve lyrics prosody skill"
     # Should be able to check conflict precedence
-    had_check = knowledge.check_conflict_precedence("mc-lyrics-prosody", 
+    had_check = knowledge.check_conflict_precedence("mc-vocal-direction",
                                                     result.get("content_summary", ""))
     assert had_check[0] in [True, False], "Conflict precedence check should return boolean"
     print("  PASS: Conflict precedence check works")

@@ -1,0 +1,13 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "study_id": "beethoven-op18-no1-opening",
+  "scope": "Measures 1-8, all four parts; successive pitched-note intervals in part 1, voice 1",
+  "evidence_kind": "SCORE_DERIVED_NOT_AUDIO",
+  "observation": [
+    "The opening study contains four notated parts and 27, 22, 24 and 20 pitched events respectively.",
+    "Three successive-interval windows recur three times in the first part, voice 1. This is a limited repeat statistic, not a formal or perceptual motif claim."
+  ],
+  "interpretation": "Use recurrence to preserve identity while changing surrounding support. This application is an interpretation, not an inference that every genre should imitate this quartet.",
+  "exercise": "Invent a new four-note idea with a different interval/rhythm signature. Restate it once over altered support, then augment its durations. Screen the new idea against this small comparison set and prior runs.",
+  "limitations": "Rests are omitted from the interval statistic. No recording, orchestral timbre, listener response, full-movement form or global originality is evaluated."
+}

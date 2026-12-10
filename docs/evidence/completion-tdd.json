@@ -1,0 +1,303 @@
+[
+  {
+    "label": "persistent-cli-plan-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... FAIL\n\n======================================================================\nFAIL: test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 19, in test_new_run_reaches_a_persistent_plan_and_status_can_read_it\n    self.assertEqual(result.returncode,0,result.stderr)\nAssertionError: 1 != 0 : /opt/homebrew/opt/python@3.12/bin/python3.12: No module named music_pipeline.__main__; 'music_pipeline' is a package and cannot be directly executed\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.025s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "persistent-cli-plan-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 1,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... FAIL\n\n======================================================================\nFAIL: test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 24, in test_new_run_reaches_a_persistent_plan_and_status_can_read_it\n    self.assertEqual(json.loads(status.stdout)['brief'],BRIEF)\nAssertionError: {'duration': 26.0, 'genre_or_tradition': 'f[143 chars]rch'} != {'genre_or_tradition': 'folk', 'subject_emo[116 chars]rch'}\n- {'duration': 26.0,\n?                --\n\n+ {'duration': 26,\n   'genre_or_tradition': 'folk',\n   'instrumental_vs_sung': 'instrumental',\n-  'lyrics_language': None,\n   'subject_emotional_journey': 'hesitation becomes resolve',\n   'use': 'research'}\n\n----------------------------------------------------------------------\nRan 1 test in 0.165s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "persistent-cli-plan-normalized-fixture-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.134s\n\nOK"
+  },
+  {
+    "label": "cli-root-symlink-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... FAIL\n\n======================================================================\nFAIL: test_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 20, in test_symlinked_run_root_never_creates_directories_outside_ownership\n    self.assertEqual(list(outside.iterdir()),[])\nAssertionError: Lists differ: [PosixPath('/Users/jestin/Desktop/OutPut/M[90 chars]er')] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\nPosixPath('/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/tmpqrbjp2q9/outside/new-folder')\n\n- [PosixPath('/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/tmpqrbjp2q9/outside/new-folder')]\n+ []\n\n----------------------------------------------------------------------\nRan 2 tests in 0.176s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "cli-root-symlink-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.179s\n\nOK"
+  },
+  {
+    "label": "resumable-actual-wav-cli-RED",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... FAIL\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n======================================================================\nFAIL: test_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 22, in test_resume_renders_and_reuses_verified_audio_without_claiming_delivery\n    self.assertEqual(result.returncode,0,result.stderr)\nAssertionError: 2 != 0 : usage: __main__.py [-h] {new,resume,status} ...\n__main__.py: error: unrecognized arguments: --choices /Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/tmp6682cqq8/choice.json\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.320s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "resumable-actual-wav-cli-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 1,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... FAIL\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n======================================================================\nFAIL: test_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 22, in test_resume_renders_and_reuses_verified_audio_without_claiming_delivery\n    self.assertEqual(result.returncode,0,result.stderr)\nAssertionError: 2 != 0 : {\"status\": \"FAILED\", \"error\": \"transition from <RunState.PLAN: 4> to <RunState.RENDER: 7> is not permitted by the explicit transition graph\"}\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.374s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "transition-refreshes-stale-load-marker-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_state_resume.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_forward_transition_refreshes_the_following_save_compare_and_swap (test_state_resume.ResumeStateTests.test_forward_transition_refreshes_the_following_save_compare_and_swap) ... ERROR\n\n======================================================================\nERROR: test_forward_transition_refreshes_the_following_save_compare_and_swap (test_state_resume.ResumeStateTests.test_forward_transition_refreshes_the_following_save_compare_and_swap)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_state_resume.py\", line 15, in test_forward_transition_refreshes_the_following_save_compare_and_swap\n    save_run(run)\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/music_pipeline/state.py\", line 153, in save_run\n    checked = transition(prior, RunState[expected_state], RunState[candidate['state']],\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/music_pipeline/contracts.py\", line 341, in transition\n    raise TransitionError(\nmusic_pipeline.contracts.TransitionError: transition from <RunState.NEEDS_BRIEF: 1> to <RunState.RESEARCH: 3> is not permitted by the explicit transition graph\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (errors=1)"
+  },
+  {
+    "label": "transition-refreshes-stale-load-marker-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_state_resume.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_forward_transition_refreshes_the_following_save_compare_and_swap (test_state_resume.ResumeStateTests.test_forward_transition_refreshes_the_following_save_compare_and_swap) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK"
+  },
+  {
+    "label": "actual-cli-render-and-idempotent-resume-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... ok\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 11.260s\n\nOK"
+  },
+  {
+    "label": "foundation-and-new-adapter-fast-regressions",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": ".s.................................................. [ 39%]\n.................................sss.............................................      [100%]\n129 passed, 4 skipped, 78 subtests passed in 1.55s"
+  },
+  {
+    "label": "same-brief-distinct-new-request-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... FAIL\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... skipped 'Actual end-to-end audio gate'\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n======================================================================\nFAIL: test_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 19, in test_identical_new_briefs_get_distinct_request_folders\n    self.assertEqual(result.returncode,0,result.stderr)\nAssertionError: 2 != 0 : {\"status\": \"FAILED\", \"error\": \"[Errno 17] File exists: 'run-776d8fea8f82'\"}\n\n\n----------------------------------------------------------------------\nRan 4 tests in 0.388s\n\nFAILED (failures=1, skipped=1)"
+  },
+  {
+    "label": "same-brief-distinct-new-request-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... skipped 'Actual end-to-end audio gate'\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.359s\n\nOK (skipped=1)"
+  },
+  {
+    "label": "resume-detects-package-tampering-RED",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... FAIL\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n======================================================================\nFAIL: test_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 45, in test_resume_renders_and_reuses_verified_audio_without_claiming_delivery\n    self.assertNotEqual(tampered.returncode,0,'Resume must detect a changed research package')\nAssertionError: 0 == 0 : Resume must detect a changed research package\n\n----------------------------------------------------------------------\nRan 4 tests in 11.431s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "resume-detects-package-tampering-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... ok\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 11.226s\n\nOK"
+  },
+  {
+    "label": "transposed-retimed-motif-screen-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_novelty.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_copy_transposition_and_uniform_retiming_are_flagged (test_novelty.NoveltyTests.test_copy_transposition_and_uniform_retiming_are_flagged) ... FAIL\n\n======================================================================\nFAIL: test_copy_transposition_and_uniform_retiming_are_flagged (test_novelty.NoveltyTests.test_copy_transposition_and_uniform_retiming_are_flagged)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_novelty.py\", line 6, in test_copy_transposition_and_uniform_retiming_are_flagged\n    self.assertTrue(callable(getattr(novelty,'motif_similarity',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "transposed-retimed-motif-screen-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_novelty.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_copy_transposition_and_uniform_retiming_are_flagged (test_novelty.NoveltyTests.test_copy_transposition_and_uniform_retiming_are_flagged) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK"
+  },
+  {
+    "label": "empty-novelty-corpus-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_novelty.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_copy_transposition_and_uniform_retiming_are_flagged (test_novelty.NoveltyTests.test_copy_transposition_and_uniform_retiming_are_flagged) ... ok\ntest_empty_comparison_set_is_not_claimed_as_a_clean_screen (test_novelty.NoveltyTests.test_empty_comparison_set_is_not_claimed_as_a_clean_screen) ... ERROR\n\n======================================================================\nERROR: test_empty_comparison_set_is_not_claimed_as_a_clean_screen (test_novelty.NoveltyTests.test_empty_comparison_set_is_not_claimed_as_a_clean_screen)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_novelty.py\", line 7, in test_empty_comparison_set_is_not_claimed_as_a_clean_screen\n    self.assertEqual(result['status'],'UNASSESSED_EMPTY_CORPUS')\n                     ~~~~~~^^^^^^^^^^\nKeyError: 'status'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.001s\n\nFAILED (errors=1)"
+  },
+  {
+    "label": "empty-novelty-corpus-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_novelty.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_copy_transposition_and_uniform_retiming_are_flagged (test_novelty.NoveltyTests.test_copy_transposition_and_uniform_retiming_are_flagged) ... ok\ntest_empty_comparison_set_is_not_claimed_as_a_clean_screen (test_novelty.NoveltyTests.test_empty_comparison_set_is_not_claimed_as_a_clean_screen) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK"
+  },
+  {
+    "label": "scoped-persistent-feedback-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_learning.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre (test_learning.LearningTests.test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre) ... FAIL\n\n======================================================================\nFAIL: test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre (test_learning.LearningTests.test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_learning.py\", line 9, in test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre\n    self.assertTrue(callable(getattr(learning,'record_feedback',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "scoped-persistent-feedback-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_learning.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre (test_learning.LearningTests.test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK"
+  },
+  {
+    "label": "feedback-to-actual-score-exercised",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_learning.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_feedback_changes_the_actual_compiled_score_not_only_a_report (test_learning.LearningTests.test_feedback_changes_the_actual_compiled_score_not_only_a_report) ... ok\ntest_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre (test_learning.LearningTests.test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.016s\n\nOK"
+  },
+  {
+    "label": "four-minute-orchestral-release-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_long_release.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration (test_long_release.LongReleaseTests.test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration) ... FAIL\n\n======================================================================\nFAIL: test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration (test_long_release.LongReleaseTests.test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_long_release.py\", line 11, in test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration\n    self.assertLessEqual(max(n['on']+n['duration'] for t in score['tracks'] for n in t['notes']),stop)\nAssertionError: 475.5 not less than or equal to 472\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "four-minute-orchestral-release-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_long_release.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration (test_long_release.LongReleaseTests.test_long_orchestral_score_reserves_a_final_release_bar_without_changing_duration) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK"
+  },
+  {
+    "label": "staged-version-activation-rollback-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_versions.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_staged_promotion_changes_the_executed_component_and_rollback_restores_it (test_versions.VersionTests.test_staged_promotion_changes_the_executed_component_and_rollback_restores_it) ... FAIL\n\n======================================================================\nFAIL: test_staged_promotion_changes_the_executed_component_and_rollback_restores_it (test_versions.VersionTests.test_staged_promotion_changes_the_executed_component_and_rollback_restores_it)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_versions.py\", line 11, in test_staged_promotion_changes_the_executed_component_and_rollback_restores_it\n    self.assertTrue(callable(getattr(versions,'stage_version',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "staged-version-activation-rollback-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_versions.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_staged_promotion_changes_the_executed_component_and_rollback_restores_it (test_versions.VersionTests.test_staged_promotion_changes_the_executed_component_and_rollback_restores_it) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.081s\n\nOK"
+  },
+  {
+    "label": "version-mutation-and-traversal-exercised",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_versions.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_changed_snapshot_and_component_traversal_cannot_be_promoted (test_versions.VersionTests.test_changed_snapshot_and_component_traversal_cannot_be_promoted) ... ok\ntest_staged_promotion_changes_the_executed_component_and_rollback_restores_it (test_versions.VersionTests.test_staged_promotion_changes_the_executed_component_and_rollback_restores_it) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.076s\n\nOK"
+  },
+  {
+    "label": "manifest-owned-cleanup-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cleanup.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary (test_cleanup.CleanupTests.test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary) ... FAIL\n\n======================================================================\nFAIL: test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary (test_cleanup.CleanupTests.test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cleanup.py\", line 20, in test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary\n    self.assertTrue(callable(getattr(cleanup,'cleanup_plan',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "manifest-owned-cleanup-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cleanup.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary (test_cleanup.CleanupTests.test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.035s\n\nOK"
+  },
+  {
+    "label": "feedback-application-contract-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_learning.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_feedback_changes_the_actual_compiled_score_not_only_a_report (test_learning.LearningTests.test_feedback_changes_the_actual_compiled_score_not_only_a_report) ... ERROR\ntest_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre (test_learning.LearningTests.test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre) ... ok\n\n======================================================================\nERROR: test_feedback_changes_the_actual_compiled_score_not_only_a_report (test_learning.LearningTests.test_feedback_changes_the_actual_compiled_score_not_only_a_report)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_learning.py\", line 8, in test_feedback_changes_the_actual_compiled_score_not_only_a_report\n    from music_pipeline.learning import apply_preferences\nImportError: cannot import name 'apply_preferences' from 'music_pipeline.learning' (/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/music_pipeline/learning.py)\n\n----------------------------------------------------------------------\nRan 2 tests in 0.036s\n\nFAILED (errors=1)"
+  },
+  {
+    "label": "feedback-application-contract-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_learning.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_feedback_changes_the_actual_compiled_score_not_only_a_report (test_learning.LearningTests.test_feedback_changes_the_actual_compiled_score_not_only_a_report) ... ok\ntest_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre (test_learning.LearningTests.test_scoped_recorded_feedback_changes_a_next_choice_but_not_another_genre) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.019s\n\nOK"
+  },
+  {
+    "label": "cleanup-adversarial-boundaries-exercised",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cleanup.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_active_changed_symlinked_and_traversing_targets_are_preserved (test_cleanup.CleanupTests.test_active_changed_symlinked_and_traversing_targets_are_preserved) ... ok\ntest_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary (test_cleanup.CleanupTests.test_dry_run_preserves_files_and_explicit_cleanup_removes_only_owned_temporary) ... ok\ntest_interrupt_during_quarantine_restores_all_undestroyed_originals (test_cleanup.CleanupTests.test_interrupt_during_quarantine_restores_all_undestroyed_originals) ... ok\ntest_shared_model_and_source_rows_are_never_disposable (test_cleanup.CleanupTests.test_shared_model_and_source_rows_are_never_disposable) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.064s\n\nOK"
+  },
+  {
+    "label": "lifecycle-and-connected-pipeline-fast-suite",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "......s......................................... [ 33%]\n............................. [ 53%]\n..................sss...............................................                                                         [100%]\n141 passed, 4 skipped, 87 subtests passed in 1.86s"
+  },
+  {
+    "label": "cli-attributed-feedback-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_feedback_command_persists_only_an_explicitly_attributed_event (test_cli.CliTests.test_feedback_command_persists_only_an_explicitly_attributed_event) ... FAIL\ntest_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... skipped 'Actual end-to-end audio gate'\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n======================================================================\nFAIL: test_feedback_command_persists_only_an_explicitly_attributed_event (test_cli.CliTests.test_feedback_command_persists_only_an_explicitly_attributed_event)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 19, in test_feedback_command_persists_only_an_explicitly_attributed_event\n    self.assertEqual(result.returncode,0,result.stderr)\nAssertionError: 2 != 0 : usage: __main__.py [-h] {new,resume,status} ...\n__main__.py: error: argument command: invalid choice: 'feedback' (choose from new, resume, status)\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.592s\n\nFAILED (failures=1, skipped=1)"
+  },
+  {
+    "label": "cli-attributed-feedback-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_feedback_command_persists_only_an_explicitly_attributed_event (test_cli.CliTests.test_feedback_command_persists_only_an_explicitly_attributed_event) ... ok\ntest_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... skipped 'Actual end-to-end audio gate'\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.642s\n\nOK (skipped=1)"
+  },
+  {
+    "label": "connected-default-preferences-and-screen-fast-suite",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": ".......s........................................ [ 32%]\n............................. [ 52%]\n...................sss...............................................                                                        [100%]\n142 passed, 4 skipped, 87 subtests passed in 2.94s"
+  },
+  {
+    "label": "targeted-revision-preserves-original-RED",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_feedback_command_persists_only_an_explicitly_attributed_event (test_cli.CliTests.test_feedback_command_persists_only_an_explicitly_attributed_event) ... ok\ntest_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... FAIL\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n======================================================================\nFAIL: test_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_cli.py\", line 57, in test_resume_renders_and_reuses_verified_audio_without_claiming_delivery\n    self.assertEqual(revised.returncode,0,revised.stderr)\nAssertionError: 2 != 0 : usage: __main__.py [-h] {new,resume,status,feedback,cleanup} ...\n__main__.py: error: argument command: invalid choice: 'revise' (choose from new, resume, status, feedback, cleanup)\n\n\n----------------------------------------------------------------------\nRan 5 tests in 11.717s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "targeted-revision-preserves-original-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_cli.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_feedback_command_persists_only_an_explicitly_attributed_event (test_cli.CliTests.test_feedback_command_persists_only_an_explicitly_attributed_event) ... ok\ntest_identical_new_briefs_get_distinct_request_folders (test_cli.CliTests.test_identical_new_briefs_get_distinct_request_folders) ... ok\ntest_new_run_reaches_a_persistent_plan_and_status_can_read_it (test_cli.CliTests.test_new_run_reaches_a_persistent_plan_and_status_can_read_it) ... ok\ntest_resume_renders_and_reuses_verified_audio_without_claiming_delivery (test_cli.CliTests.test_resume_renders_and_reuses_verified_audio_without_claiming_delivery) ... ok\ntest_symlinked_run_root_never_creates_directories_outside_ownership (test_cli.CliTests.test_symlinked_run_root_never_creates_directories_outside_ownership) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 22.036s\n\nOK"
+  },
+  {
+    "label": "explicit-human-gate-final-package-RED",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_approval.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_only_attributable_explicit_approval_can_make_a_separate_final_package (test_approval.ApprovalTests.test_only_attributable_explicit_approval_can_make_a_separate_final_package) ... FAIL\n\n======================================================================\nFAIL: test_only_attributable_explicit_approval_can_make_a_separate_final_package (test_approval.ApprovalTests.test_only_attributable_explicit_approval_can_make_a_separate_final_package)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_approval.py\", line 11, in test_only_attributable_explicit_approval_can_make_a_separate_final_package\n    self.assertTrue(callable(getattr(coordinator,'approve_run',None)))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.037s\n\nFAILED (failures=1)"
+  },
+  {
+    "label": "explicit-human-gate-final-package-GREEN",
+    "command": "MUSIC_REAL_AUDIO=1 /opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_approval.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_only_attributable_explicit_approval_can_make_a_separate_final_package (test_approval.ApprovalTests.test_only_attributable_explicit_approval_can_make_a_separate_final_package) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 11.366s\n\nOK"
+  },
+  {
+    "label": "canonical-engine-receipt-boundary-RED",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_coordinator_safety.py -v",
+    "expected_exit": 1,
+    "actual_exit": 1,
+    "output": "test_active_run_lease_prevents_a_second_real_coordinator_process (test_coordinator_safety.CoordinatorSafetyTests.test_active_run_lease_prevents_a_second_real_coordinator_process) ... ok\ntest_receipt_path_must_be_canonical_before_reading_its_contents (test_coordinator_safety.CoordinatorSafetyTests.test_receipt_path_must_be_canonical_before_reading_its_contents) ... ERROR\n\n======================================================================\nERROR: test_receipt_path_must_be_canonical_before_reading_its_contents (test_coordinator_safety.CoordinatorSafetyTests.test_receipt_path_must_be_canonical_before_reading_its_contents)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_coordinator_safety.py\", line 19, in test_receipt_path_must_be_canonical_before_reading_its_contents\n    resume(path)\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/music_pipeline/coordinator.py\", line 167, in resume\n    verify_render(receipt,brief,path)\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/music_pipeline/coordinator.py\", line 65, in verify_render\n    wav=Path(receipt['wav']).absolute()\n             ~~~~~~~^^^^^^^\nKeyError: 'wav'\n\n----------------------------------------------------------------------\nRan 2 tests in 0.097s\n\nFAILED (errors=1)"
+  },
+  {
+    "label": "canonical-engine-receipt-boundary-GREEN",
+    "command": "/opt/homebrew/bin/python3.12 -m unittest discover -s tests -p test_coordinator_safety.py -v",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "test_active_run_lease_prevents_a_second_real_coordinator_process (test_coordinator_safety.CoordinatorSafetyTests.test_active_run_lease_prevents_a_second_real_coordinator_process) ... ok\ntest_receipt_path_must_be_canonical_before_reading_its_contents (test_coordinator_safety.CoordinatorSafetyTests.test_receipt_path_must_be_canonical_before_reading_its_contents) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.072s\n\nOK"
+  },
+  {
+    "label": "all-current-fast-regressions",
+    "command": "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /opt/anaconda3/bin/python3 -m pytest -q -p no:cacheprovider",
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "output": "s.......s..........................................................................................sss.................................. [ 91%]\n.............                                                     [100%]\n144 passed, 5 skipped, 87 subtests passed in 2.05s"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "review",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "technical_pass": false,
+    "brief_adherence": false,
+    "audition_approved": false,
+    "rights_cleared": false,
+    "status": "EVIDENCE_REQUIRED"
+  },
+  "source_ids": [
+    "mc-ai-tell-audit",
+    "songsee"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

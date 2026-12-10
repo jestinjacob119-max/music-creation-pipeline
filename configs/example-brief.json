@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "genre_or_tradition": "folk",
+  "subject": "an illustrative departure from home",
+  "emotion": "hesitation developing into quiet resolve",
+  "vocal_type": "not_applicable",
+  "duration": 270,
+  "duration_range": [
+    240,
+    300
+  ],
+  "instrumental_vs_sung": "instrumental",
+  "lyrics_language": null,
+  "use": "research"
+}

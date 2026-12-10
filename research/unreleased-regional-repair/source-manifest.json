@@ -1,0 +1,15 @@
+{
+  "status": "ARCHIVE_ONLY_NOT_INSTALLED_NOT_QUALIFIED",
+  "files": [
+    {
+      "original_path": "music_pipeline/engines/regional.py",
+      "sha256": "0457b2fe22044be985366b4c1cde90b9177b226669e593e6b5ba192e9a3e4ab2",
+      "bytes": 5167
+    },
+    {
+      "original_path": "tests/test_regional.py",
+      "sha256": "76a4aea66ca83186ab8407d6a967fd1b8e0989ae97373bc0b986b5987744f2cb",
+      "bytes": 2976
+    }
+  ]
+}

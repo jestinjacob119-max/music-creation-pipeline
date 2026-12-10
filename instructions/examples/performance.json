@@ -1,0 +1,21 @@
+{
+  "example_kind": "AUTHORED_WORKED_EXAMPLE_NOT_MODEL_OUTPUT",
+  "stage": "performance",
+  "brief_ref": "example-frozen-brief-v1",
+  "status": "READY",
+  "choices": {
+    "timing_policy": "style_deliberate",
+    "groove": "straight",
+    "velocity_shape": "phrase arches",
+    "gate_policy": "articulation dependent",
+    "seed": 20261202
+  },
+  "source_ids": [
+    "mc-rhythm-groove",
+    "mc-rhythm-section",
+    "mc-style-citypop-rnb"
+  ],
+  "limitations": [
+    "Only verified controls may be compiled; actual audio and listening evidence remain separate."
+  ]
+}

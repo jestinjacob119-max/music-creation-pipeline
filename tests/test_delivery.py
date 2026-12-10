@@ -5,10 +5,7 @@ import tempfile
 import unittest
 import wave
 
-try:
-    from music_pipeline.delivery import export_piece
-except ImportError:
-    export_piece = None
+from music_pipeline.delivery import export_piece
 
 
 class DeliveryTests(unittest.TestCase):
@@ -26,7 +23,8 @@ class DeliveryTests(unittest.TestCase):
             destination = base / "completed-piece"
             result = export_piece(source, destination, description,
                                   ["instrumental", "unit fixture"],
-                                  {"status": "UNIT_FIXTURE_NOT_MUSIC"})
+                                  {"status": "UNIT_FIXTURE_NOT_MUSIC"},
+                                  output_root=base)
             self.assertEqual(result, destination)
             self.assertEqual((destination / "music.wav").read_bytes(), source.read_bytes())
             self.assertTrue((destination / "Description.md").is_file(), "Corrected Description.md filename is required")
@@ -56,7 +54,7 @@ class DeliveryTests(unittest.TestCase):
                 destination = base / "must-not-be-written"
                 with self.assertRaisesRegex(ValueError, "170.*190"):
                     export_piece(source, destination, " ".join(["fixture"] * count),
-                                 ["instrumental"], {})
+                                 ["instrumental"], {}, output_root=base)
                 self.assertFalse(destination.exists())
                 self.assertEqual(list(base.glob(".music-delivery-*")), [])
 
@@ -74,7 +72,7 @@ class DeliveryTests(unittest.TestCase):
             before = destination.stat().st_ino
             with self.assertRaises(FileExistsError):
                 export_piece(source, destination, " ".join(["fixture"] * 180),
-                             ["instrumental"], {})
+                             ["instrumental"], {}, output_root=base)
             self.assertEqual(destination.stat().st_ino, before)
             self.assertEqual(list(destination.iterdir()), [])
 
@@ -85,15 +83,6 @@ if __name__ == "__main__":
 
 
 import unittest
-from pathlib import Path
-import tempfile
-import wave
-import os
-
-try:
-    from music_pipeline.delivery import export_piece
-except ImportError:
-    export_piece = None
 
 # Approved tag vocabulary for provenance validation
 PROVEN_TAGS = {"instrumental", "vocals", "remix", "live", "demo", "unit fixture"}
@@ -115,7 +104,7 @@ class DeliveryHardeningTests(unittest.TestCase):
                 audio.writeframes(b"\x01\x00" * 8000)
             destination = base / "empty-tags"
             with self.assertRaises(ValueError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), [], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), [], {}, output_root=base)
             self.assertFalse(destination.exists())
 
     def test_duplicate_tag_rejected(self):
@@ -130,7 +119,7 @@ class DeliveryHardeningTests(unittest.TestCase):
                 audio.writeframes(b"\x01\x00" * 8000)
             destination = base / "dup-tags"
             with self.assertRaises(ValueError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental", "instrumental"], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental", "instrumental"], {}, output_root=base)
             self.assertFalse(destination.exists())
 
     def test_control_character_in_tag_rejected(self):
@@ -145,7 +134,7 @@ class DeliveryHardeningTests(unittest.TestCase):
                 audio.writeframes(b"\x01\x00" * 8000)
             destination = base / "ctrl-tag"
             with self.assertRaises(ValueError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), ["instr\x00mental"], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), ["instr\x00mental"], {}, output_root=base)
             self.assertFalse(destination.exists())
 
     def test_comma_in_tag_name_rejected(self):
@@ -160,7 +149,7 @@ class DeliveryHardeningTests(unittest.TestCase):
                 audio.writeframes(b"\x01\x00" * 8000)
             destination = base / "comma-tag"
             with self.assertRaises(ValueError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), ["inst,ru-mental"], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), ["inst,ru-mental"], {}, output_root=base)
             self.assertFalse(destination.exists())
 
     def test_unknown_tag_unverified_provenance(self):
@@ -176,7 +165,7 @@ class DeliveryHardeningTests(unittest.TestCase):
             destination = base / "unknown-tag"
             provenance = {"provenance": "UNVERIFIED"}
             result = export_piece(source, destination, " ".join(["fixture"] * 180),
-                                  ["unknown-genre"], provenance)
+                                  ["unknown-genre"], provenance, output_root=base)
             self.assertEqual(result, destination)
             receipt = json.loads((destination / "production.json").read_text())
             self.assertEqual(receipt["provenance"], provenance)
@@ -195,7 +184,7 @@ class DeliveryHardeningTests(unittest.TestCase):
                 pass
             destination = base / "must-not-be-written"
             with self.assertRaises(ValueError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental"], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental"], {}, output_root=base)
             self.assertFalse(destination.exists())
 
     def test_destination_outside_output_root_rejected(self):
@@ -252,7 +241,7 @@ class DeliveryHardeningTests(unittest.TestCase):
             destination.mkdir(parents=True, exist_ok=True)
             # First call should fail
             with self.assertRaises(FileExistsError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental"], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental"], {}, output_root=base)
             # Target must still exist and be unchanged
             self.assertTrue(destination.exists())
             self.assertEqual(list(destination.iterdir()), [])
@@ -274,7 +263,7 @@ class DeliveryHardeningTests(unittest.TestCase):
             (destination / "production.json").write_text(json.dumps({"old": "data"}))
             # Run exporter - should preserve existing target or fail cleanly
             with self.assertRaises(FileExistsError):
-                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental"], {})
+                export_piece(source, destination, " ".join(["fixture"] * 180), ["instrumental"], {}, output_root=base)
             # Existing target should be preserved unchanged
             self.assertTrue(destination.exists())
             self.assertEqual((destination / "music.wav").read_bytes(), b"\x02\x00" * 8000)
@@ -284,4 +273,4 @@ class DeliveryHardeningTests(unittest.TestCase):
         destination = Path(tempfile.mktemp(prefix="delivery-no-source"))
         destination.parent.mkdir(parents=True, exist_ok=True)
         with self.assertRaises(FileNotFoundError):
-            export_piece(Path("/nonexistent/file.wav"), destination, " ".join(["fixture"] * 180), ["instrumental"], {})
+            export_piece(Path("/nonexistent/file.wav"), destination, " ".join(["fixture"] * 180), ["instrumental"], {}, output_root=destination.parent)

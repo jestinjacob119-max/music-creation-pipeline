@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "music-composer",
+  "stage": "motif",
+  "styles": [
+    "general"
+  ],
+  "disposition": "CONDITIONAL_TOOL",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/music-composer/SKILL.md",
+    "sha256": "30992b7b2b6eb33057b7d88e2de4f8f29116e17292d11d9906cc092e766701a1",
+    "revision": "sha256:30992b7b2b6eb33057b7d88e2de4f8f29116e17292d11d9906cc092e766701a1",
+    "line_start": 41,
+    "line_end": 54
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Preserve the supplied direction and duration; critic scores shortlist rather than prove musical quality."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "MIT-0",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Generate two short concepts under one brief and retain uncertainty until a real comparison.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "references/composer-protocol.md",
+      "exists": true
+    },
+    {
+      "path": "references/song-recipes.json",
+      "exists": true
+    },
+    {
+      "path": "scripts/critique_song.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/generate_audition.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/generate_song.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/record_audition.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/record_preference.py",
+      "exists": true
+    },
+    {
+      "path": "scripts/render_audio.py",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

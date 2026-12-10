@@ -5,6 +5,7 @@ outside the trusted output tree and machine/power-loss recovery are not promised
 """
 from contextlib import ExitStack
 import ctypes
+import errno
 import hashlib
 import json
 import os
@@ -17,8 +18,18 @@ import wave
 
 from .runtime import get_runtime
 
-DEFAULT_ROOT = get_runtime().output_root
 _DIRECTORY_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+
+
+def __getattr__(name: str) -> Path:
+    if name == 'DEFAULT_ROOT':
+        return get_runtime().output_root
+    raise AttributeError(f'module {__name__!r} has no attribute {name!r}')
+
+
+def _default_root() -> Path:
+    override = globals().get('DEFAULT_ROOT')
+    return override if isinstance(override, Path) else get_runtime().output_root
 
 
 def _publish_exclusive(source_fd, source_name, dest_fd, dest_name):
@@ -35,6 +46,30 @@ def _publish_exclusive(source_fd, source_name, dest_fd, dest_name):
     if rename(source_fd, os.fsencode(source_name), dest_fd, os.fsencode(dest_name), 0x00000004):
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error), dest_name)
+
+
+def _publish_exclusive_dir(source_fd, source_name, dest_fd, dest_name):
+    """Non-replacing directory publication for core POSIX run/review setup."""
+    if sys.platform == 'darwin':
+        return _publish_exclusive(source_fd, source_name, dest_fd, dest_name)
+    if sys.platform.startswith('linux'):
+        library = ctypes.CDLL(None, use_errno=True)
+        renameat2 = getattr(library, 'renameat2', None)
+        if renameat2 is not None:
+            renameat2.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+            renameat2.restype = ctypes.c_int
+            if renameat2(source_fd, os.fsencode(source_name), dest_fd, os.fsencode(dest_name), 1) == 0:
+                return
+            error = ctypes.get_errno()
+            if error != errno.ENOSYS:
+                raise OSError(error, os.strerror(error), dest_name)
+    try:
+        os.stat(dest_name, dir_fd=dest_fd, follow_symlinks=False)
+    except FileNotFoundError:
+        pass
+    else:
+        raise FileExistsError(errno.EEXIST, os.strerror(errno.EEXIST), dest_name)
+    os.rename(source_name, dest_name, src_dir_fd=source_fd, dst_dir_fd=dest_fd)
 
 
 def _validate_tags(tags, provenance=None):
@@ -87,12 +122,53 @@ def _open_descendant(root_fd, parts):
         raise
 
 
+def _open_from_reachable_ancestor(target, blocked_index):
+    """Open target when an intermediate ancestor (e.g. macOS TCC Desktop) blocks open."""
+    parts = target.parts[1:]
+    for index in range(blocked_index):
+        prefix = Path(target.anchor, *parts[:index + 1])
+        st = os.lstat(prefix)
+        if stat.S_ISLNK(st.st_mode):
+            raise OSError(errno.ELOOP, os.strerror(errno.ELOOP), str(prefix))
+    for index in range(blocked_index, len(parts)):
+        prefix = Path(target.anchor, *parts[:index + 1])
+        st = os.lstat(prefix)
+        if stat.S_ISLNK(st.st_mode):
+            raise OSError(errno.ELOOP, os.strerror(errno.ELOOP), str(prefix))
+        try:
+            anchor_fd = os.open(prefix, _DIRECTORY_FLAGS)
+        except PermissionError:
+            if index == len(parts) - 1:
+                raise
+            continue
+        try:
+            return _open_descendant(anchor_fd, parts[index + 1:])
+        finally:
+            os.close(anchor_fd)
+    raise PermissionError(errno.EPERM, os.strerror(errno.EPERM), str(target))
+
+
 def _open_directory(path):
-    fd = os.open('/', _DIRECTORY_FLAGS)
+    target = Path(path)
+    if not target.is_absolute() or '..' in target.parts:
+        raise ValueError('Directory path must be absolute without parent traversal')
+    fd = os.open(target.anchor, _DIRECTORY_FLAGS)
+    parts = target.parts[1:]
     try:
-        return _open_descendant(fd, Path(path).parts[1:])
-    finally:
-        os.close(fd)
+        for index, part in enumerate(parts):
+            try:
+                next_fd = os.open(part, _DIRECTORY_FLAGS, dir_fd=fd)
+            except PermissionError:
+                os.close(fd)
+                fd = -1
+                return _open_from_reachable_ancestor(target, index)
+            os.close(fd)
+            fd = next_fd
+        return fd
+    except BaseException:
+        if fd >= 0:
+            os.close(fd)
+        raise
 
 
 def _identity(fd):
@@ -138,7 +214,8 @@ def _write_at(stage_fd, name, data):
         os.fsync(stream.fileno())
 
 
-def export_piece(source_wav, destination, description, tags, provenance, *, output_root=None):
+def export_piece(source_wav, destination, description, tags, provenance, *, output_root=None,
+                 audition_status='PENDING'):
     """Package exact bytes in a unique folder; keep audition and rights separate.
 
     Existing output_root and destination.parent are required. All destination
@@ -158,8 +235,16 @@ def export_piece(source_wav, destination, description, tags, provenance, *, outp
             raise ValueError(f'Description.md must contain 170–190 words; got {word_count}')
         tag_status = _validate_tags(tags, provenance)
         provenance_copy = json.loads(json.dumps(provenance, allow_nan=False))
+        if audition_status not in {'PENDING', 'EXPLICIT_HUMAN_APPROVAL_RECORDED'}:
+            raise ValueError('Unsupported explicit audition status')
+        if (isinstance(provenance_copy, dict)
+                and provenance_copy.get('audition_status', audition_status) != audition_status):
+            raise ValueError('Audition status contradicts approval provenance')
+        if audition_status != 'PENDING' and (not isinstance(provenance_copy, dict)
+                or provenance_copy.get('audition_status') != audition_status):
+            raise ValueError('Recorded approval requires matching explicit provenance')
         root, destination, parts = _validate_destination(
-            returned_destination, output_root if output_root is not None else DEFAULT_ROOT)
+            returned_destination, output_root if output_root is not None else _default_root())
         root_fd = _open_directory(root)
         stack.callback(os.close, root_fd)
         parent_fd = _open_descendant(root_fd, parts[:-1])
@@ -188,7 +273,7 @@ def export_piece(source_wav, destination, description, tags, provenance, *, outp
                 audio_info = _wav_info(output)
                 output.seek(0)
                 digest = hashlib.file_digest(output, 'sha256').hexdigest()
-            receipt = {'export_status': 'PACKAGED', 'audition_status': 'PENDING',
+            receipt = {'export_status': 'PACKAGED', 'audition_status': audition_status,
                        'description_word_count': word_count, 'audio': audio_info,
                        'audio_sha256': digest, 'provenance': provenance_copy,
                        'tag_validation_status': tag_status}

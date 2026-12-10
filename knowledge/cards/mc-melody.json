@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "mc-melody",
+  "stage": "motif",
+  "styles": [
+    "general"
+  ],
+  "disposition": "ADAPTED_REFERENCE",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-melody/SKILL.md",
+    "sha256": "cfa4ec9b32ff17f94b880ded46b1b358c39895844745320ca62f25e8a903617d",
+    "revision": "sha256:cfa4ec9b32ff17f94b880ded46b1b358c39895844745320ca62f25e8a903617d",
+    "line_start": 49,
+    "line_end": 59
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Specify register, actual performer range, climax location and contour intention."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Climax positions and phrase shapes are contextual, not mandatory fractions of every piece.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Write two phrases with rests in a verified range and explain their contour contrast.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "brief_ref",
+    "status",
+    "choices",
+    "source_ids",
+    "limitations"
+  ],
+  "properties": {
+    "stage": {
+      "const": "mix"
+    },
+    "brief_ref": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "NEEDS_INPUT",
+        "UNSUPPORTED"
+      ]
+    },
+    "choices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foreground",
+        "treatment",
+        "space",
+        "master_intent",
+        "target_lufs"
+      ],
+      "properties": {
+        "foreground": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "treatment": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "space": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "master_intent": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "target_lufs": {
+          "type": "integer"
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 10000
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

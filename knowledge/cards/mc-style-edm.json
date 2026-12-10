@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "mc-style-edm",
+  "stage": "plan",
+  "styles": [
+    "electronic"
+  ],
+  "disposition": "ADAPTED_REFERENCE",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-edm/SKILL.md",
+    "sha256": "8723e71df930b45b34fba377c604fe55bbfe282b188160995646fdce89973d6f",
+    "revision": "sha256:8723e71df930b45b34fba377c604fe55bbfe282b188160995646fdce89973d6f",
+    "line_start": 40,
+    "line_end": 50
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Specify listening setting, electronic substyle, melodic role and grid policy."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Fully quantized performance can be intentional; no compulsory off-grid part.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Plan a build/drop or alternative electronic arc with intentional quantization.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "../mc-sound-design/reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "prior_models": [],
+  "prior_server_reachable": false,
+  "server_started_by_this_task": true,
+  "owned_model_identifier": "music-pipeline-completion-9b",
+  "bind_requested": "127.0.0.1",
+  "observed": {
+    "output": "[{\"type\":\"llm\",\"modelKey\":\"qwen3.5-9b-uncensored-hauhaucs-aggressive\",\"format\":\"gguf\",\"displayName\":\"Qwen3.5 9B Uncensored HauhauCS Aggressive\",\"publisher\":\"HauhauCS\",\"path\":\"HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf\",\"sizeBytes\":6548748672,\"indexedModelIdentifier\":\"HauhauCS/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf\",\"deviceIdentifier\":null,\"paramsString\":\"9B\",\"architecture\":\"qwen35\",\"quantization\":{\"name\":\"Q4_K_M\",\"bits\":4},\"engine\":\"llama.cpp\",\"identifier\":\"music-pipeline-completion-9b\",\"ttlMs\":1800000,\"lastUsedTime\":1796207735218,\"vision\":true,\"trainedForToolUse\":true,\"maxContextLength\":262144,\"contextLength\":8192,\"status\":\"idle\",\"queued\":0,\"parallel\":1,\"engineConfigFileEnabled\":false}]\nCOMMAND   PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nBionic  32531 jestin  106u  IPv4 0xe2820aafa0ee2a21      0t0  TCP 127.0.0.1:1234 (LISTEN)",
+    "exit_code": 0,
+    "error": null
+  },
+  "estimated_gpu_memory_gib": 7.16,
+  "context_requested": 8192,
+  "ttl_seconds": 1800
+}

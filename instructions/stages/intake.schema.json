@@ -1,0 +1,92 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "stage",
+    "brief_ref",
+    "status",
+    "choices",
+    "source_ids",
+    "limitations"
+  ],
+  "properties": {
+    "stage": {
+      "const": "intake"
+    },
+    "brief_ref": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "status": {
+      "enum": [
+        "READY",
+        "NEEDS_INPUT",
+        "UNSUPPORTED"
+      ]
+    },
+    "choices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "genre_or_tradition",
+        "subject_emotional_journey",
+        "duration",
+        "instrumental_vs_sung",
+        "lyrics_language",
+        "use"
+      ],
+      "properties": {
+        "genre_or_tradition": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "subject_emotional_journey": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "duration": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "instrumental_vs_sung": {
+          "enum": [
+            "instrumental",
+            "sung",
+            "mixed"
+          ]
+        },
+        "lyrics_language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "use": {
+          "enum": [
+            "research",
+            "publication",
+            "commercial"
+          ]
+        }
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "uniqueItems": true
+    },
+    "limitations": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "string",
+        "maxLength": 10000
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

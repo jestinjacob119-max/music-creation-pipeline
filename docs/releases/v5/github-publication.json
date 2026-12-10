@@ -1,0 +1,43 @@
+{
+  "status": "PUBLISHED_PRIVATE_RESEARCH_RELEASE_ALL_ASSETS_VERIFIED",
+  "id": 467650520,
+  "url": "https://github.com/jestinjacob119-max/music-creation-pipeline/releases/tag/local-v5-20261203",
+  "tag": "local-v5-20261203",
+  "draft": false,
+  "prerelease": true,
+  "asset_count": 4,
+  "asset_bytes": 103740971,
+  "assets": [
+    {
+      "id": 826907889,
+      "name": "ASSET-MANIFEST.json",
+      "bytes": 12853,
+      "sha256": "16d36352b80367e0a2a92a9a6b4e6f40414ddad067176c63353f63aecbf75ac4"
+    },
+    {
+      "id": 826907873,
+      "name": "orchestra-editable-companions.zip",
+      "bytes": 163114,
+      "sha256": "3e4baf078b1546829f1cd677b5e7fd08af7e25a46af5735ce880feb9e4a21b4a"
+    },
+    {
+      "id": 827877204,
+      "name": "orchestra-long-original.wav",
+      "bytes": 68659302,
+      "sha256": "ebab183c93f6b23acc38099c72c2bf5c66ca46d4e3e9694e1badbd5420365e47"
+    },
+    {
+      "id": 827875617,
+      "name": "orchestra-short-original.wav",
+      "bytes": 34905702,
+      "sha256": "63acfa460a4d806e71869d1bebf41b77a559b81473c049115d4e7b8c8421c282"
+    }
+  ],
+  "remote_sha256_match_all_assets": true,
+  "small_companion_downloads_verified": true,
+  "editable_original_file_hashes_verified": 58,
+  "large_wavs_verified_by_github_server_digests": true,
+  "local_wavs_full_decode_checked": true,
+  "lfs_used": false,
+  "all_local_large_files_backed_up": false
+}

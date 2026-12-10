@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "mc-workflow",
+  "stage": "intake",
+  "styles": [
+    "general"
+  ],
+  "disposition": "ADAPTED_REFERENCE",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-workflow/SKILL.md",
+    "sha256": "0cacb929b309b22ed9fc55260faac6c6fb2db4fbf78a93177e19880199ff0ff1",
+    "revision": "sha256:0cacb929b309b22ed9fc55260faac6c6fb2db4fbf78a93177e19880199ff0ff1",
+    "line_start": 34,
+    "line_end": 49
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Persist stage products and check their gates before compiling a complete specification."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws. Do not force asymmetric section lengths or a chromatic chord into every tradition.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Trace one accepted brief through artifacts and record a deliberately unsupported control.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "ARR-SPEC.schema.md",
+      "exists": true
+    },
+    {
+      "path": "ARR-SPEC.template.yaml",
+      "exists": true
+    },
+    {
+      "path": "backends.yaml",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

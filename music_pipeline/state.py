@@ -3,18 +3,16 @@
 
 from __future__ import annotations
 
-import json
 import os
 from dataclasses import dataclass, field
-from enum import Enum, auto
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 from .contracts import (
     RunState,
-    TransitionError,
+    TransitionError as TransitionError,
     transition,
-    create_run,
+    create_run as create_run,
     _atomic_persist_run,
 )
 
@@ -87,8 +85,22 @@ def load_run(path: Path) -> Dict[str, Any]:
     if not state_file.exists():
         raise FileNotFoundError(f"Run manifest not found: {state_file}")
 
-    with open(state_file, "r", encoding="utf-8") as f:
-        raw = json.load(f)
+    import stat
+    from .delivery import _open_directory
+    from .owned_records import strict_json
+    directory = _open_directory(path.absolute())
+    try:
+        fd = os.open(RUN_STATE_FILENAME, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+                     dir_fd=directory)
+        with os.fdopen(fd, 'r', encoding='utf-8') as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ValueError('Run state must be a regular file')
+            content = stream.read(1_048_577)
+            if len(content) > 1_048_576:
+                raise ValueError('Run state exceeds the one-megabyte limit')
+            raw = strict_json(content)
+    finally:
+        os.close(directory)
 
     # Basic schema validation
     if not isinstance(raw, dict):
@@ -99,21 +111,22 @@ def load_run(path: Path) -> Dict[str, Any]:
         raise ValueError("run['state'] must be a string")
 
     try:
-        run_state = RunState[state_name]
+        RunState[state_name]
     except KeyError:
         raise ValueError(f"Unknown RunState name: {state_name!r}")
 
     revision = raw.get("revision")
-    if not isinstance(revision, int):
+    if type(revision) is not int or revision < 1:
         raise ValueError("run['revision'] must be an integer")
 
     brief = raw.get("brief")
     if not isinstance(brief, dict):
         raise ValueError("run['brief'] must be a dict")
 
-    # Ensure _path is set to the loading path if missing
-    if "_path" not in raw:
-        raw["_path"] = str(path)
+    # Stored paths are untrusted; pin persistence to the actual opened run.
+    raw['_path'] = str(path.absolute())
+    raw['_loaded_revision'] = revision
+    raw['_loaded_state'] = state_name
 
     return raw
 
@@ -128,7 +141,24 @@ def save_run(run: Dict[str, Any]) -> None:
     if not path.exists():
         raise FileNotFoundError(f"Run root does not exist: {path}")
 
-    _atomic_persist_run(path / RUN_STATE_FILENAME, run)
+    from copy import deepcopy
+    candidate = deepcopy(run)
+    expected_revision = candidate.pop('_loaded_revision', candidate['revision'])
+    expected_state = candidate.pop('_loaded_state', candidate['state'])
+    if candidate['state'] != expected_state:
+        prior = {**candidate, 'state': expected_state, 'revision': expected_revision}
+        prior.pop('_path', None)
+        # The general save API cannot bypass the transition/evidence gates.
+        checked = transition(prior, RunState[expected_state], RunState[candidate['state']],
+                             candidate.get('evidence', {}))
+        candidate['revision'] = checked['revision']
+    else:
+        candidate['revision'] = expected_revision + 1
+    _atomic_persist_run(path / RUN_STATE_FILENAME, candidate,
+                        expected_revision=expected_revision, expected_state=expected_state)
+    run.update(candidate)
+    run['_loaded_revision'] = candidate['revision']
+    run['_loaded_state'] = candidate['state']
 
 
 def brief_path(path: Path) -> Path:
@@ -138,82 +168,46 @@ def brief_path(path: Path) -> Path:
 
 def evidence_path(path: Path, stage: str) -> Path:
     """Return the path to the evidence JSON file for a given stage."""
-    ev_dir = path / "evidence"
-    ev_dir.mkdir(parents=True, exist_ok=True)
-    return ev_dir / f"{stage}.json"
+    import re
+    if not isinstance(stage, str) or not re.fullmatch(r'[a-z][a-z0-9_-]{0,63}', stage):
+        raise ValueError('Evidence stage must be a bounded identifier, never a path')
+    from .delivery import _open_directory
+    run_fd = _open_directory(path.absolute())
+    try:
+        try:
+            os.mkdir("evidence", 0o700, dir_fd=run_fd)
+        except FileExistsError:
+            pass
+        ev_fd = os.open("evidence", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=run_fd)
+        os.close(ev_fd)
+    finally:
+        os.close(run_fd)
+    return path / "evidence" / f"{stage}.json"
 
 
 def write_evidence(path: Path, stage: str, envelope: EvidenceEnvelope) -> None:
     """Write an EvidenceEnvelope to the run's evidence folder atomically."""
     p = evidence_path(path, stage)
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(envelope.to_dict(), f, indent=2, sort_keys=True)
-        f.flush()
-        os.fsync(f.fileno())
+    _atomic_persist_run(p, envelope.to_dict())
 
 
 def read_evidence(path: Path, stage: str) -> EvidenceEnvelope:
     """Read an EvidenceEnvelope from the run's evidence folder."""
+    from .owned_records import read_record, strict_json
     p = evidence_path(path, stage)
-    if not p.exists():
+    try:
+        raw, _ = read_record(p, 1_048_576)
+    except FileNotFoundError:
         return EvidenceEnvelope(stage=stage)
-    with open(p, "r", encoding="utf-8") as f:
-        d = json.load(f)
+    d = strict_json(raw)
+    if not isinstance(d, dict):
+        raise ValueError("Evidence envelope must be a JSON object")
     return EvidenceEnvelope.from_dict(d)
 
 
 # ---------------------------------------------------------------------------
 # State-transition convenience wrappers
 # ---------------------------------------------------------------------------
-
-def next_state(current: RunState, evidence: Dict[str, Any], *, allow_revision: bool = False) -> RunState:
-    """Determine the next valid RunState from the current state given evidence.
-
-    This is a simplified decision helper; the full graph is in contracts._TRANSITION_GRAPH.
-    If allow_revision is True and the current state supports a REVISION exit,
-    REVISION is returned when evidence suggests the current plan needs reworking.
-
-    Raises ValueError if no valid next state can be determined.
-    """
-    # Simple policy: advance along the monotonic pipeline unless evidence
-    # suggests a revision is needed.
-    order = [
-        RunState.NEEDS_BRIEF,
-        RunState.CAPABILITY_CHECK,
-        RunState.RESEARCH,
-        RunState.PLAN,
-        RunState.CANDIDATES,
-        RunState.ARRANGE,
-        RunState.RENDER,
-        RunState.TECHNICAL_REVIEW,
-        RunState.AUDITION_PENDING,
-    ]
-
-    try:
-        idx = order.index(current)
-    except ValueError:
-        raise ValueError(f"current state {current!r} not in known pipeline order")
-
-    # If at AUDITION_PENDING, evidence may push to DELIVERED or REVISION
-    if current == RunState.AUDITION_PENDING:
-        if evidence.get("audition_approved") is True:
-            return RunState.DELIVERED
-        if evidence.get("audition_pending_revision") is True:
-            return RunState.REVISION
-        # Default: stay in AUDITION_PENDING (no transition decision yet)
-        return current
-
-    # If revision is requested and allowed
-    if allow_revision and current == RunState.RENDER:
-        if evidence.get("needs_revision") is True:
-            return RunState.REVISION
-
-    # Advance one step if not at the end
-    if idx + 1 < len(order):
-        return order[idx + 1]
-
-    # At CLEANED or DELIVERED — stay put
-    return current
 
 
 def attempt_transition(
@@ -231,6 +225,4 @@ def attempt_transition(
     violated.
     """
     run = load_run(run_path)
-    updated = transition(run, expected_state, next_state, evidence)
-    save_run(updated)
-    return updated
+    return transition(run, expected_state, next_state, evidence)

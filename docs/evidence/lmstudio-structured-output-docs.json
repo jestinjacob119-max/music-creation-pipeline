@@ -1,0 +1,26 @@
+{
+  "url": "https://lmstudio.ai/docs/developer/openai-compat/structured-output",
+  "sha256": "ab69109224ff5673291a283478bd56abbe175c92d26da1e7227d8b6bbd204268",
+  "excerpts": [
+    {
+      "term": "json_schema",
+      "found": true,
+      "excerpt": "class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">      &quot;type&quot;: &quot;json_schema&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">      &quot;json_schema&quot;: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">        &quot;name&quot;: &quot;joke_response&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">        &quot;strict&quot;: &quot;true&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dar"
+    },
+    {
+      "term": "response_format",
+      "found": true,
+      "excerpt": "/span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">    &quot;response_format&quot;: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">      &quot;type&quot;: &quot;json_schema&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">      &quot;json_schema&quot;: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">        &quot;name&quot;: &quot;joke_response&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--"
+    },
+    {
+      "term": "strict",
+      "found": true,
+      "excerpt": "n></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">        &quot;strict&quot;: &quot;true&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">        &quot;schema&quot;: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">          &quot;type&quot;: &quot;object&quot;,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">          &quot;properties&quot;: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9E"
+    },
+    {
+      "term": "temperature",
+      "found": true,
+      "excerpt": "/span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">    &quot;temperature&quot;: 0.7,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">    &quot;max_tokens&quot;: 50,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">    &quot;stream&quot;: false</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">  }&#x27;</span></span></code></pre></div></figure>\n<p>All parameters recognized by <code>/v1/chat/completions</code> will be honored, and the J"
+    }
+  ]
+}

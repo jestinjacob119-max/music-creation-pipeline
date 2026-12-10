@@ -1,0 +1,14 @@
+{
+  "url": "https://raw.githubusercontent.com/OpenScore/StringQuartets/2614b0b2958dd1ce3f52e172a43e5f4d0e29570f/scores/Beethoven%2C_Ludwig_van/String_Quartet_No.1%2C_Op.18_No.1/sq8071278.mxl",
+  "repository_revision": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+  "repository_path": "scores/Beethoven,_Ludwig_van/String_Quartet_No.1,_Op.18_No.1/sq8071278.mxl",
+  "archive_sha256": "4d826dc1397e8346e164be0b4492ede834b6827fb2c087e601a247bde0ea17ac",
+  "archive_bytes": 240096,
+  "xml_member": "sq8071278.xml",
+  "xml_sha256": "533860a768ab6a9eb91337dd997f2eeb759cd4dcd1caef29bedde22c466fa558",
+  "xml_bytes": 6631602,
+  "license_evidence": "README.md and LICENSE.txt at the same pinned revision",
+  "recording": "NONE; score-derived study only",
+  "normalization": "Removed the exact standard MusicXML 3.1 external DOCTYPE offline; no DTD fetched; source archive unchanged.",
+  "normalized_xml_sha256": "0da62ae13374ec63f4feeaa31a2488b7bc8dcf69f32d5a13820061a28957d476"
+}

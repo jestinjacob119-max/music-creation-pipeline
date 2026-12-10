@@ -1,0 +1,19 @@
+{
+  "final_package_tamper_regression": {
+    "output": "test_only_attributable_explicit_approval_can_make_a_separate_final_package (test_approval.ApprovalTests.test_only_attributable_explicit_approval_can_make_a_separate_final_package) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 11.123s\n\nOK",
+    "exit_code": 0,
+    "error": null
+  },
+  "exact_version_inventory_red": {
+    "output": "test_changed_snapshot_and_component_traversal_cannot_be_promoted (test_versions.VersionTests.test_changed_snapshot_and_component_traversal_cannot_be_promoted) ... ok\ntest_staged_promotion_changes_the_executed_component_and_rollback_restores_it (test_versions.VersionTests.test_staged_promotion_changes_the_executed_component_and_rollback_restores_it) ... ok\ntest_unlisted_code_or_bytecode_invalidates_a_verified_snapshot (test_versions.VersionTests.test_unlisted_code_or_bytecode_invalidates_a_verified_snapshot) ... FAIL\n\n======================================================================\nFAIL: test_unlisted_code_or_bytecode_invalidates_a_verified_snapshot (test_versions.VersionTests.test_unlisted_code_or_bytecode_invalidates_a_verified_snapshot)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/jestin/Desktop/OutPut/Music-Work/Music-Creation-Pipeline/.worktrees/completion/tests/test_versions.py\", line 15, in test_unlisted_code_or_bytecode_invalidates_a_verified_snapshot\n    with self.assertRaisesRegex(ValueError,'inventory'):verify_version(root/'versions','baseline')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 3 tests in 0.072s\n\nFAILED (failures=1)",
+    "exit_code": 1,
+    "error": null
+  },
+  "exact_version_inventory_green": {
+    "output": "test_changed_snapshot_and_component_traversal_cannot_be_promoted (test_versions.VersionTests.test_changed_snapshot_and_component_traversal_cannot_be_promoted) ... ok\ntest_staged_promotion_changes_the_executed_component_and_rollback_restores_it (test_versions.VersionTests.test_staged_promotion_changes_the_executed_component_and_rollback_restores_it) ... ok\ntest_unlisted_code_or_bytecode_invalidates_a_verified_snapshot (test_versions.VersionTests.test_unlisted_code_or_bytecode_invalidates_a_verified_snapshot) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.093s\n\nOK\ntest_launcher_executes_verified_active_snapshot_and_rollback (test_launch.LaunchTests.test_launcher_executes_verified_active_snapshot_and_rollback) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.265s\n\nOK\ns.......s.............................................................................................sss.................................................                                                [100%]\n149 passed, 5 skipped, 87 subtests passed in 2.55s",
+    "exit_code": 0,
+    "error": null
+  },
+  "source_snapshot_note": "All 37 source snapshots were persisted and validated after the interrupted migration. Installed live skills were not rolled back.",
+  "scope": "Parent reproduced gaps missed by the independent review and closed them with failing-then-passing regressions."
+}

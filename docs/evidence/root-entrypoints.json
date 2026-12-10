@@ -1,0 +1,5 @@
+{
+  "output": "usage: music_pipeline [-h]\n                      {new,resume,status,feedback,cleanup,revise,approve} ...\n\nOffline music research pipeline\n\npositional arguments:\n  {new,resume,status,feedback,cleanup,revise,approve}\n\noptions:\n  -h, --help            show this help message and exit\ns.......s.............................................................................................sss.................................................                                                [100%]\n149 passed, 5 skipped, 87 subtests passed in 2.52s",
+  "exit_code": 0,
+  "error": null
+}

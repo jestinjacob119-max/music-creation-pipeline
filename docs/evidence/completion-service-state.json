@@ -1,0 +1,5 @@
+{
+  "output": "Model \"music-pipeline-completion-9b\" unloaded.\nStopped the server on port 1234.\nNo models are currently loaded.\n\nTo load a model, run:\n\n    lms load <model path>\nThe server is not running.",
+  "exit_code": 1,
+  "error": null
+}

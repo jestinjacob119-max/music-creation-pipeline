@@ -7,8 +7,6 @@ from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
-import tempfile
 
 import pytest
 
@@ -16,15 +14,11 @@ from music_pipeline.state import (
     RunState,
     TransitionError,
     transition,
-    create_run,
-    EvidenceEnvelope,
     load_run,
     save_run,
-    brief_path,
     evidence_path,
     write_evidence,
     read_evidence,
-    next_state,
     attempt_transition,
 )
 
@@ -90,7 +84,9 @@ class TestTransitionGraph:
         (run_path / "state.json").write_text(json.dumps(run))
 
         updated = transition(run, RunState.AUDITION_PENDING, RunState.DELIVERED,
-                             {"audition_approved": True})
+                             {"audition_approved": True, "approval_source": "human",
+                              "approved_by": "fixture listener", "technical_pass": True,
+                              "brief_adherence_pass": True, "rights_status": "RESEARCH_ALLOWED"})
         assert updated["state"] == RunState.DELIVERED.name
         assert updated["revision"] == 6
 
@@ -259,12 +255,11 @@ class TestPersistence:
 
         original_rename = os.rename
 
-        def tracking_rename(src, dst):
+        def tracking_rename(src, dst, **kwargs):
             called["rename"] = (src, dst)
-            return original_rename(src, dst)
+            return original_rename(src, dst, **kwargs)
 
         monkeypatch.setattr(os, "rename", tracking_rename)
-        monkeypatch.setattr(os, "fsync", lambda fd: None)
 
         save_run(run)
 
@@ -280,7 +275,7 @@ class TestPersistence:
             checksums={"audio.wav": "abc123"},
             notes="test notes",
         )
-        p = evidence_path(tmp_path, "capability_check")
+        evidence_path(tmp_path, "capability_check")
         write_evidence(tmp_path, "capability_check", ev)
         read_back = read_evidence(tmp_path, "capability_check")
         assert read_back.stage == ev.stage
@@ -291,34 +286,13 @@ class TestPersistence:
     def test_evidence_envelope_defaults(self, tmp_path):
         from music_pipeline.state import EvidenceEnvelope
         ev = EvidenceEnvelope(stage="test_stage")
-        p = evidence_path(tmp_path, "test_stage")
+        evidence_path(tmp_path, "test_stage")
         write_evidence(tmp_path, "test_stage", ev)
         read_back = read_evidence(tmp_path, "test_stage")
         assert read_back.stage == "test_stage"
         assert read_back.observations == {}
         assert read_back.checksums == {}
         assert read_back.notes == ""
-
-
-@pytest.mark.state
-class TestNextState:
-    def test_next_state_advances_pipeline(self):
-        assert next_state(RunState.NEEDS_BRIEF, {}) == RunState.CAPABILITY_CHECK
-        assert next_state(RunState.CAPABILITY_CHECK, {}) == RunState.RESEARCH
-        assert next_state(RunState.RESEARCH, {}) == RunState.PLAN
-        assert next_state(RunState.PLAN, {}) == RunState.CANDIDATES
-        assert next_state(RunState.CANDIDATES, {}) == RunState.ARRANGE
-        assert next_state(RunState.ARRANGE, {}) == RunState.RENDER
-        assert next_state(RunState.RENDER, {}) == RunState.TECHNICAL_REVIEW
-        assert next_state(RunState.TECHNICAL_REVIEW, {}) == RunState.AUDITION_PENDING
-
-    def test_next_state_audition_pending_decisions(self):
-        assert next_state(RunState.AUDITION_PENDING, {"audition_approved": True}) == RunState.DELIVERED
-        assert next_state(RunState.AUDITION_PENDING, {"audition_pending_revision": True}) == RunState.REVISION
-        assert next_state(RunState.AUDITION_PENDING, {}) == RunState.AUDITION_PENDING
-
-    def test_next_state_render_revision(self):
-        assert next_state(RunState.RENDER, {"needs_revision": True}, allow_revision=True) == RunState.REVISION
 
 
 @pytest.mark.state

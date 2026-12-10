@@ -1,0 +1,4562 @@
+[
+  {
+    "name": "songwriting-and-ai-music",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/creative/songwriting-and-ai-music/SKILL.md",
+    "sha256": "41bed5d028d21a18b388f87e9f004f5f195afe3ff8b2df35732c300cc0f9aff9",
+    "lines": 315,
+    "headings": [
+      [
+        26,
+        "## 1. Song Structure (Pick One or Invent Your Own)"
+      ],
+      [
+        50,
+        "## 2. Rhyme, Meter, and Sound"
+      ],
+      [
+        74,
+        "## 3. Emotional Arc and Dynamics"
+      ],
+      [
+        93,
+        "## 4. Writing Lyrics That Work"
+      ],
+      [
+        122,
+        "## 5. Parody and Adaptation"
+      ],
+      [
+        155,
+        "## 6. Suno AI Prompt Engineering"
+      ],
+      [
+        157,
+        "### Style/Genre Description Field"
+      ],
+      [
+        191,
+        "### Metatags (place in [brackets] inside lyrics field)"
+      ],
+      [
+        224,
+        "### Custom Mode"
+      ],
+      [
+        232,
+        "## 7. Phonetic Tricks for AI Singers"
+      ],
+      [
+        256,
+        "## 8. Workflow"
+      ],
+      [
+        274,
+        "## 9. Lessons Learned"
+      ],
+      [
+        294,
+        "## 10. Local / Open-Source Music Generation"
+      ]
+    ],
+    "declared_license": "MIT",
+    "referenced_files": [
+      {
+        "path": "references/local-midi-production.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "daw-cli",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/daw-cli/SKILL.md",
+    "sha256": "84bfad9f0479e0b191bb94f2e43c3f7e0f600ad94962ac511232e4bd56ecd78b",
+    "lines": 665,
+    "headings": [
+      [
+        11,
+        "## Overview"
+      ],
+      [
+        22,
+        "## References Directory"
+      ],
+      [
+        28,
+        "## Prerequisites"
+      ],
+      [
+        40,
+        "## Output Formats & Parsing"
+      ],
+      [
+        58,
+        "## Error Code Reference"
+      ],
+      [
+        75,
+        "## Track Range Syntax"
+      ],
+      [
+        85,
+        "## Command Reference"
+      ],
+      [
+        87,
+        "### 1. Session State & Transport"
+      ],
+      [
+        89,
+        "#### Status Query"
+      ],
+      [
+        97,
+        "#### Start Playback"
+      ],
+      [
+        103,
+        "#### Stop Playback"
+      ],
+      [
+        109,
+        "#### Set Tempo"
+      ],
+      [
+        116,
+        "#### Set Time Signature"
+      ],
+      [
+        125,
+        "### 2. Tracks & Gain-Staging"
+      ],
+      [
+        127,
+        "#### Create Track"
+      ],
+      [
+        137,
+        "#### Create Tracks in Batch"
+      ],
+      [
+        144,
+        "#### List All Tracks"
+      ],
+      [
+        150,
+        "#### Inspect Track Details"
+      ],
+      [
+        156,
+        "#### Set Track Gain (dB)"
+      ],
+      [
+        163,
+        "#### Set Track Pan Position"
+      ],
+      [
+        170,
+        "#### Mute / Unmute Track"
+      ],
+      [
+        177,
+        "#### Solo / Unsolo Track"
+      ],
+      [
+        184,
+        "#### Delete Tracks"
+      ],
+      [
+        191,
+        "#### Set Track Color"
+      ],
+      [
+        197,
+        "#### Auto-Color Tracks"
+      ],
+      [
+        204,
+        "#### Sanitize Track Names"
+      ],
+      [
+        213,
+        "### 3. Plugin Management"
+      ],
+      [
+        215,
+        "#### Scan Plugin Library"
+      ],
+      [
+        222,
+        "#### List Discovered Plugins"
+      ],
+      [
+        232,
+        "#### Add Plugin to Track Slot"
+      ],
+      [
+        242,
+        "#### Set Plugin Parameter Value"
+      ],
+      [
+        253,
+        "#### Copy Single Plugin to Other Tracks"
+      ],
+      [
+        264,
+        "#### Copy Entire Plugin Insert Chain"
+      ],
+      [
+        276,
+        "### 4. Session Preparation (prep)"
+      ],
+      [
+        278,
+        "#### Gain-Stage Track Headroom"
+      ],
+      [
+        288,
+        "### 5. Clips & Timeline Editing (clip, midi)"
+      ],
+      [
+        290,
+        "#### Add Audio Clip"
+      ],
+      [
+        297,
+        "#### Add MIDI Clip"
+      ],
+      [
+        304,
+        "#### Add MIDI Note Event"
+      ],
+      [
+        311,
+        "#### List Arrangement Clips"
+      ],
+      [
+        318,
+        "#### Set Clip Gain (dB)"
+      ],
+      [
+        325,
+        "#### Mute / Unmute Clip"
+      ],
+      [
+        332,
+        "#### Split Clip"
+      ],
+      [
+        339,
+        "#### Trim Silence"
+      ],
+      [
+        346,
+        "#### Quantize Clip / MIDI"
+      ],
+      [
+        353,
+        "#### Merge Clips"
+      ],
+      [
+        360,
+        "#### Move Clip"
+      ],
+      [
+        367,
+        "#### Nudge Clip Position"
+      ],
+      [
+        376,
+        "### 6. Signal Routing & Topology (route)"
+      ],
+      [
+        378,
+        "#### Route Tracks to Bus / Folder"
+      ],
+      [
+        386,
+        "#### Add Aux Send"
+      ],
+      [
+        394,
+        "#### Set Up Sidechain Connection"
+      ],
+      [
+        402,
+        "#### List Routing Topology"
+      ],
+      [
+        411,
+        "### 7. Non-Visual DSP Analysis & Audio Intelligence (analyze)"
+      ],
+      [
+        415,
+        "#### Frequency Masking & Collision Detection"
+      ],
+      [
+        424,
+        "#### Narrow-Q Resonance Peak Detection"
+      ],
+      [
+        433,
+        "#### Multi-Track Pearson Phase Correlation Matrix"
+      ],
+      [
+        442,
+        "#### Cross-Correlation Phase Alignment"
+      ],
+      [
+        451,
+        "#### Window Offline Telemetry"
+      ],
+      [
+        460,
+        "#### 7-Band Spectral Energy Balance"
+      ],
+      [
+        469,
+        "#### EBU R128 Loudness Audit (Full Track / Real-Time)"
+      ],
+      [
+        478,
+        "#### True-Peak Inter-Sample Clipping Audit"
+      ],
+      [
+        487,
+        "#### Mid/Side Stereo Width Audit"
+      ],
+      [
+        498,
+        "## 8. Export & Asynchronous Render Jobs (`export`, `job`)"
+      ],
+      [
+        502,
+        "### 8.1 Master Mixdown Export (`export master`)"
+      ],
+      [
+        524,
+        "### 8.2 Stem Export (`export stems`)"
+      ],
+      [
+        548,
+        "### 8.3 Job Queue Management (`job`)"
+      ],
+      [
+        550,
+        "#### Listing Jobs"
+      ],
+      [
+        558,
+        "#### Querying Job Status"
+      ],
+      [
+        566,
+        "#### Cancelling a Job"
+      ],
+      [
+        576,
+        "## Common Workflows"
+      ],
+      [
+        578,
+        "### Workflow A: Setting Up a 4-Track Drum Session"
+      ],
+      [
+        594,
+        "### Workflow B: Applying and Distributing an EQ Plugin Chain"
+      ],
+      [
+        606,
+        "### Workflow C: Submix Bus & Sidechain Setup"
+      ],
+      [
+        621,
+        "### Workflow D: Acoustic Guitar & Vocal Masking Audit and Resonant Notch Fix"
+      ],
+      [
+        636,
+        "### Workflow E: Bouncing Master Mixdown and Exporting Stems"
+      ],
+      [
+        653,
+        "## Common Mistakes"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "references/command_schema.json",
+        "exists": true
+      },
+      {
+        "path": "references/error_codes.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-ai-tell-audit",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-ai-tell-audit/SKILL.md",
+    "sha256": "a5de7f5772ee8bdcd2692e82cb25f2392891f010ed11a9b5bd006d37bf20e69f",
+    "lines": 250,
+    "headings": [
+      [
+        14,
+        "## 按任务读哪几节"
+      ],
+      [
+        25,
+        "## 边界"
+      ],
+      [
+        40,
+        "## 1. 动笔前必填"
+      ],
+      [
+        50,
+        "## 2. ★ 十四条枚举"
+      ],
+      [
+        74,
+        "### 2.1 ★ 三条最容易漏、也最致命的"
+      ],
+      [
+        86,
+        "## 3. 两个数，不许合并"
+      ],
+      [
+        88,
+        "### 3.1 定义"
+      ],
+      [
+        104,
+        "### 3.2 ★ 零点校准：阈值为什么是 82 不是 60"
+      ],
+      [
+        124,
+        "### 3.3 后端做不到的不算它的账"
+      ],
+      [
+        131,
+        "## 4. ★ 照做率高但仍然像 AI"
+      ],
+      [
+        138,
+        "### 4.1 规格像 AI 的四个征兆"
+      ],
+      [
+        150,
+        "### 4.2 照做率低但好听"
+      ],
+      [
+        162,
+        "## 5. 整改路径"
+      ],
+      [
+        176,
+        "### 5.1 症状 → skill（速查）"
+      ],
+      [
+        194,
+        "## 6. 人声四条（#10、#12、#13、#14）"
+      ],
+      [
+        198,
+        "### 6.1 分轨"
+      ],
+      [
+        206,
+        "### 6.2 分轨之后测什么"
+      ],
+      [
+        216,
+        "### 6.3 ⚠ 现状"
+      ],
+      [
+        224,
+        "## 7. 验收清单"
+      ],
+      [
+        239,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-arrangement-arch",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-arrangement-arch/SKILL.md",
+    "sha256": "065523596a9b0ee9f70ee939c9012e46cd1a23704486548e3a8b5f2b9e5d71bb",
+    "lines": 517,
+    "headings": [
+      [
+        18,
+        "## 按任务读哪几节"
+      ],
+      [
+        32,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        48,
+        "## 1. 动笔前必填（四项，缺一项不许往下画时间轴）"
+      ],
+      [
+        64,
+        "## 2. 能量曲线：戏剧弧"
+      ],
+      [
+        66,
+        "### 2.1 模型"
+      ],
+      [
+        81,
+        "### 2.2 规则：能量曲线必须有下降"
+      ],
+      [
+        98,
+        "### 2.3 一条不要当规则用的说法"
+      ],
+      [
+        112,
+        "### 2.4 ★ 高潮段为什么堆满了反而不响：全奏的五类与一条总规则（杨立青）"
+      ],
+      [
+        137,
+        "## 3. 减法：编曲是雕刻不是绘画"
+      ],
+      [
+        139,
+        "### 3.1 减法编曲法（Arranging as a Subtractive Process）"
+      ],
+      [
+        163,
+        "### 3.2 擦除的力量"
+      ],
+      [
+        187,
+        "### 3.3 规则：全曲至少一处明显的减法"
+      ],
+      [
+        198,
+        "## 4. 形式骨架与段落比例"
+      ],
+      [
+        200,
+        "### 4.1 偷骨架，不偷素材"
+      ],
+      [
+        223,
+        "### 4.2 ★ 一处真实的分歧：段落该不该是 8 的倍数"
+      ],
+      [
+        241,
+        "### 4.3 段落的通用定义 (p0293–0294)"
+      ],
+      [
+        251,
+        "### 4.4 在哪破：日式流行的段落小节数惯例（藤谷）"
+      ],
+      [
+        269,
+        "## 5. 编制即形式（Layering as Form）"
+      ],
+      [
+        276,
+        "### 5.1 两条强规则"
+      ],
+      [
+        291,
+        "### 5.2 怎么落实：写一张进退场事件表"
+      ],
+      [
+        317,
+        "### 5.3 失效条件"
+      ],
+      [
+        325,
+        "### 5.4 ★ 音色的节奏：换音色的频度也是一个要规划的参数（杨立青）"
+      ],
+      [
+        347,
+        "## 6. 第二遍不许原样复制"
+      ],
+      [
+        372,
+        "## 7. 钩子布局：非人声的记忆点"
+      ],
+      [
+        393,
+        "## 8. 三种结尾"
+      ],
+      [
+        397,
+        "### ① 镜像（Mirror）"
+      ],
+      [
+        406,
+        "### ② 循环加减（Loop and add/subtract）"
+      ],
+      [
+        431,
+        "### ③ 淡出（Fade out）"
+      ],
+      [
+        442,
+        "## 9. 诊断路径：按症状查"
+      ],
+      [
+        461,
+        "## 10. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        481,
+        "## 11. 写完后必过"
+      ],
+      [
+        500,
+        "## 附：证据等级说明"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-case-studies",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-case-studies/SKILL.md",
+    "sha256": "e98c7a18d139317b89f4d924dcc1ae3dc379fe47a35bb94ec9ec31c14e8575bb",
+    "lines": 274,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        26,
+        "## 边界"
+      ],
+      [
+        38,
+        "## 1. 语料的三条原则"
+      ],
+      [
+        40,
+        "### 1.1 ★ 只存结构与参数，不存作品"
+      ],
+      [
+        47,
+        "### 1.2 ★ 自然抽样胜过策展"
+      ],
+      [
+        60,
+        "### 1.3 语料的单元是\"反向 ARR-SPEC\""
+      ],
+      [
+        69,
+        "## 2. 反向 ARR-SPEC"
+      ],
+      [
+        71,
+        "### 2.1 长什么样"
+      ],
+      [
+        84,
+        "### 2.2 ★ 这套语料能测什么、不能测什么"
+      ],
+      [
+        105,
+        "## 3. 真值与标注"
+      ],
+      [
+        107,
+        "### 3.1 为什么需要人工真值"
+      ],
+      [
+        114,
+        "### 3.2 ★ 一个被验证过的担心"
+      ],
+      [
+        126,
+        "### 3.3 怎么标注"
+      ],
+      [
+        137,
+        "## 4. ★ 佐证表：规则 × 语料 → 命中率 → 分档"
+      ],
+      [
+        139,
+        "### 4.1 两条诚实约束"
+      ],
+      [
+        156,
+        "### 4.2 第一轮结果"
+      ],
+      [
+        169,
+        "### 4.3 分档决定什么"
+      ],
+      [
+        178,
+        "### 4.4 加一条规则的流程"
+      ],
+      [
+        191,
+        "## 5. ★ 规则和数据打架时怎么办"
+      ],
+      [
+        195,
+        "### 5.1 先问：指标测的是不是那回事"
+      ],
+      [
+        207,
+        "### 5.2 另一个实例：硬编码阈值造成的假低命中率"
+      ],
+      [
+        217,
+        "### 5.3 佐证表与 lint 问的不是同一个问题"
+      ],
+      [
+        229,
+        "## 6. 找一个真实例子"
+      ],
+      [
+        239,
+        "### 6.1 逐段拆解的格式"
+      ],
+      [
+        246,
+        "## 7. 与其他层的接口"
+      ],
+      [
+        257,
+        "## 8. 用完必过"
+      ],
+      [
+        268,
+        "## 附：现状"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-counterpoint/reference.md",
+        "exists": true
+      },
+      {
+        "path": "../mc-orchestration/reference.md",
+        "exists": true
+      },
+      {
+        "path": "../mc-progressions/reference.md",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-counterpoint",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-counterpoint/SKILL.md",
+    "sha256": "54caf1d58d49ae1e49a1d94da142c742f747b23589414ac3be498ea5c04b2de8",
+    "lines": 272,
+    "headings": [
+      [
+        14,
+        "## 按任务读哪几节"
+      ],
+      [
+        26,
+        "## 边界"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填"
+      ],
+      [
+        55,
+        "## 2. 对位给你什么，和声给不了"
+      ],
+      [
+        77,
+        "## 3. ★ 四条互补轴：本 skill 最实用的一节"
+      ],
+      [
+        95,
+        "## 4. 两种对比"
+      ],
+      [
+        97,
+        "### 4.1 不同特性的对比"
+      ],
+      [
+        105,
+        "### 4.2 ★ 相同特性的对比（流行编曲里最常用的）"
+      ],
+      [
+        132,
+        "## 5. 对位声部的旋律约束"
+      ],
+      [
+        136,
+        "### 5.1 合唱风格特性"
+      ],
+      [
+        147,
+        "### 5.2 调式调性特性"
+      ],
+      [
+        157,
+        "### 5.3 ★ 音程特性（最具操作性的一条）"
+      ],
+      [
+        172,
+        "### 5.4 节奏特性"
+      ],
+      [
+        184,
+        "## 6. ★ 二重对位：把一段变成两段"
+      ],
+      [
+        212,
+        "## 7. 五类对位（系统训练的阶梯）"
+      ],
+      [
+        240,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        251,
+        "## 9. 写完后必过"
+      ],
+      [
+        265,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-development",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-development/SKILL.md",
+    "sha256": "76f6b25b32f6a8ae72d0caf9c9f9301291b3986d0d2b8223f98f91a68763b201",
+    "lines": 509,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        30,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        47,
+        "## 1. 动笔前必填"
+      ],
+      [
+        70,
+        "## 2. ★ 发展与堆砌的分界"
+      ],
+      [
+        75,
+        "### 2.1 认得出的两条底线"
+      ],
+      [
+        85,
+        "### 2.2 新材料的预算"
+      ],
+      [
+        96,
+        "### 2.3 判据不是铁律"
+      ],
+      [
+        104,
+        "## 3. 十种手法：是什么、什么时候用、代价"
+      ],
+      [
+        109,
+        "### 3.1 `repeat` 重复（原样或换头换尾）"
+      ],
+      [
+        119,
+        "### 3.2 `sequence` 模进"
+      ],
+      [
+        130,
+        "### 3.3 `extend` 扩充"
+      ],
+      [
+        141,
+        "### 3.4 `contract` 减缩"
+      ],
+      [
+        149,
+        "### 3.5 `fragment` 裁截"
+      ],
+      [
+        159,
+        "### 3.6 `vary` 变奏"
+      ],
+      [
+        171,
+        "### 3.7 `augment` 宽放与紧收"
+      ],
+      [
+        181,
+        "### 3.8 `counterpoint` 对位式发展"
+      ],
+      [
+        187,
+        "### 3.9 `new` 新材料"
+      ],
+      [
+        202,
+        "### 3.10 `recap` 再现"
+      ],
+      [
+        217,
+        "## 4. 从动机到乐句"
+      ],
+      [
+        219,
+        "### 4.1 尺子：两套并排"
+      ],
+      [
+        233,
+        "### 4.2 一个动机能被怎么处理"
+      ],
+      [
+        239,
+        "### 4.3 动机型怎么结合"
+      ],
+      [
+        249,
+        "### 4.4 乐句怎么收住：冲淡"
+      ],
+      [
+        263,
+        "## 5. 从乐句到段落到全曲"
+      ],
+      [
+        265,
+        "### 5.1 功能链与三条推进路线"
+      ],
+      [
+        286,
+        "### 5.2 贯串：靠什么把全曲扣住"
+      ],
+      [
+        296,
+        "### 5.3 叠入：段与段之间不留缝"
+      ],
+      [
+        306,
+        "### 5.4 补充：终止之后再说一句"
+      ],
+      [
+        324,
+        "## 6. 变奏这一支"
+      ],
+      [
+        329,
+        "### 6.1 两大类型（李吉提 p0159、p0166）"
+      ],
+      [
+        344,
+        "### 6.2 可辨认的底线（勋伯格 p0231–0234）"
+      ],
+      [
+        352,
+        "### 6.3 流行歌里怎么用这一支"
+      ],
+      [
+        363,
+        "## 7. 流行歌里的落点"
+      ],
+      [
+        367,
+        "### 7.1 主歌二段怎么推进"
+      ],
+      [
+        381,
+        "### 7.2 预副歌"
+      ],
+      [
+        390,
+        "### 7.3 bridge"
+      ],
+      [
+        402,
+        "### 7.4 末段副歌怎么动"
+      ],
+      [
+        416,
+        "### 7.5 全曲收尾"
+      ],
+      [
+        431,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        464,
+        "## 9. 写完后必过"
+      ],
+      [
+        489,
+        "## 附：来源"
+      ],
+      [
+        502,
+        "## 附：底本没覆盖的"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-form",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-form/SKILL.md",
+    "sha256": "89ce7943d77e00d59def0ae2bcba09cbced8df9cd4401d6a4d1010ba07eb2be4",
+    "lines": 301,
+    "headings": [
+      [
+        17,
+        "## 按任务读哪几节"
+      ],
+      [
+        30,
+        "## 边界"
+      ],
+      [
+        45,
+        "## 1. 段落术语对照"
+      ],
+      [
+        78,
+        "## 2. 标准模板"
+      ],
+      [
+        80,
+        "### 2.1 按副歌位置分两大类"
+      ],
+      [
+        87,
+        "### 2.2 王道全曲模板（末広がり型）"
+      ],
+      [
+        104,
+        "### 2.3 三部曲式模板（サビ 在中间）"
+      ],
+      [
+        116,
+        "### 2.4 其他形式速查"
+      ],
+      [
+        127,
+        "### 2.5 EDM / 俱乐部音乐变体"
+      ],
+      [
+        149,
+        "## 3. 开头怎么进"
+      ],
+      [
+        161,
+        "## 4. 段落之间要有对比"
+      ],
+      [
+        172,
+        "## 5. ★ 倒着设计：从副歌往回推"
+      ],
+      [
+        188,
+        "### 5.1 ★ 扩展警告"
+      ],
+      [
+        195,
+        "### 5.2 加キメ"
+      ],
+      [
+        204,
+        "## 6. 流行术语不够用时：古典曲式装置"
+      ],
+      [
+        227,
+        "### 6.1 ★ 段落在做什么：五种陈述方式与六种结构功能（李吉提）"
+      ],
+      [
+        245,
+        "### 6.2 再现部的五种形态（李吉提 p0066、p0070）"
+      ],
+      [
+        258,
+        "### 6.3 乐思怎么发展，曲式怎么组合（李吉提）"
+      ],
+      [
+        262,
+        "## 7. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        277,
+        "## 8. 写完后必过"
+      ],
+      [
+        291,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-harmony",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-harmony/SKILL.md",
+    "sha256": "7af2f0bff5a0b3a6a366c48f68658723fe34c2ba94a54b68ac71f9ae1aeff32d",
+    "lines": 298,
+    "headings": [
+      [
+        18,
+        "## 按任务读哪几节"
+      ],
+      [
+        31,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        46,
+        "## 1. 动笔前必填"
+      ],
+      [
+        57,
+        "## 2. 三功能"
+      ],
+      [
+        71,
+        "## 3. 三种终止式"
+      ],
+      [
+        85,
+        "### 3.1 ★ 终止式与情感：唯一一家管歌词的（Kachulis）"
+      ],
+      [
+        99,
+        "### 3.2 家与离家：三种段落形状（p0176–0193）"
+      ],
+      [
+        113,
+        "### 3.3 和弦色彩改词义：润色词语与润色乐句（Kachulis p0149–0160）"
+      ],
+      [
+        121,
+        "## 4. 逐小节配和声的流程"
+      ],
+      [
+        131,
+        "### 4.1 一个走完的例子（F 大调，3/4，8 小节）"
+      ],
+      [
+        150,
+        "### 4.2 两条初学者的代换规则（及它们的边界）"
+      ],
+      [
+        162,
+        "## 5. 小调（以和声小调为基础）"
+      ],
+      [
+        169,
+        "## 6. 色彩手法：症状 → 手法速查"
+      ],
+      [
+        183,
+        "### 6.1 各手法一句话"
+      ],
+      [
+        205,
+        "## 7. ★ 九步重配和声表"
+      ],
+      [
+        221,
+        "### 7.1 ★ 第 9 步是这张表最重要的一步"
+      ],
+      [
+        230,
+        "### 7.2 逐步升级演示"
+      ],
+      [
+        248,
+        "## 8. 三个常用骨架（详表在 `mc-progressions`）"
+      ],
+      [
+        261,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        274,
+        "## 10. 写完后必过"
+      ],
+      [
+        287,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-melody",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-melody/SKILL.md",
+    "sha256": "cfa4ec9b32ff17f94b880ded46b1b358c39895844745320ca62f25e8a903617d",
+    "lines": 405,
+    "headings": [
+      [
+        14,
+        "## 按任务读哪几节"
+      ],
+      [
+        28,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        49,
+        "## 1. 动笔前必填"
+      ],
+      [
+        60,
+        "## 2. 方向与幅度：运动本身就是表现"
+      ],
+      [
+        62,
+        "### 2.1 方向"
+      ],
+      [
+        79,
+        "### 2.2 幅度"
+      ],
+      [
+        96,
+        "## 3. 跳进：准备与落地"
+      ],
+      [
+        98,
+        "### 3.1 ★ 三条硬限制"
+      ],
+      [
+        106,
+        "### 3.2 上跳容易，下跳难"
+      ],
+      [
+        116,
+        "### 3.3 四个装置"
+      ],
+      [
+        125,
+        "### 3.4 超过八度的跳进"
+      ],
+      [
+        131,
+        "### 3.5 \"不自然\"的价值（全都要克制，滥用即失效）"
+      ],
+      [
+        145,
+        "## 4. 音域与人声"
+      ],
+      [
+        147,
+        "### 4.1 音域的基本规矩"
+      ],
+      [
+        170,
+        "### 4.2 ★ 换声点决定调"
+      ],
+      [
+        187,
+        "### 4.3 唱和效应"
+      ],
+      [
+        198,
+        "## 5. 时值"
+      ],
+      [
+        200,
+        "### 5.1 可用范围"
+      ],
+      [
+        208,
+        "### 5.2 长音与短音"
+      ],
+      [
+        226,
+        "## 6. 收束（Cadence）"
+      ],
+      [
+        228,
+        "### 6.1 时值处理"
+      ],
+      [
+        235,
+        "### 6.2 大收束（段落末／全曲末）"
+      ],
+      [
+        244,
+        "### 6.3 休止是旋律的一部分"
+      ],
+      [
+        250,
+        "## 7. 动机 → 乐句 → 段落"
+      ],
+      [
+        252,
+        "### 7.1 术语层级"
+      ],
+      [
+        270,
+        "### 7.2 切分的六个成因（按清晰度排序）"
+      ],
+      [
+        286,
+        "### 7.3 呼应：最基本的引擎"
+      ],
+      [
+        294,
+        "### 7.4 高潮的位置"
+      ],
+      [
+        310,
+        "### 7.5 乐思发展索引：一个动机怎么长成一段、一段怎么长成一首"
+      ],
+      [
+        314,
+        "## 8. ★ 反套路（予定調和）"
+      ],
+      [
+        318,
+        "### 8.1 高危模式清单"
+      ],
+      [
+        327,
+        "### 8.2 六条对策"
+      ],
+      [
+        338,
+        "### 8.3 扭曲 + 回答"
+      ],
+      [
+        349,
+        "## 9. 诊断表"
+      ],
+      [
+        366,
+        "## 10. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        377,
+        "## 11. 写完后必过"
+      ],
+      [
+        392,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-mix-intent",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-mix-intent/SKILL.md",
+    "sha256": "ebcc3bf4b653b0023965e114eeecb3d0f58ce3ef6e591c6090dbfde67d5543a4",
+    "lines": 317,
+    "headings": [
+      [
+        17,
+        "## 按任务读哪几节"
+      ],
+      [
+        29,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        47,
+        "## 1. 动笔前必填"
+      ],
+      [
+        59,
+        "## 2. 五个领域与声场"
+      ],
+      [
+        99,
+        "## 3. 四个目标"
+      ],
+      [
+        112,
+        "### 3.1 ★ 情绪：它有否决权"
+      ],
+      [
+        129,
+        "### 3.2 清晰"
+      ],
+      [
+        139,
+        "### 3.3 趣味"
+      ],
+      [
+        156,
+        "## 4. 平衡：在哪三处求平衡，在哪一处不求"
+      ],
+      [
+        158,
+        "### 4.1 三个求平衡的领域 (p0090)"
+      ],
+      [
+        167,
+        "### 4.2 ★ 深度要\"一致\"，不要\"平衡\""
+      ],
+      [
+        183,
+        "### 4.3 两种可以不平衡的情况 (p0090)"
+      ],
+      [
+        201,
+        "## 5. 掩蔽：为什么问题多半出在 pad 而不是鼓"
+      ],
+      [
+        232,
+        "## 6. 参考曲目：本库的校准手段"
+      ],
+      [
+        234,
+        "### 6.1 六种用法 (p0051–0052)"
+      ],
+      [
+        245,
+        "### 6.2 选择与陷阱"
+      ],
+      [
+        262,
+        "## 7. 各后端能吃多少"
+      ],
+      [
+        277,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        290,
+        "## 9. 写完后必过"
+      ],
+      [
+        307,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-workflow/backends.yaml",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-modulation",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-modulation/SKILL.md",
+    "sha256": "2112a493b01e5de7fe676148a3e72d56186150f47b5bc3aecf41605dae0154b4",
+    "lines": 303,
+    "headings": [
+      [
+        13,
+        "## 按任务读哪几节"
+      ],
+      [
+        26,
+        "## 边界"
+      ],
+      [
+        42,
+        "## 1. 动笔前必填"
+      ],
+      [
+        53,
+        "### 1.1 转调的四个目的（黄虎威 p0010–0013）"
+      ],
+      [
+        59,
+        "## 2. 近亲调与远隔调"
+      ],
+      [
+        77,
+        "### 2.1 三级关系的定量划分（黄虎威）"
+      ],
+      [
+        90,
+        "### 2.2 五声调式的转调"
+      ],
+      [
+        96,
+        "### 2.3 什么不算转调（防止过度分析）"
+      ],
+      [
+        101,
+        "### 2.4 歌里的转调三法（Kachulis）"
+      ],
+      [
+        106,
+        "## 3. ★ 缓冲和弦：本 skill 的核心概念"
+      ],
+      [
+        108,
+        "### 3.1 它是什么"
+      ],
+      [
+        118,
+        "### 3.2 宣告刻度：它有多大声说\"我要转调了\""
+      ],
+      [
+        134,
+        "### 3.3 级数思维"
+      ],
+      [
+        141,
+        "### 3.4 保持统一感的三件工具"
+      ],
+      [
+        151,
+        "### 3.5 缓冲和弦的九条做法（黄虎威）"
+      ],
+      [
+        169,
+        "## 4. 距离决定性格"
+      ],
+      [
+        186,
+        "### 4.1 换调：不架桥，直接搬"
+      ],
+      [
+        193,
+        "## 5. 六步决策流程"
+      ],
+      [
+        210,
+        "### 5.1 完备转调的四步，与转调特征音"
+      ],
+      [
+        224,
+        "## 6. ★ 套路警戒线：最后一遍副歌上行半音"
+      ],
+      [
+        234,
+        "### 6.1 四条替代方案（都能达到\"最后一程更强\"）"
+      ],
+      [
+        243,
+        "### 6.2 如果仍然要升半音"
+      ],
+      [
+        255,
+        "## 7. 场景 → 手法"
+      ],
+      [
+        272,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        284,
+        "## 9. 写完后必过"
+      ],
+      [
+        296,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-orchestration",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-orchestration/SKILL.md",
+    "sha256": "3a01e3e75740ba5c09a6849b375032322715f4f052e36ce113448a5bd9c37835",
+    "lines": 486,
+    "headings": [
+      [
+        18,
+        "## 按任务读哪几节"
+      ],
+      [
+        45,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        61,
+        "## 1. 动笔前必填"
+      ],
+      [
+        74,
+        "### 1.1 ★ 总开关：先判织体类型，再决定要融合还是要分离"
+      ],
+      [
+        91,
+        "## 2. 纯音色还是混合音色"
+      ],
+      [
+        109,
+        "## 3. 混合的三种形态"
+      ],
+      [
+        111,
+        "### 3.1 同度混合（unison）"
+      ],
+      [
+        115,
+        "### 3.2 八度叠合（coupled / 挂合）"
+      ],
+      [
+        135,
+        "### 3.3 不同音组的叠合 —— \"染色\""
+      ],
+      [
+        145,
+        "### 3.4 ★ \"中和\"现象：加得越多，个性越平庸"
+      ],
+      [
+        163,
+        "### 3.5 演奏法决定融合度"
+      ],
+      [
+        178,
+        "### 3.6 一条线在时间上怎么换颜色（杨立青中册 p0059–0063、下册 p0327–0342）"
+      ],
+      [
+        203,
+        "### 3.7 叠合的三类与变化叠合的五型（杨立青中册 p0150–0155）"
+      ],
+      [
+        222,
+        "### 3.8 两个乐器组的和声层怎么合（杨立青中册 p0074–0079）"
+      ],
+      [
+        232,
+        "### 3.9 强调五法：想让一处被听见，叠什么（杨立青下册 p0275–0288）"
+      ],
+      [
+        246,
+        "## 4. 平衡：数量与音区"
+      ],
+      [
+        262,
+        "### 4.1 ★ 先于数量的一条：音区要对等"
+      ],
+      [
+        275,
+        "### 4.2 横向的平衡：转接时后一件要接得住前一件"
+      ],
+      [
+        287,
+        "## 5. 让某一组透出来的三个条件"
+      ],
+      [
+        300,
+        "## 6. 音区即性格"
+      ],
+      [
+        330,
+        "## 7. MIDI 配器：什么变了，什么没变"
+      ],
+      [
+        351,
+        "## 8. 民族管弦乐：与西方管弦的差异与配器原则"
+      ],
+      [
+        365,
+        "### 8.1 四组的性格与音区"
+      ],
+      [
+        374,
+        "### 8.2 分组结合：谁和谁合得来"
+      ],
+      [
+        387,
+        "### 8.3 全编制：旋律、低音、分部、伴奏怎么分"
+      ],
+      [
+        397,
+        "### 8.4 处理法（每条带自检）"
+      ],
+      [
+        412,
+        "### 8.5 独奏乐器在合奏里"
+      ],
+      [
+        419,
+        "### 8.6 改编与移植"
+      ],
+      [
+        429,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        444,
+        "## 10. 写完后必过"
+      ],
+      [
+        468,
+        "## 附：来源与体例"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference-keyboard-harp.md",
+        "exists": true
+      },
+      {
+        "path": "reference-minyue.md",
+        "exists": true
+      },
+      {
+        "path": "reference-percussion.md",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-progressions",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-progressions/SKILL.md",
+    "sha256": "9f7dc53fd7001b0eab4dac691f32b309ceba28d9a086e7f11e206faef28f59e0",
+    "lines": 221,
+    "headings": [
+      [
+        16,
+        "## 按任务读哪几节"
+      ],
+      [
+        27,
+        "## 边界"
+      ],
+      [
+        39,
+        "## 1. 情绪反查表"
+      ],
+      [
+        54,
+        "## 2. 八大名进行"
+      ],
+      [
+        58,
+        "### 2.1 王道进行（4536）"
+      ],
+      [
+        71,
+        "### 2.2 卡农进行"
+      ],
+      [
+        82,
+        "### 2.3 小室进行（6451）"
+      ],
+      [
+        90,
+        "### 2.4 丸サ进行 / Just The Two Of Us（4361）"
+      ],
+      [
+        101,
+        "### 2.5 流行朋克进行（1564）"
+      ],
+      [
+        110,
+        "### 2.6 循环进行（1625）"
+      ],
+      [
+        120,
+        "### 2.7 逆循环（2516）"
+      ],
+      [
+        130,
+        "### 2.8 ドリカム进行"
+      ],
+      [
+        140,
+        "## 3. ★ 套路警戒线：哪些进行生成模型会默认给你"
+      ],
+      [
+        171,
+        "## 4. 八种变形：把一个进行变成十个"
+      ],
+      [
+        190,
+        "## 5. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        201,
+        "## 6. 用完后必过"
+      ],
+      [
+        212,
+        "## 附：来源与偏向声明"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-render-compile",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-render-compile/SKILL.md",
+    "sha256": "350a1af8d767b28d9c464087a38874734920f43db25e53523285e5db3690ef61",
+    "lines": 323,
+    "headings": [
+      [
+        24,
+        "## 按任务读哪几节"
+      ],
+      [
+        38,
+        "## 边界"
+      ],
+      [
+        51,
+        "## 1. 动笔前必填"
+      ],
+      [
+        62,
+        "## 2. 后端能力对照"
+      ],
+      [
+        86,
+        "## 3. ★ 编译顺序"
+      ],
+      [
+        108,
+        "## 4. style_prompt：把结构化字段压成散文而不丢信息"
+      ],
+      [
+        110,
+        "### 4.1 信息来源的优先顺序"
+      ],
+      [
+        122,
+        "### 4.2 ★ 三条硬规则"
+      ],
+      [
+        131,
+        "### 4.3 一个实测样本（City Pop）"
+      ],
+      [
+        144,
+        "### 4.4 exclude（负面提示）"
+      ],
+      [
+        160,
+        "## 5. 段落标签与歌词"
+      ],
+      [
+        162,
+        "### 5.1 映射表"
+      ],
+      [
+        182,
+        "### 5.2 数量必须相等"
+      ],
+      [
+        186,
+        "### 5.3 歌词分块"
+      ],
+      [
+        197,
+        "## 6. ★ honors 契约：本 skill 最重要的一条"
+      ],
+      [
+        207,
+        "### 6.1 为什么 none 必须排除而不是给 0"
+      ],
+      [
+        215,
+        "### 6.2 编译时怎么用"
+      ],
+      [
+        223,
+        "## 7. 降级策略"
+      ],
+      [
+        225,
+        "### 7.1 一份规格，多个后端"
+      ],
+      [
+        236,
+        "### 7.2 降级要记录"
+      ],
+      [
+        240,
+        "### 7.3 种子与批量"
+      ],
+      [
+        250,
+        "## 8. 交给后端执行"
+      ],
+      [
+        258,
+        "### 8.1 交付时给用户什么"
+      ],
+      [
+        268,
+        "### 8.2 YuE2 的关键接法"
+      ],
+      [
+        280,
+        "## 9. 加一个新后端"
+      ],
+      [
+        290,
+        "## 10. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        301,
+        "## 11. 编译完必过"
+      ],
+      [
+        318,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-workflow/backends.yaml",
+        "exists": true
+      },
+      {
+        "path": "reference-lyrics.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-rhythm-groove",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-groove/SKILL.md",
+    "sha256": "3ea0782c76b996f6d5fc002398f95ba5a0d45ff81abe790bffb0bf8bc876569a",
+    "lines": 269,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        27,
+        "## 边界"
+      ],
+      [
+        41,
+        "## 1. 动笔前必填"
+      ],
+      [
+        52,
+        "## 2. 拍、拍子、重量结构"
+      ],
+      [
+        54,
+        "### 2.1 ★ 速度与 beat 感是两件事"
+      ],
+      [
+        66,
+        "### 2.2 4/4 的重量结构"
+      ],
+      [
+        78,
+        "### 2.3 表拍 / 裏拍"
+      ],
+      [
+        84,
+        "### 2.4 变拍子"
+      ],
+      [
+        92,
+        "## 3. 切分与先现"
+      ],
+      [
+        99,
+        "### 3.1 ★ 两者共同的前提"
+      ],
+      [
+        107,
+        "### 3.2 无拍状态"
+      ],
+      [
+        116,
+        "## 4. 律动的三种成分"
+      ],
+      [
+        126,
+        "### 4.1 8 beat 各件的 velocity 设计"
+      ],
+      [
+        133,
+        "### 4.2 轻重的另一个来源（相对时间）"
+      ],
+      [
+        142,
+        "## 5. 正拍感、反拍感与弹跳"
+      ],
+      [
+        144,
+        "### 5.1 黏着拍子的代价"
+      ],
+      [
+        151,
+        "### 5.2 ウラノリ / オモテノリ"
+      ],
+      [
+        167,
+        "### 5.3 Bounce 与 Shuffle"
+      ],
+      [
+        178,
+        "## 6. 与节奏型的配合"
+      ],
+      [
+        180,
+        "### 6.1 ★ 写旋律时脑子里要已经有节奏型"
+      ],
+      [
+        186,
+        "### 6.2 旋律与 backbeat 的三种关系"
+      ],
+      [
+        195,
+        "### 6.3 ★ 节奏型属于伴奏"
+      ],
+      [
+        205,
+        "## 7. 节奏本身的运动"
+      ],
+      [
+        219,
+        "### 7.1 切分清晰度的两难"
+      ],
+      [
+        227,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        240,
+        "## 9. 写完后必过"
+      ],
+      [
+        253,
+        "## 和声换得多快也是律动的一部分"
+      ],
+      [
+        261,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-rhythm-section/reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-rhythm-section",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-rhythm-section/SKILL.md",
+    "sha256": "beac557eb5125c40c1d6011841ed7b8a68a0c1c1e70edc6a4225c94440aa1c69",
+    "lines": 405,
+    "headings": [
+      [
+        13,
+        "## 按任务读哪几节"
+      ],
+      [
+        31,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        50,
+        "## 1. 动笔前必填"
+      ],
+      [
+        59,
+        "### 1.1 ★ 选鼓型的决策顺序"
+      ],
+      [
+        116,
+        "### 1.0 选鼓型之前的两个上位决定（图解编曲 p0028–0029）"
+      ],
+      [
+        126,
+        "## 2. 量化：四种下手方式"
+      ],
+      [
+        128,
+        "### 2.0 ★ 先判风格：这条规则有真实的失效条件"
+      ],
+      [
+        147,
+        "### 2.1 百分比量化（小幅度量化）"
+      ],
+      [
+        158,
+        "### 2.2 ★ 只量化部分乐器"
+      ],
+      [
+        171,
+        "### 2.3 找到你的\"自然\"速度"
+      ],
+      [
+        180,
+        "### 2.4 人性化／随机化"
+      ],
+      [
+        192,
+        "## 3. 抢拍与拖拍（push / pull）"
+      ],
+      [
+        216,
+        "## 4. 线性鼓（Linear Drumming）"
+      ],
+      [
+        230,
+        "## 5. 幽灵音符（Ghost Notes）"
+      ],
+      [
+        242,
+        "## 6. 鼓组的空间与频率分布：Top / Bottom / Left / Right"
+      ],
+      [
+        259,
+        "## 7. 贝司与底鼓：节奏组的另一半"
+      ],
+      [
+        263,
+        "### 7.1 三种搭配形态——必须选一种并写明"
+      ],
+      [
+        280,
+        "### 7.2 贝司的写作要求"
+      ],
+      [
+        291,
+        "### 7.3 贝司的两种形态与音色匹配"
+      ],
+      [
+        311,
+        "### 7.4 贝斯跟大鼓的硬规则，与 §7.1 并排（图解编曲）"
+      ],
+      [
+        320,
+        "### 7.5 五度音：光弹根音不够明快（p0052–0055）"
+      ],
+      [
+        325,
+        "### 7.6 用鼓型做段落对比：三个实例与两条禁忌（图解编曲 p0039–0046）"
+      ],
+      [
+        338,
+        "## 8. fill 的位置"
+      ],
+      [
+        357,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        372,
+        "## 10. 写完后必过"
+      ],
+      [
+        392,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference-styles.md",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-sound-design",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-sound-design/SKILL.md",
+    "sha256": "e3bbcaa67eaec1bf9d9401034564a0453b06f848d286e342dabaf4428be44dd2",
+    "lines": 271,
+    "headings": [
+      [
+        16,
+        "## 按任务读哪几节"
+      ],
+      [
+        28,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填：四问清单"
+      ],
+      [
+        65,
+        "## 2. 回零点：从\"未经修饰的声音\"开始"
+      ],
+      [
+        93,
+        "## 3. 四问 → 参数的映射"
+      ],
+      [
+        102,
+        "### ★ ②音域是最容易被忽略、代价最大的一项"
+      ],
+      [
+        110,
+        "### ③ 波封的三组决定 (p0092)"
+      ],
+      [
+        126,
+        "### 3.5 ★ 起振是音色的身份证（Howard & Angus）"
+      ],
+      [
+        141,
+        "### 3.6 ★ 音响动态的强调：给慢起音的层叠一个快起音（杨立青）"
+      ],
+      [
+        156,
+        "## 4. 雕刻模型：减法合成在干什么"
+      ],
+      [
+        174,
+        "## 5. 滤波器选型"
+      ],
+      [
+        191,
+        "## 6. ★ 差音：为什么纯正弦贝斯会消失"
+      ],
+      [
+        209,
+        "### 补足泛音的两种做法"
+      ],
+      [
+        229,
+        "## 7. 与 ARR-SPEC / 各后端的对应"
+      ],
+      [
+        250,
+        "## 8. 写完后必过"
+      ],
+      [
+        263,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-chinese-pop",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-chinese-pop/SKILL.md",
+    "sha256": "ad86345f1f854a911ea977d883ec8c07a796af0829a0283c8ea5dcc447541dde",
+    "lines": 223,
+    "headings": [
+      [
+        8,
+        "## 本 skill 的依据"
+      ],
+      [
+        13,
+        "## 按任务读哪几节"
+      ],
+      [
+        23,
+        "## 边界"
+      ],
+      [
+        37,
+        "## 1. 动笔前必填"
+      ],
+      [
+        48,
+        "## 2. ★ 移植表"
+      ],
+      [
+        69,
+        "## 3. ★ 倒字：华语最硬的本地约束"
+      ],
+      [
+        71,
+        "### 3.1 是什么"
+      ],
+      [
+        94,
+        "### 3.2 对编曲的三条后果"
+      ],
+      [
+        105,
+        "### 3.3 自检动作"
+      ],
+      [
+        112,
+        "## 4. 语料现状：能查到什么"
+      ],
+      [
+        114,
+        "### 4.1 反向 ARR-SPEC（3 条）"
+      ],
+      [
+        127,
+        "### 4.2 歌本语料"
+      ],
+      [
+        135,
+        "### 4.3 歌本实测（五本歌本 931 条，只存谱面参数）"
+      ],
+      [
+        154,
+        "### 4.3 ⚠ 一次统计尝试及其结果（诚实记录）"
+      ],
+      [
+        168,
+        "## 5. 粤语：声明为后加层"
+      ],
+      [
+        183,
+        "### 5.1 分期对编曲的含义（黄志华《粤语流行曲四十年》）"
+      ],
+      [
+        193,
+        "## 7. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        204,
+        "## 8. 写完后必过"
+      ],
+      [
+        217,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-cinematic",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-cinematic/SKILL.md",
+    "sha256": "755dfb5641710fa125c66b0a9bfcd851546feb9adf16e3d9d6babe23a3fed789",
+    "lines": 309,
+    "headings": [
+      [
+        17,
+        "## 按任务读哪几节"
+      ],
+      [
+        29,
+        "## 边界"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填"
+      ],
+      [
+        55,
+        "## 2. ★ 移植表"
+      ],
+      [
+        79,
+        "## 3. ★ 三条配置原则"
+      ],
+      [
+        90,
+        "### 3.1 原则 c 的定义（原文）"
+      ],
+      [
+        110,
+        "### 3.2 怎么用这三条原则做决策"
+      ],
+      [
+        124,
+        "## 4. ★ 齐奏不齐"
+      ],
+      [
+        128,
+        "### 4.1 简化或局部改写"
+      ],
+      [
+        136,
+        "### 4.2 转接与交替"
+      ],
+      [
+        151,
+        "### 4.3 发音散点化：一个音也能做出戏剧性"
+      ],
+      [
+        181,
+        "### 4.4 ★ 节奏异化的齐奏"
+      ],
+      [
+        197,
+        "## 5. 和声：常常是非功能的"
+      ],
+      [
+        217,
+        "## 6. Hybrid：管弦 + 电子"
+      ],
+      [
+        221,
+        "### 6.1 分层思路"
+      ],
+      [
+        231,
+        "### 6.2 ★ 差音警告"
+      ],
+      [
+        239,
+        "## 7. ★ 配画面 vs 写歌：本库到此为止"
+      ],
+      [
+        253,
+        "## 8. 管弦 mockup 听着假的六个成因"
+      ],
+      [
+        272,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        286,
+        "## 10. 写完后必过"
+      ],
+      [
+        300,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-melody/reference.md",
+        "exists": true
+      },
+      {
+        "path": "../mc-orchestration/reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-citypop-rnb",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-citypop-rnb/SKILL.md",
+    "sha256": "f2caaf9d95be01b8d300a222c55283d9d308324989df9083d6d02397ff89bf38",
+    "lines": 276,
+    "headings": [
+      [
+        14,
+        "## 按任务读哪几节"
+      ],
+      [
+        26,
+        "## 边界"
+      ],
+      [
+        39,
+        "## 1. 动笔前必填"
+      ],
+      [
+        50,
+        "## 2. ★ 移植表"
+      ],
+      [
+        69,
+        "## 3. 和声"
+      ],
+      [
+        71,
+        "### 3.1 它借的是爵士，但降了密度"
+      ],
+      [
+        85,
+        "### 3.2 标志性进行"
+      ],
+      [
+        95,
+        "## 4. ★ 律动：抢拍贝司 + 守网格的鼓"
+      ],
+      [
+        107,
+        "### 4.1 为什么必须有一件守网格"
+      ],
+      [
+        114,
+        "### 4.2 贝司与底鼓的关系"
+      ],
+      [
+        120,
+        "### 4.3 feel"
+      ],
+      [
+        126,
+        "## 5. 编制"
+      ],
+      [
+        128,
+        "### 5.1 一份实测的 roster（example-01）"
+      ],
+      [
+        146,
+        "### 5.2 ★ 音区纪律"
+      ],
+      [
+        159,
+        "## 6. 一份实测的频谱预算"
+      ],
+      [
+        173,
+        "## 7. city pop 与 R&B 的分野"
+      ],
+      [
+        186,
+        "### 7.1 ★ 一条实测：R&B 是最\"减法\"的风格"
+      ],
+      [
+        204,
+        "### 7.2 ★ 西洋 R&B 与日本 R&B 是两个东西（藤谷）"
+      ],
+      [
+        215,
+        "### 7.3 西洋向 R&B 的编程定式（藤谷 p0157–0162）"
+      ],
+      [
+        225,
+        "## 8. ★ \"留白即风格\""
+      ],
+      [
+        242,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        256,
+        "## 10. 写完后必过"
+      ],
+      [
+        270,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-progressions/reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-edm",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-edm/SKILL.md",
+    "sha256": "8723e71df930b45b34fba377c604fe55bbfe282b188160995646fdce89973d6f",
+    "lines": 311,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        27,
+        "## 边界"
+      ],
+      [
+        40,
+        "## 1. 动笔前必填"
+      ],
+      [
+        51,
+        "## 2. ★ 移植表"
+      ],
+      [
+        70,
+        "## 3. 结构"
+      ],
+      [
+        72,
+        "### 3.1 典型形状"
+      ],
+      [
+        88,
+        "### 3.2 ★ 这个结构为什么成立"
+      ],
+      [
+        101,
+        "### 3.3 节构成"
+      ],
+      [
+        116,
+        "## 4. Build 与 Drop"
+      ],
+      [
+        118,
+        "### 4.1 build 的本质是期待，不是响度"
+      ],
+      [
+        132,
+        "### 4.2 drop 落不下来的三个原因"
+      ],
+      [
+        140,
+        "### 4.3 ★ 一条要小心的默认值"
+      ],
+      [
+        149,
+        "## 5. 层叠即形式"
+      ],
+      [
+        151,
+        "### 5.1 没有旋律时，形式从哪来"
+      ],
+      [
+        164,
+        "### 5.1a ★ 声部进场的顺序本身就是结构：Acid 的经典做法（野崎）"
+      ],
+      [
+        181,
+        "### 5.2 重复本身就是堆积"
+      ],
+      [
+        195,
+        "## 6. ★ 量化：本 skill 最需要说清的一条"
+      ],
+      [
+        213,
+        "### 6.1 如果确实要全部为 0"
+      ],
+      [
+        217,
+        "### 6.2 鼓机美学"
+      ],
+      [
+        227,
+        "## 7. 音色：这个风格里音色就是作曲"
+      ],
+      [
+        255,
+        "## 8. 实测：EDM 与别的风格"
+      ],
+      [
+        275,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        290,
+        "## 10. 写完后必过"
+      ],
+      [
+        305,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-sound-design/reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-hiphop",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-hiphop/SKILL.md",
+    "sha256": "8976c2b09f0409a4a0e17017d55bcd31b1729f229b45642c6428651fc2fcc3e7",
+    "lines": 452,
+    "headings": [
+      [
+        15,
+        "## 本 skill 覆盖什么"
+      ],
+      [
+        27,
+        "## 按任务读哪几节"
+      ],
+      [
+        41,
+        "## 边界"
+      ],
+      [
+        55,
+        "## 1. 动笔前必填"
+      ],
+      [
+        67,
+        "## 2. ★ 移植表"
+      ],
+      [
+        85,
+        "## 3. ★ 第三种时间感：本 skill 的核心"
+      ],
+      [
+        89,
+        "### 3.1 定义"
+      ],
+      [
+        100,
+        "### 3.2 它怎么做出来"
+      ],
+      [
+        120,
+        "### 3.3 \"松\"是程序出来的"
+      ],
+      [
+        135,
+        "### 3.4 一个反直觉的听感"
+      ],
+      [
+        144,
+        "### 3.5 与佐证表的关系"
+      ],
+      [
+        150,
+        "### 3.6 ★ 把第三种时间感写成数字"
+      ],
+      [
+        167,
+        "### 3.7 Schloss 一侧：采样型制作人怎么看量化"
+      ],
+      [
+        182,
+        "## 4. 速度区间"
+      ],
+      [
+        202,
+        "## 5. ★ 低频归谁：808 与底鼓"
+      ],
+      [
+        214,
+        "### 5.1 808 是和声载体"
+      ],
+      [
+        222,
+        "### 5.2 采样型的低频：Schloss 的两条"
+      ],
+      [
+        229,
+        "## 6. 编制：采样型的织体"
+      ],
+      [
+        231,
+        "### 6.1 实测：织体轨远多于律动轨"
+      ],
+      [
+        246,
+        "### 6.2 ★ 实测：最\"减法\"的风格"
+      ],
+      [
+        260,
+        "### 6.3 采样的编曲逻辑"
+      ],
+      [
+        268,
+        "### 6.4 ★ 采样的规则：制作人社群的手艺伦理"
+      ],
+      [
+        276,
+        "### 6.5 ★ 一个 loop 怎么搭：从 break 到 beat"
+      ],
+      [
+        291,
+        "### 6.6 采样型 vs 演奏型：roster 怎么写"
+      ],
+      [
+        309,
+        "### 6.7 给 MC 和 DJ 留的空"
+      ],
+      [
+        321,
+        "## 7. 人声：rap 与唱的分界"
+      ],
+      [
+        323,
+        "### 7.1 分界表"
+      ],
+      [
+        337,
+        "### 7.2 ★ flow 的要素：它怎么落在网格上"
+      ],
+      [
+        344,
+        "### 7.3 ★ delivery 的维度：分配给哪一段"
+      ],
+      [
+        349,
+        "### 7.4 rap 段的结构：verse、hook、bridge、ad-lib"
+      ],
+      [
+        355,
+        "### 7.5 ★ 人声和伴奏的关系"
+      ],
+      [
+        363,
+        "### 7.6 rap 与唱之间的过渡地带"
+      ],
+      [
+        373,
+        "## 8. ★ 和旋律型风格混合"
+      ],
+      [
+        386,
+        "### 8.1 《桃花扇》式（rap + 中国风）的分工"
+      ],
+      [
+        399,
+        "### 8.2 一条实测的边界"
+      ],
+      [
+        407,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        429,
+        "## 10. 写完后必过"
+      ],
+      [
+        446,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference-vocal.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-jazz",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-jazz/SKILL.md",
+    "sha256": "f21b848dd4e9d1a373a592322d79b8c8473cbfe0c34bf2f1271c945edf144614",
+    "lines": 294,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        27,
+        "## 边界"
+      ],
+      [
+        40,
+        "## 1. 动笔前必填"
+      ],
+      [
+        51,
+        "## 2. ★ 移植表：哪些可搬、哪些不可搬"
+      ],
+      [
+        76,
+        "## 3. 和弦–音阶"
+      ],
+      [
+        78,
+        "### 3.1 核心思路"
+      ],
+      [
+        94,
+        "### 3.2 避免音（Avoid Note）"
+      ],
+      [
+        104,
+        "### 3.3 ★ 旋律小调和声：爵士最核心的一块"
+      ],
+      [
+        124,
+        "### 3.4 其余资源"
+      ],
+      [
+        133,
+        "### 3.9 ★ 布鲁斯和声：爵士、摇滚、R&B 共用的底座（陈云强）"
+      ],
+      [
+        161,
+        "## 4. Comping（伴奏）"
+      ],
+      [
+        177,
+        "### 4.1 导音线：内声部怎么写（陈云强 p0093–0096）"
+      ],
+      [
+        190,
+        "## 5. 曲式：Head–Solos–Head"
+      ],
+      [
+        213,
+        "## 6. Bebop 的乐句法"
+      ],
+      [
+        232,
+        "## 7. ★ 实测：爵士编曲与流行编曲的差别"
+      ],
+      [
+        258,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        271,
+        "## 9. 写完后必过"
+      ],
+      [
+        284,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-melody/reference.md",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-jpop",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-jpop/SKILL.md",
+    "sha256": "f94e15eab2f4bd1e9b5824754586306e9b0fdb24405e16b446698f8a3a32a275",
+    "lines": 269,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        27,
+        "## 边界"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填"
+      ],
+      [
+        55,
+        "## 2. ★ 移植表"
+      ],
+      [
+        75,
+        "## 3. 副歌为什么听起来像副歌"
+      ],
+      [
+        79,
+        "### 3.1 旋律曲线"
+      ],
+      [
+        87,
+        "### 3.2 伴奏跟着曲线走"
+      ],
+      [
+        94,
+        "### 3.3 ★ 一个容易漏的细节"
+      ],
+      [
+        102,
+        "### 3.4 副歌各遍结尾都一样时"
+      ],
+      [
+        110,
+        "## 4. ★ 急救包：\"副歌起不来\""
+      ],
+      [
+        130,
+        "## 5. 最大化策略 A：曝光"
+      ],
+      [
+        139,
+        "### 5.1 ★ 但这是一个权衡"
+      ],
+      [
+        154,
+        "## 6. ★ 最大化策略 B：期待"
+      ],
+      [
+        168,
+        "### 6.1 ★ 一条警告"
+      ],
+      [
+        177,
+        "## 7. 副歌的内部结构"
+      ],
+      [
+        184,
+        "### 7.1 两种做副歌的方式"
+      ],
+      [
+        191,
+        "### 7.2 适合副歌的动机构成"
+      ],
+      [
+        200,
+        "### 7.3 ★ 落ちサビ 的实战范例"
+      ],
+      [
+        212,
+        "## 8. ★ 大サビ（C メロ）：默认不加"
+      ],
+      [
+        214,
+        "### 8.1 它是什么"
+      ],
+      [
+        224,
+        "### 8.2 ★ 它不是必须的"
+      ],
+      [
+        235,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        248,
+        "## 10. 写完后必过"
+      ],
+      [
+        262,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-form/reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-latin",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-latin/SKILL.md",
+    "sha256": "11ca9d38d9bd7a116ca4b9a85083e78ddf4b2d1c65732c1b410e77c1e909f096",
+    "lines": 458,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        29,
+        "## 边界"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填"
+      ],
+      [
+        56,
+        "## 2. ★ 移植表"
+      ],
+      [
+        79,
+        "## 3. ★ clave：这一层的语法"
+      ],
+      [
+        81,
+        "### 3.1 它是什么"
+      ],
+      [
+        90,
+        "### 3.2 son 还是 rumba"
+      ],
+      [
+        102,
+        "### 3.3 2-3 还是 3-2"
+      ],
+      [
+        114,
+        "### 3.4 什么叫跟着 clave 走"
+      ],
+      [
+        131,
+        "### 3.5 什么时候不要写 clave"
+      ],
+      [
+        138,
+        "### 3.6 6/8 那一支"
+      ],
+      [
+        151,
+        "## 4. ★ 律动分工：谁守什么"
+      ],
+      [
+        153,
+        "### 4.1 四个角色"
+      ],
+      [
+        163,
+        "### 4.2 ★ 谁守网格"
+      ],
+      [
+        176,
+        "### 4.3 与打击乐手的减量纪律"
+      ],
+      [
+        189,
+        "### 4.4 抢拍这件事，底本是怎么说的"
+      ],
+      [
+        205,
+        "## 5. 巴西那支"
+      ],
+      [
+        207,
+        "### 5.1 surdo 是底层逻辑"
+      ],
+      [
+        215,
+        "### 5.2 partido alto"
+      ],
+      [
+        224,
+        "### 5.3 bossa 的\"轻\"从哪来"
+      ],
+      [
+        239,
+        "### 5.4 samba 为什么不落定"
+      ],
+      [
+        250,
+        "### 5.5 baião"
+      ],
+      [
+        261,
+        "## 6. 编制与音区纪律"
+      ],
+      [
+        263,
+        "### 6.1 bossa 的编制是有必需件的"
+      ],
+      [
+        275,
+        "### 6.2 Afro-Cuban 那边的编制"
+      ],
+      [
+        283,
+        "### 6.3 一份 roster 建议"
+      ],
+      [
+        299,
+        "### 6.4 ★ 音区纪律：拉丁最容易糊的是中高频的木质点"
+      ],
+      [
+        316,
+        "## 7. 和声"
+      ],
+      [
+        322,
+        "### 7.1 montuno：它同时是一条图形和一个段落"
+      ],
+      [
+        341,
+        "### 7.2 bossa 的和声"
+      ],
+      [
+        359,
+        "### 7.3 换和弦时点是和声的一部分"
+      ],
+      [
+        367,
+        "## 8. ★ 三家（加一支）的分野"
+      ],
+      [
+        381,
+        "### 8.1 加勒比内部的两组区别"
+      ],
+      [
+        393,
+        "### 8.2 拉丁摇滚是一个明确的\"降真实度\"档位"
+      ],
+      [
+        406,
+        "## 9. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        426,
+        "## 10. 写完后必过"
+      ],
+      [
+        444,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-style-rock-band",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-style-rock-band/SKILL.md",
+    "sha256": "2098fbbb76ad257e4faba119f9060cbab64a83ab48df2a8aa0b59c8c89c9bcad",
+    "lines": 445,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        31,
+        "## 边界"
+      ],
+      [
+        46,
+        "## 1. 动笔前必填"
+      ],
+      [
+        58,
+        "## 2. ★ 移植表"
+      ],
+      [
+        76,
+        "## 3. 编制是约束，不是调色板"
+      ],
+      [
+        78,
+        "### 3.1 先写名单"
+      ],
+      [
+        87,
+        "### 3.2 叠录的两条线"
+      ],
+      [
+        97,
+        "### 3.3 编制决定 riff 怎么写"
+      ],
+      [
+        108,
+        "### 3.4 双吉他分工"
+      ],
+      [
+        123,
+        "### 3.5 调弦对编曲的影响"
+      ],
+      [
+        135,
+        "## 4. ★ 实测：摇滚的开场铺得最少"
+      ],
+      [
+        158,
+        "### 4.1 其余实测"
+      ],
+      [
+        170,
+        "## 5. 和声：哪些通用规则在这里失效"
+      ],
+      [
+        172,
+        "### 5.1 ★ Power chord 与平行五度"
+      ],
+      [
+        188,
+        "### 5.2 弱进行（D→S）"
+      ],
+      [
+        196,
+        "### 5.3 还有效的"
+      ],
+      [
+        202,
+        "### 5.4 从 riff 反推的和声规则"
+      ],
+      [
+        219,
+        "## 6. Riff 作为 hook"
+      ],
+      [
+        232,
+        "### 6.1 什么算 riff：短、重复、记得住、低"
+      ],
+      [
+        245,
+        "### 6.2 类型学：先选材料，再接受它的和声后果"
+      ],
+      [
+        271,
+        "### 6.3 长度与重复"
+      ],
+      [
+        281,
+        "### 6.4 riff 与人声：让位还是持续"
+      ],
+      [
+        299,
+        "### 6.5 riff 在段落结构里的位置"
+      ],
+      [
+        322,
+        "### 6.6 变形手法"
+      ],
+      [
+        345,
+        "### 6.7 riff 与贝司、鼓的对位"
+      ],
+      [
+        370,
+        "## 7. ★ \"听起来像拼出来的\""
+      ],
+      [
+        390,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        411,
+        "## 9. 写完后必过"
+      ],
+      [
+        432,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-counterpoint/reference.md",
+        "exists": true
+      },
+      {
+        "path": "../mc-harmony/reference.md",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-symbolic-score",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-symbolic-score/SKILL.md",
+    "sha256": "2e802aa8e0467be214e10e1843e41f2147a8b4dc06e61c6a58026e46e8f88b0e",
+    "lines": 320,
+    "headings": [
+      [
+        23,
+        "## 按任务读哪几节"
+      ],
+      [
+        35,
+        "## 边界"
+      ],
+      [
+        48,
+        "## 1. 动笔前必填"
+      ],
+      [
+        59,
+        "## 2. 为什么要走符号路径"
+      ],
+      [
+        61,
+        "### 2.1 它是唯一能让规格被\"执行\"的路"
+      ],
+      [
+        70,
+        "### 2.2 它是唯一完全可复现的输出"
+      ],
+      [
+        78,
+        "### 2.3 日式打ち込み 工作流本来就是这个形态"
+      ],
+      [
+        85,
+        "## 3. ABC 的映射"
+      ],
+      [
+        87,
+        "### 3.1 头部（Header）"
+      ],
+      [
+        100,
+        "### 3.2 主体"
+      ],
+      [
+        110,
+        "### 3.3 ★ 级数 → 字母"
+      ],
+      [
+        121,
+        "### 3.4 ★ 反复记号的陷阱"
+      ],
+      [
+        132,
+        "## 4. MusicXML"
+      ],
+      [
+        149,
+        "## 5. MIDI"
+      ],
+      [
+        151,
+        "### 5.1 基本映射"
+      ],
+      [
+        160,
+        "### 5.2 ★ 表情：velocity 与 CC"
+      ],
+      [
+        178,
+        "### 5.3 ★ 符号路径上 push_pull 是 exact"
+      ],
+      [
+        187,
+        "## 6. 四种格式能承载什么"
+      ],
+      [
+        210,
+        "## 6b. YuE2 方言：实测出来的四条（2026-09-17）"
+      ],
+      [
+        226,
+        "## 7. 给 YuE2 供谱的实操"
+      ],
+      [
+        228,
+        "### 7.1 接法"
+      ],
+      [
+        240,
+        "### 7.2 方言已经摸清"
+      ],
+      [
+        244,
+        "### 7.3 上游有官方 skill"
+      ],
+      [
+        253,
+        "## 8. ★ 发射后的验证回路"
+      ],
+      [
+        273,
+        "## 9. 与 ARR-SPEC 的字段对应（四个导出目标）"
+      ],
+      [
+        302,
+        "## 10. 发射完必过"
+      ],
+      [
+        316,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "../mc-progressions/reference.md",
+        "exists": true
+      },
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-texture-layering",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-texture-layering/SKILL.md",
+    "sha256": "ba1628d0b724ebf7e28d884af3fea7b9a1195733483c54f96676151f8627e4ef",
+    "lines": 311,
+    "headings": [
+      [
+        15,
+        "## 按任务读哪几节"
+      ],
+      [
+        27,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填"
+      ],
+      [
+        55,
+        "## 2. 深度三层：前景、中景、背景"
+      ],
+      [
+        80,
+        "## 3. 深度线索：听众凭什么决定谁是主角"
+      ],
+      [
+        82,
+        "### 3.1 四条感知线索"
+      ],
+      [
+        99,
+        "### 3.2 ★ 最常见的陷阱"
+      ],
+      [
+        115,
+        "### 3.3 解法"
+      ],
+      [
+        128,
+        "### 3.4 ★ 让层与层分开的六个手段（杨立青）"
+      ],
+      [
+        144,
+        "## 4. 频谱预算"
+      ],
+      [
+        146,
+        "### 4.1 每件乐器都要说得出占哪个频段"
+      ],
+      [
+        151,
+        "### 4.2 冲突的三种解法"
+      ],
+      [
+        175,
+        "### 4.3 \"变薄\"：整体移除之外的中间手段"
+      ],
+      [
+        188,
+        "### 4.4 一条要先明确的前提"
+      ],
+      [
+        198,
+        "### 4.5 叠层不等于更响"
+      ],
+      [
+        217,
+        "### 4.6 ★ 踏板音：什么时候加长音层，什么时候不该加"
+      ],
+      [
+        236,
+        "## 5. 变化率纪律"
+      ],
+      [
+        253,
+        "## 6. 最大密度法：怎么做一个很密但不乱的段落"
+      ],
+      [
+        276,
+        "## 7. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        290,
+        "## 8. 写完后必过"
+      ],
+      [
+        303,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-vocal-direction",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-vocal-direction/SKILL.md",
+    "sha256": "68254f6c6c23eceabe8d23850aaf9ace4174c331211a4a5e8ab51fa324056d08",
+    "lines": 307,
+    "headings": [
+      [
+        17,
+        "## 按任务读哪几节"
+      ],
+      [
+        31,
+        "## 边界：什么不归这个 skill 管"
+      ],
+      [
+        44,
+        "## 1. 动笔前必填"
+      ],
+      [
+        56,
+        "## 2. 演唱指导的语汇"
+      ],
+      [
+        58,
+        "### 2.1 只有两条音乐上的判据"
+      ],
+      [
+        66,
+        "### 2.2 ★ 不要说\"大声点\""
+      ],
+      [
+        82,
+        "### 2.3 ★ 辅音与元音分开想"
+      ],
+      [
+        91,
+        "### 2.4 \"S\" 这个魔法辅音"
+      ],
+      [
+        111,
+        "## 3. 制作链条的类比"
+      ],
+      [
+        133,
+        "## 4. ★ 音准哲学：本 skill 最反直觉的一节"
+      ],
+      [
+        135,
+        "### 4.1 两条实测经验"
+      ],
+      [
+        142,
+        "### 4.2 不要全修"
+      ],
+      [
+        161,
+        "### 4.3 treatment 的三步顺序"
+      ],
+      [
+        171,
+        "## 5. 和声四型"
+      ],
+      [
+        176,
+        "### 型 1：歌い上げ上ハモ（全声上方和声，通常三度）"
+      ],
+      [
+        184,
+        "### 型 2：贴着主唱的上方和声"
+      ],
+      [
+        190,
+        "### 型 3：内敛的平行下方和声"
+      ],
+      [
+        195,
+        "### 型 4：合いの手（句间的应答短句，2–3 声齐唱）"
+      ],
+      [
+        202,
+        "### 混响也是型号的一部分"
+      ],
+      [
+        210,
+        "## 6. Double 与声像"
+      ],
+      [
+        212,
+        "### 6.1 Double 主唱：一个明确的权衡"
+      ],
+      [
+        228,
+        "### 6.2 声像策略"
+      ],
+      [
+        236,
+        "### 6.3 和声录音的指导"
+      ],
+      [
+        253,
+        "## 7. 映射到各后端"
+      ],
+      [
+        270,
+        "## 8. 与 ARR-SPEC 的字段对应"
+      ],
+      [
+        283,
+        "## 9. 写完后必过"
+      ],
+      [
+        299,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "reference.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "mc-workflow",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-workflow/SKILL.md",
+    "sha256": "0cacb929b309b22ed9fc55260faac6c6fb2db4fbf78a93177e19880199ff0ff1",
+    "lines": 401,
+    "headings": [
+      [
+        18,
+        "## 0. 三十秒定位：我该去哪"
+      ],
+      [
+        34,
+        "## 1. 阶段表 S0–S7"
+      ],
+      [
+        50,
+        "### 1.1 ★ 三条不许跳的顺序"
+      ],
+      [
+        60,
+        "### 1.2 耳朵怎么介入（S7 之后）"
+      ],
+      [
+        69,
+        "## 2. 全库边界表"
+      ],
+      [
+        73,
+        "### 2.1 按问题查"
+      ],
+      [
+        99,
+        "### 2.2 六组最容易混的分界（★ 逐条记住）"
+      ],
+      [
+        110,
+        "### 2.4 ★ 风格混合：不是调匀，是分维度签字"
+      ],
+      [
+        145,
+        "### 2.3 不归本包的东西"
+      ],
+      [
+        157,
+        "## 3. ARR-SPEC：本库唯一的交接物"
+      ],
+      [
+        163,
+        "### 3.1 一物四用"
+      ],
+      [
+        174,
+        "### 3.0 ★ 写完的 20 条自查"
+      ],
+      [
+        209,
+        "### 3.2 自查不过怎么办"
+      ],
+      [
+        230,
+        "### 3.3 ★ 生成后端的默认值对照表"
+      ],
+      [
+        253,
+        "## 4. 诊断路径：生成回来不对劲"
+      ],
+      [
+        268,
+        "### 4.1 具体症状 → skill"
+      ],
+      [
+        283,
+        "### 4.2 ★ 两个数不许混为一谈"
+      ],
+      [
+        295,
+        "## 5. 对外接口"
+      ],
+      [
+        308,
+        "### 5.1 与歌曲另一侧共享的六个字段"
+      ],
+      [
+        318,
+        "### 5.2 上游：有就读"
+      ],
+      [
+        322,
+        "### 5.3 `messages`：怎么收发"
+      ],
+      [
+        330,
+        "## 6. 三个检验办法"
+      ],
+      [
+        332,
+        "### 6.1 选 skill 时对照边界表"
+      ],
+      [
+        343,
+        "### 6.2 文本层 AB"
+      ],
+      [
+        350,
+        "### 6.3 先算再听（照做率）"
+      ],
+      [
+        360,
+        "## 7. 目录地图"
+      ],
+      [
+        373,
+        "## 8. 写完一首歌的自检"
+      ],
+      [
+        384,
+        "## 附：这个库为什么这样分层"
+      ],
+      [
+        397,
+        "## 附：来源"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [
+      {
+        "path": "ARR-SPEC.schema.md",
+        "exists": true
+      },
+      {
+        "path": "ARR-SPEC.template.yaml",
+        "exists": true
+      },
+      {
+        "path": "backends.yaml",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "songsee",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/media/songsee/SKILL.md",
+    "sha256": "d9d8d1394c630bd83329cd54cd8f18e0e3cd140debe31c3ccf5d9667f054de07",
+    "lines": 83,
+    "headings": [
+      [
+        20,
+        "## Prerequisites"
+      ],
+      [
+        29,
+        "## Quick Start"
+      ],
+      [
+        48,
+        "## Visualization Types"
+      ],
+      [
+        66,
+        "## Common Flags"
+      ],
+      [
+        79,
+        "## Notes"
+      ]
+    ],
+    "declared_license": "MIT",
+    "referenced_files": [],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "midi-generation",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/midi-agent-skill/SKILL.md",
+    "sha256": "a19c5131bb605e510bcdcbebb28f1442ca42a5cdef9c0b402ad78360948439bd",
+    "lines": 159,
+    "headings": [
+      [
+        11,
+        "## Important Rules"
+      ],
+      [
+        18,
+        "## Quick Dissonance Rules"
+      ],
+      [
+        29,
+        "## Music Theory Resources (Read When Needed)"
+      ],
+      [
+        43,
+        "### When to Read Each Resource"
+      ],
+      [
+        53,
+        "## Workflow"
+      ],
+      [
+        62,
+        "## Python Scripts"
+      ],
+      [
+        71,
+        "## Usage Example"
+      ],
+      [
+        106,
+        "## Composition Format"
+      ],
+      [
+        130,
+        "## Duration Notation"
+      ],
+      [
+        142,
+        "## Instrument Aliases"
+      ],
+      [
+        155,
+        "## Notes"
+      ]
+    ],
+    "declared_license": "MIT",
+    "referenced_files": [
+      {
+        "path": "midi_types/gm_instruments.py",
+        "exists": true
+      },
+      {
+        "path": "resources/chord-progressions.md",
+        "exists": true
+      },
+      {
+        "path": "resources/counterpoint.md",
+        "exists": true
+      },
+      {
+        "path": "resources/modes-scales.md",
+        "exists": true
+      },
+      {
+        "path": "resources/music-theory.md",
+        "exists": true
+      },
+      {
+        "path": "resources/orchestration.md",
+        "exists": true
+      },
+      {
+        "path": "resources/rhythm-patterns.md",
+        "exists": true
+      },
+      {
+        "path": "resources/voice-leading.md",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "music-composer",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/music-composer/SKILL.md",
+    "sha256": "30992b7b2b6eb33057b7d88e2de4f8f29116e17292d11d9906cc092e766701a1",
+    "lines": 262,
+    "headings": [
+      [
+        22,
+        "## Overview"
+      ],
+      [
+        30,
+        "## When to Use"
+      ],
+      [
+        41,
+        "## Core Protocol"
+      ],
+      [
+        55,
+        "## Default Workflow"
+      ],
+      [
+        76,
+        "## Blind Audition Workflow"
+      ],
+      [
+        107,
+        "## Tool Use"
+      ],
+      [
+        170,
+        "## Research Mode"
+      ],
+      [
+        194,
+        "## Common Pitfalls"
+      ],
+      [
+        208,
+        "## Feedback Loop"
+      ],
+      [
+        230,
+        "## Response Style"
+      ],
+      [
+        252,
+        "## Verification Checklist"
+      ]
+    ],
+    "declared_license": "MIT-0",
+    "referenced_files": [
+      {
+        "path": "references/composer-protocol.md",
+        "exists": true
+      },
+      {
+        "path": "references/song-recipes.json",
+        "exists": true
+      },
+      {
+        "path": "scripts/critique_song.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/generate_audition.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/generate_song.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/record_audition.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/record_preference.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/render_audio.py",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": [
+      "scripts/record_preference.py",
+      "scripts/critique_song.py",
+      "scripts/generate_song.py",
+      "scripts/record_audition.py",
+      "scripts/generate_audition.py",
+      "scripts/render_audio.py"
+    ]
+  },
+  {
+    "name": "music-production",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/music-production/SKILL.md",
+    "sha256": "c25846beaafc71fbe4a57b980e9c0bca94cea0663715b830f769a60193546331",
+    "lines": 217,
+    "headings": [
+      [
+        19,
+        "## User's production contract"
+      ],
+      [
+        34,
+        "## What must hold"
+      ],
+      [
+        43,
+        "## What goes wrong without a word"
+      ],
+      [
+        55,
+        "## Workflow"
+      ],
+      [
+        100,
+        "## Commands"
+      ],
+      [
+        122,
+        "## Writing the project"
+      ],
+      [
+        133,
+        "## Performance"
+      ],
+      [
+        139,
+        "## Mixing"
+      ],
+      [
+        147,
+        "## Reference map"
+      ],
+      [
+        151,
+        "### By kind of music"
+      ],
+      [
+        170,
+        "### Composing and arranging"
+      ],
+      [
+        180,
+        "### Style, mood and the words of a brief"
+      ],
+      [
+        189,
+        "### Sounds and instruments"
+      ],
+      [
+        200,
+        "### The project file, the commands, the mix and the reports"
+      ],
+      [
+        211,
+        "### Setup, building a bank, and rights"
+      ]
+    ],
+    "declared_license": "\"MIT; scripts/surge_host.py and scripts/surgefx_host.py are GPL-3.0-or-later (LICENSES/GPL-3.0-or-later.txt)\"",
+    "referenced_files": [
+      {
+        "path": "references/adaptive-production.md",
+        "exists": true
+      },
+      {
+        "path": "references/anime-opening.md",
+        "exists": true
+      },
+      {
+        "path": "references/arrangement.md",
+        "exists": true
+      },
+      {
+        "path": "references/baroque.md",
+        "exists": true
+      },
+      {
+        "path": "references/beats.md",
+        "exists": true
+      },
+      {
+        "path": "references/building-blocks.md",
+        "exists": true
+      },
+      {
+        "path": "references/character-words.md",
+        "exists": true
+      },
+      {
+        "path": "references/climax-and-melody.md",
+        "exists": true
+      },
+      {
+        "path": "references/commands.md",
+        "exists": true
+      },
+      {
+        "path": "references/development-and-groove.md",
+        "exists": true
+      },
+      {
+        "path": "references/electronic-sounds.md",
+        "exists": true
+      },
+      {
+        "path": "references/electronic.md",
+        "exists": true
+      },
+      {
+        "path": "references/film-score.md",
+        "exists": true
+      },
+      {
+        "path": "references/game-music.md",
+        "exists": true
+      },
+      {
+        "path": "references/harmony.md",
+        "exists": true
+      },
+      {
+        "path": "references/jazz-and-funk.md",
+        "exists": true
+      },
+      {
+        "path": "references/measuring.md",
+        "exists": true
+      },
+      {
+        "path": "references/moods.md",
+        "exists": true
+      },
+      {
+        "path": "references/noise.md",
+        "exists": true
+      },
+      {
+        "path": "references/orchestration.md",
+        "exists": true
+      },
+      {
+        "path": "references/organ.md",
+        "exists": true
+      },
+      {
+        "path": "references/outputs.md",
+        "exists": true
+      },
+      {
+        "path": "references/performance-and-mix.md",
+        "exists": true
+      },
+      {
+        "path": "references/piano-and-chamber.md",
+        "exists": true
+      },
+      {
+        "path": "references/pop-and-ballad.md",
+        "exists": true
+      },
+      {
+        "path": "references/processing.md",
+        "exists": true
+      },
+      {
+        "path": "references/reference-video-analysis.md",
+        "exists": true
+      },
+      {
+        "path": "references/rock-and-metal.md",
+        "exists": true
+      },
+      {
+        "path": "references/scene-music.md",
+        "exists": true
+      },
+      {
+        "path": "references/schema.md",
+        "exists": true
+      },
+      {
+        "path": "references/setup.md",
+        "exists": true
+      },
+      {
+        "path": "references/sound-selection.md",
+        "exists": true
+      },
+      {
+        "path": "references/soundbank-building.md",
+        "exists": true
+      },
+      {
+        "path": "references/soundbank-measurements.md",
+        "exists": true
+      },
+      {
+        "path": "references/soundbank-presets.md",
+        "exists": true
+      },
+      {
+        "path": "references/soundbanks.md",
+        "exists": true
+      },
+      {
+        "path": "references/sources-and-rights.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-beats.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-chinese.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-electronic.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-folk.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-game.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-horror.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-jazz.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-jpop.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-latin.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-orchestral.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-pop.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-map-rock.md",
+        "exists": true
+      },
+      {
+        "path": "references/style-maps.md",
+        "exists": true
+      },
+      {
+        "path": "scripts/studio.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/surge_host.py",
+        "exists": true
+      },
+      {
+        "path": "scripts/surgefx_host.py",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": [
+      "scripts/bootstrap.py",
+      "scripts/selfcheck.py",
+      "scripts/studio.py",
+      "scripts/surgefx_host.py",
+      "scripts/fetch_soundbanks.py",
+      "scripts/soundbank.py",
+      "scripts/surge_host.py",
+      "scripts/make_example.py",
+      "scripts/excerpt.py",
+      "scripts/selfchecks/files.py",
+      "scripts/selfchecks/writing.py",
+      "scripts/selfchecks/render.py",
+      "scripts/selfchecks/midi.py",
+      "scripts/selfchecks/__init__.py",
+      "scripts/selfchecks/review.py",
+      "scripts/selfchecks/setup.py",
+      "scripts/selfchecks/banks.py",
+      "scripts/selfchecks/loop.py",
+      "scripts/selfchecks/revision.py",
+      "scripts/selfchecks/roll.py",
+      "scripts/selfchecks/mix.py",
+      "scripts/selfchecks/validation.py",
+      "scripts/musiclib/wavfile.py",
+      "scripts/musiclib/synth.py",
+      "scripts/musiclib/measure.py",
+      "scripts/musiclib/plan.py",
+      "scripts/musiclib/files.py",
+      "scripts/musiclib/layered.py",
+      "scripts/musiclib/clean.py",
+      "scripts/musiclib/sounds.py",
+      "scripts/musiclib/analysis.py",
+      "scripts/musiclib/surgefx.py",
+      "scripts/musiclib/effectscatalog.py",
+      "scripts/musiclib/render.py",
+      "scripts/musiclib/phrasing.py",
+      "scripts/musiclib/homepath.py",
+      "scripts/musiclib/midi.py",
+      "scripts/musiclib/profile.py",
+      "scripts/musiclib/amp.py",
+      "scripts/musiclib/__init__.py",
+      "scripts/musiclib/sf2.py",
+      "scripts/musiclib/strung.py",
+      "scripts/musiclib/review.py",
+      "scripts/musiclib/audition.py",
+      "scripts/musiclib/harmony.py",
+      "scripts/musiclib/model.py",
+      "scripts/musiclib/builder.py",
+      "scripts/musiclib/instruments.py",
+      "scripts/musiclib/association.py",
+      "scripts/musiclib/summary.py",
+      "scripts/musiclib/motion.py",
+      "scripts/musiclib/mixbus.py",
+      "scripts/musiclib/vinyl.py",
+      "scripts/musiclib/sfz.py",
+      "scripts/musiclib/styles.py",
+      "scripts/musiclib/variation.py",
+      "scripts/musiclib/loop.py",
+      "scripts/musiclib/move.py",
+      "scripts/musiclib/revision.py",
+      "scripts/musiclib/bankcheck.py",
+      "scripts/musiclib/audio.py",
+      "scripts/musiclib/played.py",
+      "scripts/musiclib/surge.py",
+      "scripts/musiclib/stage.py",
+      "scripts/musiclib/ears.py",
+      "scripts/musiclib/roll.py",
+      "scripts/musiclib/blocks.py",
+      "scripts/musiclib/expression.py",
+      "scripts/musiclib/starter.py",
+      "scripts/musiclib/compare.py",
+      "scripts/musiclib/shortlist.py",
+      "scripts/musiclib/production.py",
+      "scripts/musiclib/voicing.py",
+      "scripts/musiclib/drums.py",
+      "scripts/musiclib/views.py",
+      "scripts/musiclib/limiter.py"
+    ]
+  },
+  {
+    "name": "fish-s2-local-voice",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/voice/fish-s2-local-voice/SKILL.md",
+    "sha256": "f1f7f298350160d4950fb835e9f4b8b0ae92cc1a94733d5d6ea70c33fae612df",
+    "lines": 93,
+    "headings": [
+      [
+        15,
+        "## When to Use"
+      ],
+      [
+        21,
+        "## Verified setup (do not reinstall)"
+      ],
+      [
+        30,
+        "## Generate speech"
+      ],
+      [
+        49,
+        "## Music and singing integration"
+      ],
+      [
+        56,
+        "## Clone a voice (reference-conditioned)"
+      ],
+      [
+        66,
+        "## What the model can do (all verified on this machine 2026-11-16)"
+      ],
+      [
+        85,
+        "## Serve it as an API (optional, not running by default)"
+      ],
+      [
+        91,
+        "## License + consent rules"
+      ]
+    ],
+    "declared_license": "MIT",
+    "referenced_files": [
+      {
+        "path": "scripts/fish-say",
+        "exists": true
+      }
+    ],
+    "available_python_entrypoints": []
+  },
+  {
+    "name": "voicestudio",
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/voicestudio/SKILL.md",
+    "sha256": "619b1c90992d453f23a402f4847d86bcd33eb6621d3182056ef2c9ec34cd0d1e",
+    "lines": 87,
+    "headings": [
+      [
+        10,
+        "## Connect and discover"
+      ],
+      [
+        19,
+        "## Generate speech"
+      ],
+      [
+        37,
+        "## Transcribe"
+      ],
+      [
+        46,
+        "## Cloning, design, dubbing, and longer workflows"
+      ],
+      [
+        56,
+        "## MCP and automation"
+      ],
+      [
+        64,
+        "## Desktop workflows and readiness"
+      ]
+    ],
+    "declared_license": "NOT_DECLARED",
+    "referenced_files": [],
+    "available_python_entrypoints": []
+  }
+]

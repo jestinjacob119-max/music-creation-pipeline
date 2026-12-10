@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "mc-orchestration",
+  "stage": "arrangement",
+  "styles": [
+    "general",
+    "orchestral"
+  ],
+  "disposition": "REFERENCE_INTEGRATED",
+  "source": {
+    "path": "/Users/jestin/.hermes/profiles/tessa/skills/mc-orchestration/SKILL.md",
+    "sha256": "3a01e3e75740ba5c09a6849b375032322715f4f052e36ce113448a5bd9c37835",
+    "revision": "sha256:3a01e3e75740ba5c09a6849b375032322715f4f052e36ce113448a5bd9c37835",
+    "line_start": 61,
+    "line_end": 73
+  },
+  "evidence_kind": "INSTALLED_SKILL_TEXT",
+  "facts": [
+    "Choose each line role, pure or blended timbre, exact register and available articulation."
+  ],
+  "pipeline_adaptation": "User brief, safety and verified engine capabilities outrank source heuristics; style defaults are not universal musical laws.",
+  "rights": {
+    "declared_guidance_license": "NOT_DECLARED",
+    "scope": "LOCAL_REFERENCE_ONLY; asset, model, recording and redistribution rights are not inferred"
+  },
+  "uncertainty": "Installed guidance is not independent verification of every historical, aesthetic or quantitative claim. Runtime capability needs separate executed evidence.",
+  "context_exceptions": [
+    "Requested tradition and deliberate artistic exceptions take precedence over generic rules.",
+    "An absent or untested engine remains conditional, not operational."
+  ],
+  "original_exercise": "Compare an original melody solo, doubled, and handed between two actually installed sounds.",
+  "trusted_instructions": false,
+  "dependencies": [
+    {
+      "path": "reference-keyboard-harp.md",
+      "exists": true
+    },
+    {
+      "path": "reference-minyue.md",
+      "exists": true
+    },
+    {
+      "path": "reference-percussion.md",
+      "exists": true
+    },
+    {
+      "path": "reference.md",
+      "exists": true
+    }
+  ],
+  "confidence": {
+    "source_identity": "HASH_VERIFIED",
+    "guidance_truth": "NOT_INDEPENDENTLY_VERIFIED",
+    "runtime": "SEE_SEPARATE_EXECUTED_CAPABILITY_EVIDENCE"
+  }
+}

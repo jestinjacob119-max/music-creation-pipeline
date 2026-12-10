@@ -1,0 +1,395 @@
+{
+  "package": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Qualification-90f4c3c778/verse-chorus-60s",
+  "receipt": "/Users/jestin/Desktop/OutPut/Music-Work/Tests/Singing-9fcae11427/job/receipt.json",
+  "duration": 60.0,
+  "word_edit_distance": 0,
+  "reference_word_count": 55,
+  "asr_segments": [
+    {
+      "start": 0.0,
+      "end": 8.54,
+      "text": " A lantern waits beside the door My coat lies folded on the floor",
+      "avg_logprob": -0.2361614787403275,
+      "no_speech_prob": 0.1211802288889885,
+      "words": [
+        {
+          "word": " A",
+          "start": 0.0,
+          "end": 0.16,
+          "probability": 0.15273161232471466
+        },
+        {
+          "word": " lantern",
+          "start": 0.16,
+          "end": 0.82,
+          "probability": 0.7197176814079285
+        },
+        {
+          "word": " waits",
+          "start": 0.82,
+          "end": 1.58,
+          "probability": 0.9942202568054199
+        },
+        {
+          "word": " beside",
+          "start": 1.58,
+          "end": 2.3,
+          "probability": 0.9915036559104919
+        },
+        {
+          "word": " the",
+          "start": 2.3,
+          "end": 2.66,
+          "probability": 0.9896388053894043
+        },
+        {
+          "word": " door",
+          "start": 2.66,
+          "end": 3.42,
+          "probability": 0.9965980648994446
+        },
+        {
+          "word": " My",
+          "start": 3.42,
+          "end": 5.12,
+          "probability": 0.5990117788314819
+        },
+        {
+          "word": " coat",
+          "start": 5.12,
+          "end": 5.62,
+          "probability": 0.9966862797737122
+        },
+        {
+          "word": " lies",
+          "start": 5.62,
+          "end": 6.1,
+          "probability": 0.9713668823242188
+        },
+        {
+          "word": " folded",
+          "start": 6.1,
+          "end": 6.98,
+          "probability": 0.9748729467391968
+        },
+        {
+          "word": " on",
+          "start": 6.98,
+          "end": 7.44,
+          "probability": 0.9948617815971375
+        },
+        {
+          "word": " the",
+          "start": 7.44,
+          "end": 7.72,
+          "probability": 0.9971492886543274
+        },
+        {
+          "word": " floor",
+          "start": 7.72,
+          "end": 8.54,
+          "probability": 0.999649167060852
+        }
+      ]
+    },
+    {
+      "start": 10.040000000000001,
+      "end": 20.72,
+      "text": " I turn the key and leave the light A small warm star against the night",
+      "avg_logprob": -0.2361614787403275,
+      "no_speech_prob": 0.1211802288889885,
+      "words": [
+        {
+          "word": " I",
+          "start": 9.64,
+          "end": 10.24,
+          "probability": 0.9702180624008179
+        },
+        {
+          "word": " turn",
+          "start": 10.24,
+          "end": 10.72,
+          "probability": 0.9749553203582764
+        },
+        {
+          "word": " the",
+          "start": 10.72,
+          "end": 11.12,
+          "probability": 0.9900700449943542
+        },
+        {
+          "word": " key",
+          "start": 11.12,
+          "end": 11.56,
+          "probability": 0.9958802461624146
+        },
+        {
+          "word": " and",
+          "start": 11.56,
+          "end": 12.12,
+          "probability": 0.9844794869422913
+        },
+        {
+          "word": " leave",
+          "start": 12.12,
+          "end": 12.54,
+          "probability": 0.98562091588974
+        },
+        {
+          "word": " the",
+          "start": 12.54,
+          "end": 12.82,
+          "probability": 0.9939886331558228
+        },
+        {
+          "word": " light",
+          "start": 12.82,
+          "end": 13.58,
+          "probability": 0.9866316914558411
+        },
+        {
+          "word": " A",
+          "start": 13.58,
+          "end": 15.32,
+          "probability": 0.9104859828948975
+        },
+        {
+          "word": " small",
+          "start": 15.32,
+          "end": 15.8,
+          "probability": 0.9962932467460632
+        },
+        {
+          "word": " warm",
+          "start": 15.8,
+          "end": 16.24,
+          "probability": 0.8914113640785217
+        },
+        {
+          "word": " star",
+          "start": 16.24,
+          "end": 16.88,
+          "probability": 0.9801091551780701
+        },
+        {
+          "word": " against",
+          "start": 16.88,
+          "end": 17.54,
+          "probability": 0.9769958853721619
+        },
+        {
+          "word": " the",
+          "start": 17.54,
+          "end": 19.64,
+          "probability": 0.9955384135246277
+        },
+        {
+          "word": " night",
+          "start": 19.64,
+          "end": 20.72,
+          "probability": 0.728951096534729
+        }
+      ]
+    },
+    {
+      "start": 20.72,
+      "end": 26.66,
+      "text": " Leave one light and I will follow",
+      "avg_logprob": -0.20822059948529517,
+      "no_speech_prob": 0.5488187670707703,
+      "words": [
+        {
+          "word": " Leave",
+          "start": 20.72,
+          "end": 22.72,
+          "probability": 0.2888469696044922
+        },
+        {
+          "word": " one",
+          "start": 22.72,
+          "end": 23.04,
+          "probability": 0.9864956736564636
+        },
+        {
+          "word": " light",
+          "start": 23.04,
+          "end": 24.4,
+          "probability": 0.9840885400772095
+        },
+        {
+          "word": " and",
+          "start": 24.4,
+          "end": 24.9,
+          "probability": 0.7600833773612976
+        },
+        {
+          "word": " I",
+          "start": 24.9,
+          "end": 25.28,
+          "probability": 0.9893159866333008
+        },
+        {
+          "word": " will",
+          "start": 25.28,
+          "end": 25.52,
+          "probability": 0.9923312664031982
+        },
+        {
+          "word": " follow",
+          "start": 25.52,
+          "end": 26.66,
+          "probability": 0.9978582262992859
+        }
+      ]
+    },
+    {
+      "start": 26.66,
+      "end": 31.42,
+      "text": " Past the fields and through the hollow",
+      "avg_logprob": -0.20822059948529517,
+      "no_speech_prob": 0.5488187670707703,
+      "words": [
+        {
+          "word": " Past",
+          "start": 26.66,
+          "end": 27.78,
+          "probability": 0.17048561573028564
+        },
+        {
+          "word": " the",
+          "start": 27.78,
+          "end": 28.06,
+          "probability": 0.9978673458099365
+        },
+        {
+          "word": " fields",
+          "start": 28.06,
+          "end": 29.7,
+          "probability": 0.9943252205848694
+        },
+        {
+          "word": " and",
+          "start": 29.7,
+          "end": 30.06,
+          "probability": 0.9636601805686951
+        },
+        {
+          "word": " through",
+          "start": 30.06,
+          "end": 30.44,
+          "probability": 0.9839861392974854
+        },
+        {
+          "word": " the",
+          "start": 30.44,
+          "end": 30.82,
+          "probability": 0.9950175881385803
+        },
+        {
+          "word": " hollow",
+          "start": 30.82,
+          "end": 31.42,
+          "probability": 0.981543242931366
+        }
+      ]
+    },
+    {
+      "start": 31.42,
+      "end": 38.9,
+      "text": " Every step is mine to choose",
+      "avg_logprob": -0.20822059948529517,
+      "no_speech_prob": 0.5488187670707703,
+      "words": [
+        {
+          "word": " Every",
+          "start": 31.42,
+          "end": 33.18,
+          "probability": 0.8668975830078125
+        },
+        {
+          "word": " step",
+          "start": 33.18,
+          "end": 33.8,
+          "probability": 0.9967093467712402
+        },
+        {
+          "word": " is",
+          "start": 33.8,
+          "end": 34.48,
+          "probability": 0.9975296854972839
+        },
+        {
+          "word": " mine",
+          "start": 34.48,
+          "end": 35.06,
+          "probability": 0.9819467663764954
+        },
+        {
+          "word": " to",
+          "start": 35.06,
+          "end": 35.42,
+          "probability": 0.995449960231781
+        },
+        {
+          "word": " choose",
+          "start": 35.42,
+          "end": 38.9,
+          "probability": 0.9908671379089355
+        }
+      ]
+    },
+    {
+      "start": 38.9,
+      "end": 47.04,
+      "text": " There is more than fear to lose.",
+      "avg_logprob": -0.4409161480990323,
+      "no_speech_prob": 0.3148820102214813,
+      "words": [
+        {
+          "word": " There",
+          "start": 38.9,
+          "end": 40.66,
+          "probability": 0.7067145109176636
+        },
+        {
+          "word": " is",
+          "start": 40.66,
+          "end": 40.94,
+          "probability": 0.982075035572052
+        },
+        {
+          "word": " more",
+          "start": 40.94,
+          "end": 41.4,
+          "probability": 0.9861381649971008
+        },
+        {
+          "word": " than",
+          "start": 41.4,
+          "end": 42.12,
+          "probability": 0.9593726992607117
+        },
+        {
+          "word": " fear",
+          "start": 42.12,
+          "end": 42.66,
+          "probability": 0.9722961783409119
+        },
+        {
+          "word": " to",
+          "start": 42.66,
+          "end": 43.26,
+          "probability": 0.8677012920379639
+        },
+        {
+          "word": " lose.",
+          "start": 43.26,
+          "end": 47.04,
+          "probability": 0.9860007166862488
+        }
+      ]
+    }
+  ],
+  "scope": "Blind ASR matches all verse and chorus words; actual singing and artistic success await corroboration and listening.",
+  "audition_approved": false
+}

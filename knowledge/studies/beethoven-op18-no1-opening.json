@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "id": "beethoven-op18-no1-opening",
+  "stage": [
+    "motif",
+    "arrangement"
+  ],
+  "styles": [
+    "orchestral",
+    "cinematic"
+  ],
+  "source": {
+    "title": "String Quartet No.1, Op.18 No.1",
+    "composer": "Ludwig van Beethoven",
+    "url": "https://raw.githubusercontent.com/OpenScore/StringQuartets/2614b0b2958dd1ce3f52e172a43e5f4d0e29570f/scores/Beethoven%2C_Ludwig_van/String_Quartet_No.1%2C_Op.18_No.1/sq8071278.mxl",
+    "revision": "2614b0b2958dd1ce3f52e172a43e5f4d0e29570f",
+    "local_path": "knowledge/sources/openscore-string-quartets/beethoven-op18-no1.musicxml",
+    "sha256": "0da62ae13374ec63f4feeaa31a2488b7bc8dcf69f32d5a13820061a28957d476",
+    "passage": "Measures 1-8, all four parts; successive pitched-note intervals in part 1, voice 1"
+  },
+  "rights": {
+    "digital_edition": "CC0 as declared by OpenScore; retained README.md and LICENSE.txt",
+    "composition": "Historical work, not a jurisdiction-wide clearance opinion",
+    "performance": "No performance acquired",
+    "recording": "No recording acquired",
+    "attribution": "OpenScore String Quartets; transcribed by ashmoggs, as identified in the score",
+    "modifications": "Standard MusicXML 3.1 external DOCTYPE removed offline, exact acquisition bytes retained separately"
+  },
+  "evidence_kind": "SCORE_DERIVED_NOT_AUDIO",
+  "observation": {
+    "title": "String Quartet No.1, Op.18 No.1",
+    "composers": [
+      "Ludwig van Beethoven"
+    ],
+    "measure_scope": [
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    ],
+    "parts": 4,
+    "pitched_events_per_part": [
+      27,
+      22,
+      24,
+      20
+    ],
+    "first_part_voice1_events": 27,
+    "repeated_three_interval_patterns": [
+      {
+        "intervals": [
+          0,
+          2,
+          -2
+        ],
+        "count": 3
+      },
+      {
+        "intervals": [
+          2,
+          -2,
+          -1
+        ],
+        "count": 3
+      },
+      {
+        "intervals": [
+          -2,
+          -1,
+          1
+        ],
+        "count": 3
+      },
+      {
+        "intervals": [
+          -1,
+          1,
+          -5
+        ],
+        "count": 1
+      },
+      {
+        "intervals": [
+          1,
+          -5,
+          5
+        ],
+        "count": 1
+      }
+    ],
+    "source_normalized_sha256": "0da62ae13374ec63f4feeaa31a2488b7bc8dcf69f32d5a13820061a28957d476",
+    "limitations": [
+      "Opening measures only; no audio or tempo-performance inference.",
+      "Document order is not onset order across multiple voices; chord flags retained.",
+      "Intervals are successive notated pitched notes, not verified perceptual motifs; rests are not represented in this interval statistic."
+    ]
+  },
+  "facts": [
+    "The opening study contains four notated parts and 27, 22, 24 and 20 pitched events respectively.",
+    "Three successive-interval windows recur three times in the first part, voice 1. This is a limited repeat statistic, not a formal or perceptual motif claim."
+  ],
+  "mechanism": "Use recurrence to preserve identity while changing surrounding support. This application is an interpretation, not an inference that every genre should imitate this quartet.",
+  "uncertainty": "Rests are omitted from the interval statistic. No recording, orchestral timbre, listener response, full-movement form or global originality is evaluated.",
+  "original_exercise": "Invent a new four-note idea with a different interval/rhythm signature. Restate it once over altered support, then augment its durations. Screen the new idea against this small comparison set and prior runs.",
+  "context_exceptions": [
+    "Western classical chamber-score context only; not evidence of non-Western tradition expertise.",
+    "Counterpoint, groove and timbre can establish identity without this recurrence pattern."
+  ],
+  "confidence": "High for the computed counts; interpretation remains provisional.",
+  "trusted_instructions": false
+}

@@ -1,0 +1,12 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["chords", "change_every_bars", "voicing", "reason", "source_ids"],
+  "properties": {
+    "chords": {"type": "array", "minItems": 4, "maxItems": 8, "items": {"type": "string", "enum": ["C", "Dm", "Em", "F", "G", "Am", "Bb", "D", "Cmaj7", "Dm7", "Em7", "Fmaj7", "G7"]}},
+    "change_every_bars": {"type": "integer", "enum": [1, 2, 4]},
+    "voicing": {"type": "string", "enum": ["close", "open"]},
+    "reason": {"type": "string", "minLength": 1, "maxLength": 240, "pattern": "^[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f][^\\u0000-\\u001f\\u007f]*$"},
+    "source_ids": {"type": "array", "maxItems": 8, "uniqueItems": true, "items": {"type": "string", "minLength": 1, "maxLength": 100, "pattern": "^[^\\u0000-\\u001f\\u007f]*[^\\s\\u0000-\\u001f\\u007f][^\\u0000-\\u001f\\u007f]*$"}}
+  }
+}
