@@ -53,6 +53,19 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
                     'vocal_type_verified': False,
                     'voice_conditioning': 'CAPTION_ONLY_REQUIRES_LISTENING',
                     'duration_range': brief['duration_range']}
+    arrangement = brief.get('vocal_arrangement')
+    if arrangement is not None:
+        from ..vocal_arrangement import plan_vocal_arrangement
+        plan = plan_vocal_arrangement(lyrics, arrangement, vocal_type=brief['vocal_type'],
+                                      lyrics_language=_lang_code, base_caption=caption)
+        lyrics = plan['emitted_lyrics']
+        caption = plan['emitted_caption']
+        if not 1 <= len(lyrics) <= 10000:
+            raise ValueError('Planned multi-voice lyrics exceed the bounded length')
+        controls['vocal_arrangement'] = arrangement
+        controls['multivoice_caption_tokens'] = plan['caption_token_count']
+        controls['multivoice_warnings'] = plan['warnings']
+        controls['multivoice_limitations'] = plan['limitations']
     if not isinstance(caption,str) or not 1<=len(caption)<=2000:
         raise ValueError('Caption must be bounded text')
     keyscale=brief.get('keyscale','G major')
@@ -268,6 +281,12 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None,retake_auth
                            'Genre adherence, continuity and ending require listening; lyric discrepancies remain explicit.']}
         if retake_authorization is not None:
             receipt['vocal_retake_authorization']=retake_authorization
+        if request.get('vocal_arrangement') is not None:
+            receipt['vocal_arrangement']=request['vocal_arrangement']
+            receipt['vocal_multivoice']={'caption_tokens':request.get('multivoice_caption_tokens'),
+                'warnings':request.get('multivoice_warnings',[])}
+            for limitation in request.get('multivoice_limitations',[]):
+                receipt['limitations'].append(limitation)
         save('receipt.json',receipt)
         return receipt
     except BaseException as exc:
