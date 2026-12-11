@@ -66,12 +66,15 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
         controls['multivoice_caption_tokens'] = plan['caption_token_count']
         controls['multivoice_warnings'] = plan['warnings']
         controls['multivoice_limitations'] = plan['limitations']
+        controls['multivoice_gender_report'] = plan['gender_report']
     if not isinstance(caption,str) or not 1<=len(caption)<=2000:
         raise ValueError('Caption must be bounded text')
     keyscale=brief.get('keyscale','G major')
     timesignature=brief.get('timesignature','4')
-    # Measured Tamil ASR reference-word coverage improved from 0.41 at 8 steps to 0.77 at 32 steps.
-    inference_steps=brief.get('inference_steps',{'ta':32}.get(_lang_code,8))
+    # Default 16 steps (was 8): low-step Turbo sampling leaves micro-grain in dense
+    # vocal+orchestra mixes; 16 steps measured lower noise-like residual and roughness.
+    # Tamil keeps 32 (measured ASR reference-word coverage 0.41@8 -> 0.77@32).
+    inference_steps=brief.get('inference_steps',{'ta':32}.get(_lang_code,16))
     guidance_scale=float(brief.get('guidance_scale',1.0))
     return {'title':'Original local research song','caption':caption,'lyrics':lyrics,
             'duration':brief['duration'],'bpm':tempo,'keyscale':keyscale,'timesignature':timesignature,
@@ -283,8 +286,11 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None,retake_auth
             receipt['vocal_retake_authorization']=retake_authorization
         if request.get('vocal_arrangement') is not None:
             receipt['vocal_arrangement']=request['vocal_arrangement']
+            receipt['emitted_lyrics']=request['lyrics']
+            receipt['emitted_caption']=request['caption']
             receipt['vocal_multivoice']={'caption_tokens':request.get('multivoice_caption_tokens'),
-                'warnings':request.get('multivoice_warnings',[])}
+                'warnings':request.get('multivoice_warnings',[]),
+                'gender_report':request.get('multivoice_gender_report')}
             for limitation in request.get('multivoice_limitations',[]):
                 receipt['limitations'].append(limitation)
         save('receipt.json',receipt)
