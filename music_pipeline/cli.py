@@ -53,6 +53,10 @@ def main(argv=None):
         cmd.add_argument('--max-repairs',type=int,choices=range(3),default=None)
     feedback=sub.add_parser('feedback');feedback.add_argument('--event',type=Path,required=True)
     feedback.add_argument('--store',type=Path,default=None)
+    improve=sub.add_parser('improve');improve.add_argument('--plan',type=Path,required=True)
+    improve.add_argument('--output',type=Path,default=None)
+    reference=sub.add_parser('reference');reference.add_argument('--event',type=Path,required=True)
+    reference.add_argument('--store',type=Path,default=None)
     cleanup=sub.add_parser('cleanup');cleanup.add_argument('--run',type=Path,required=True);cleanup.add_argument('--apply',action='store_true')
     revised=sub.add_parser('revise');revised.add_argument('--run',type=Path,required=True)
     revised.add_argument('--choices',type=Path);revised.add_argument('--lyrics',type=Path);revised.add_argument('--reason',required=True)
@@ -103,6 +107,20 @@ def main(argv=None):
             from .learning import record_feedback
             store=args.store if args.store is not None else get_runtime().output_root/'Feedback'
             result=record_feedback(store,_read_json_input(args.event))
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='improve':
+            from .self_improvement import decide
+            result=decide(_read_json_input(args.plan))
+            if args.output is not None:
+                from .coordinator import _owned,_mkdir
+                from .contracts import _atomic_persist_run
+                output=_owned(args.output);_mkdir(output)
+                _atomic_persist_run(output/('improvement-'+result['receipt']['id']+'.json'),result['receipt'])
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='reference':
+            from .self_improvement import record_reference
+            store=args.store if args.store is not None else get_runtime().output_root/'Knowledge'/'references'
+            result=record_reference(store,_read_json_input(args.event))
             print(json.dumps(result,indent=2));return 0
         if args.command=='cleanup':
             from .cleanup import cleanup_plan,apply_cleanup
