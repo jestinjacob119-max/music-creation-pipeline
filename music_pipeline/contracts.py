@@ -11,6 +11,8 @@ from enum import Enum, auto
 from pathlib import Path
 from typing import Any, Dict
 
+from .vocal_arrangement import validate_arrangement as _validate_arrangement
+
 
 
 # ---------------------------------------------------------------------------
@@ -95,7 +97,7 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     if any(not isinstance(key, str) for key in brief):
         raise ValueError('Brief keys must be strings')
     current: Dict[str, Any] = {}
-    new_fields = {'subject', 'emotion', 'vocal_type', 'duration_range'}
+    new_fields = {'subject', 'emotion', 'vocal_type', 'duration_range', 'vocal_arrangement'}
     if version == 1:
         if new_fields.intersection(brief):
             raise ValueError('Explicit intake fields require schema_version 2; never discard them')
@@ -132,6 +134,14 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
                 or not interval[0] <= target <= interval[1]):
             raise ValueError('duration target must lie inside duration_range')
         current.update(schema_version=2, vocal_type=vocal, duration_range=list(interval))
+        arrangement = brief.get('vocal_arrangement')
+        if arrangement is not None:
+            if mode == 'instrumental':
+                raise ValueError('vocal_arrangement requires a sung or mixed brief')
+            va = _validate_arrangement(arrangement, vocal_type=vocal,
+                                       lyrics_language=str(brief.get('lyrics_language') or ''))
+            current['vocal_arrangement'] = {'sections': va['sections'],
+                                            'allow_gender_mismatch': va['allow_gender_mismatch']}
         combined = current['subject'] + '; intended emotion: ' + current['emotion']
         if 'subject_emotional_journey' in brief and brief['subject_emotional_journey'] != combined:
             raise ValueError('Combined direction contradicts the separate subject/emotion')
