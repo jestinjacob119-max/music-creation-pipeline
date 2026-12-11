@@ -57,6 +57,12 @@ def main(argv=None):
     improve.add_argument('--output',type=Path,default=None)
     reference=sub.add_parser('reference');reference.add_argument('--event',type=Path,required=True)
     reference.add_argument('--store',type=Path,default=None)
+    improverun=sub.add_parser('improve-run');improverun.add_argument('--run',type=Path,required=True)
+    improverun.add_argument('--budget',type=int,default=4)
+    improverun.add_argument('--seed',type=int,default=0)
+    improverun.add_argument('--exploration-fraction',dest='exploration_fraction',type=float,default=0.15)
+    improverun.add_argument('--objective',default=None)
+    improverun.add_argument('--target-lufs',dest='target_lufs',type=float,default=-14.0)
     cleanup=sub.add_parser('cleanup');cleanup.add_argument('--run',type=Path,required=True);cleanup.add_argument('--apply',action='store_true')
     revised=sub.add_parser('revise');revised.add_argument('--run',type=Path,required=True)
     revised.add_argument('--choices',type=Path);revised.add_argument('--lyrics',type=Path);revised.add_argument('--reason',required=True)
@@ -122,6 +128,12 @@ def main(argv=None):
             store=args.store if args.store is not None else get_runtime().output_root/'Knowledge'/'references'
             result=record_reference(store,_read_json_input(args.event))
             print(json.dumps(result,indent=2));return 0
+        if args.command=='improve-run':
+            from .coordinator import improve_run
+            result=improve_run(args.run,budget=args.budget,seed=args.seed,
+                               exploration_fraction=args.exploration_fraction,
+                               objective=args.objective,target_lufs=args.target_lufs)
+            print(json.dumps(result,indent=2,ensure_ascii=False));return 0
         if args.command=='cleanup':
             from .cleanup import cleanup_plan,apply_cleanup
             result=apply_cleanup(cleanup_plan(args.run),dry_run=not args.apply)
