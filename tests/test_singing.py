@@ -63,7 +63,7 @@ class SingingContractTests(unittest.TestCase):
                     }
                     req = build_singing_request(brief, sample_lyrics, caption=caption)
                     self.assertEqual(req['vocal_language'], expected_code)
-                    expected_steps = 32 if expected_code == 'ta' else 8
+                    expected_steps = 32 if expected_code == 'ta' else 16
                     self.assertEqual(req['inference_steps'], expected_steps)
                     self.assertNotIn('..', req['caption'])
                     if caption is None:
@@ -208,7 +208,7 @@ class SingingContractTests(unittest.TestCase):
         default_req = singing.build_singing_request(BRIEF, LYRICS)
         self.assertEqual(default_req['keyscale'], 'G major')
         self.assertEqual(default_req['timesignature'], '4')
-        self.assertEqual(default_req['inference_steps'], 8)
+        self.assertEqual(default_req['inference_steps'], 16)
         self.assertEqual(default_req['guidance_scale'], 1.0)
 
         tamil_brief = {**BRIEF, 'lyrics_language': 'ta'}
@@ -326,7 +326,7 @@ class SingingContractTests(unittest.TestCase):
         from music_pipeline import runtime as runtime_mod
 
         cases = [
-            ('hi', 8, '[Verse 1]\nतेरी आँखों में वो सुबह है', 0, 'ASR_MATCH_REQUIRES_LISTENING'),
+            ('hi', 16, '[Verse 1]\nतेरी आँखों में वो सुबह है', 0, 'ASR_MATCH_REQUIRES_LISTENING'),
             ('ta', 32, '[Verse 1]\nஉன் கண்களில் ஒரு காலை', 2, 'ASR_MISMATCH_REQUIRES_REPAIR'),
         ]
         for lang_code, expected_steps, sample_lyrics, edit_dist, expected_fidelity in cases:
