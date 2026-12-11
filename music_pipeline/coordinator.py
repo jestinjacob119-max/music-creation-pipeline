@@ -965,3 +965,85 @@ def _ensure_motif(path,run,*,assisted,endpoint,model):
                            motif_original_choice=report['choice'])
     save_run(run)
     return report
+
+
+def _renderer_ffmpeg():
+    from .engines import instrumental as _inst
+    config_raw,_=read_record(_inst._runtime_setting('CANONICAL_CONFIG','renderer_config'),262144)
+    return strict_json(config_raw)['ffmpeg']['path']
+
+
+def _take_audio(path,run):
+    """The canonical rendered take to measure: the preview package, else the engine job."""
+    preview=run['evidence'].get('preview')
+    if isinstance(preview,str):
+        directory=Path(preview)
+        if (directory.parent==path and re.fullmatch(r'preview(-r\d+)?',directory.name)
+                and (directory/'music.wav').is_file()):
+            return directory/'music.wav'
+    job=run['evidence'].get('active_job')
+    if isinstance(job,str) and re.fullmatch(r'engine-[0-9a-f]{32}',job):
+        receipt=path/job/'receipt.json'
+        if receipt.is_file():
+            wav=Path(json.loads(receipt.read_text()).get('wav',''))
+            if wav.is_file() and wav.is_relative_to(path):
+                return wav
+    return None
+
+
+def _mix_baseline(baseline):
+    from . import analysis
+    from .self_improvement import PARAMETER_REGISTRY
+    defaults={spec['name']:spec['default'] for spec in PARAMETER_REGISTRY['mix']
+              if spec['name'] in analysis.MIX_PARAM_BOUNDS}
+    if baseline is None:
+        return defaults
+    if not isinstance(baseline,dict):
+        raise ValueError('baseline must be a mapping of mix parameter -> value')
+    unknown=set(baseline)-set(defaults)
+    if unknown:
+        raise ValueError('Unknown mix parameters: '+str(sorted(unknown)))
+    return {**defaults,**baseline}
+
+
+def improve_run(path,*,baseline=None,budget=4,seed=0,exploration_fraction=0.15,
+                target_lufs=-14.0,target_tilt=0.0,objective=None,constraints=None):
+    """Run a real mix-improvement session over a rendered take and record the decision.
+
+    Measures REAL decoded audio (``analysis.measure_mix``) of candidate mixes
+    (``analysis.apply_mix``) and lets the pure engine accept only a strict improvement.
+    The take itself is never modified; the decision is recorded under
+    ``evidence['mix_improvement']``.
+    """
+    import tempfile
+    from . import analysis, improvement_session
+    path=_owned(path)
+    with _lease(path):
+        run=load_run(path)
+        _validate_runtime(run)
+        source=_take_audio(path,run)
+        if source is None:
+            raise ValueError('Run has no rendered take to measure')
+        ffmpeg=_renderer_ffmpeg()
+        values=_mix_baseline(baseline)
+        with tempfile.TemporaryDirectory() as work:
+            workspace=Path(work)
+            def measure(full):
+                candidate=workspace/('mix-'+uuid.uuid4().hex+'.wav')
+                analysis.apply_mix(source,candidate,ffmpeg=ffmpeg,params=dict(full))
+                try:
+                    return analysis.measure_mix(candidate,ffmpeg=ffmpeg,target_lufs=target_lufs,
+                                                target_tilt=target_tilt)
+                finally:
+                    candidate.unlink()
+            result=improvement_session.run_mix_session(
+                values,measure=measure,budget=budget,seed=seed,
+                exploration_fraction=exploration_fraction,objective=objective,constraints=constraints)
+        summary={'kind':'mix_improvement','improved':result['improved'],
+                 'accepted_parameters':result['accepted_parameters'],
+                 'biased_parameters':result['biased_parameters'],
+                 'baseline_parameters':values,'baseline_measures':result['baseline_measures'],
+                 'receipt':result['receipt']}
+        run['evidence']['mix_improvement']=summary
+        save_run(run)
+    return summary
