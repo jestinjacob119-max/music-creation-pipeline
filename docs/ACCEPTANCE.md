@@ -44,3 +44,16 @@ Research exports remain audition-pending. Commercial rights are not inferred fro
 ## Whole-session scope and adapter audit
 
 `docs/SESSION-AUDIT.md` reconciles the original human requests, identifies the three-part compiler and partial live-manual integration, and preserves outstanding timbre, automatic-learning, cleanup and musical-acceptance work. It also documents reproduced/fixed long-intake prompt budgeting, repair-context overflow and malformed-response receipt failures. Exact candidate testing, digest, launcher rollback and active-pointer verification are retained under `Tests/Session-Audit-20261203-fa18837a/`; do not substitute historical test totals for that release evidence.
+
+## v10 release, December 11, 2026
+
+`ready-local-20261211-v10` (350 components; digest `354fc30315c7aee0…`; promoted from release branch `release/ready-local-20261210-v9` at `89d7e3d`) is the active local software release. It inherits v9's bounded self-improvement engine and adds a real, offline mix-improvement loop. This promotion makes **no** musical, listening, lyric or rights acceptance.
+
+| Added in v10 | Result | Evidence / boundary |
+|---|---|---|
+| Real audio measurement (`music_pipeline/analysis.py::measure_mix`) | PASS (software) | ffmpeg-decoded EBU R128 integrated loudness + true peak, per-channel balance, band-split spectral tilt; unit-tested on synthetic tones |
+| Real mix realisation (`analysis.py::apply_mix`) | PASS (software) | width / tonal tilt / loudness-target / true-peak ceiling via the trusted ffmpeg binary; canonical 48 kHz stereo pcm_s24le |
+| Engine driven by real takes (`improvement_session.py`, `coordinator.improve_run`, `improve-run` CLI) | PASS (software) | bounded deterministic candidates; the pure engine accepts only a strict improvement; decision recorded under `evidence['mix_improvement']` |
+| Verification | PASS | full offline suite 1124 passed / 10 skipped / 0 failed (183 subtests); Ruff/mypy gate PASS (128 source files); independent snapshot verify |
+
+**Boundaries:** only the `mix` stage is wired; `reverb_amount`/`sidechain_depth` are declared but not yet ffmpeg-realizable; trend/reference recording is not yet exercised end-to-end. It is **not** listening acceptance — the unresolved lyric/listening/rights gates above remain unchanged. `main` is a separate, diverged line and is not reconciled by this release.

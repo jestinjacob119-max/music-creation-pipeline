@@ -1,6 +1,6 @@
 # Local Music Creation Pipeline
 
-Private research repository for Jestin's existing Mac. The current local software release is `ready-local-20261210-v9` (relocated under `/Users/jestin/Desktop/OutPut/Music_Works/Music-Work`); see `docs/CURRENT-STATUS.md` for its exact qualification and unresolved outcomes. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
+Private research repository for Jestin's existing Mac. The current local software release is `ready-local-20261211-v10` (relocated under `/Users/jestin/Desktop/OutPut/Music_Works/Music-Work`); see `docs/CURRENT-STATUS.md` for its exact qualification and unresolved outcomes. The default CLI has actually taken a local 9B response through validation, an editable instrumental score, rendering, independent decoding and a WAV review package. This is not a fully qualified artistic-production system.
 
 ## What works, and what does not
 
