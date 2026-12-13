@@ -6,12 +6,14 @@ import math
 import re
 from ..contracts import validate_brief, duration_matches, normalize_lyric_language
 
+_REPO_ROOT=Path(__file__).resolve().parents[2]
+_HELPERS_DIR=_REPO_ROOT/'tools'/'ace-step'
 RUNTIME=Path('/Users/jestin/Desktop/OutPut/Music_Works/Music-Work/.runtime/ace-step')
 PYTHON=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/venv/bin/python')
-PROBE=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/probe_singing.py')
-VALIDATOR=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/validate_singing.py')
-ANALYZER=Path('/Users/jestin/.local/share/hermes-music-pipeline/ace-step/analyze_vocals.py')
-RUNTIME_MANIFEST=Path(__file__).resolve().parents[2]/'configs'/'singing-runtime.json'
+PROBE=_HELPERS_DIR/'probe_singing.py'
+VALIDATOR=_HELPERS_DIR/'validate_singing.py'
+ANALYZER=_HELPERS_DIR/'analyze_vocals.py'
+RUNTIME_MANIFEST=_REPO_ROOT/'configs'/'singing-runtime.json'
 
 
 def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
@@ -53,9 +55,14 @@ def build_singing_request(brief,lyrics,*,seed=20261202,caption=None):
                     'duration_range': brief['duration_range']}
     if not isinstance(caption,str) or not 1<=len(caption)<=2000:
         raise ValueError('Caption must be bounded text')
+    keyscale=brief.get('keyscale','G major')
+    timesignature=brief.get('timesignature','4')
+    # Measured Tamil ASR reference-word coverage improved from 0.41 at 8 steps to 0.77 at 32 steps.
+    inference_steps=brief.get('inference_steps',{'ta':32}.get(_lang_code,8))
+    guidance_scale=float(brief.get('guidance_scale',1.0))
     return {'title':'Original local research song','caption':caption,'lyrics':lyrics,
-            'duration':brief['duration'],'bpm':tempo,'keyscale':'G major','timesignature':'4',
-            'vocal_language':_lang_code,'seed':seed,'inference_steps':8,'guidance_scale':1.0,'shift':3.0,
+            'duration':brief['duration'],'bpm':tempo,'keyscale':keyscale,'timesignature':timesignature,
+            'vocal_language':_lang_code,'seed':seed,'inference_steps':inference_steps,'guidance_scale':guidance_scale,'shift':3.0,
             'thinking':True,'use_cot_caption':False,'use_cot_language':False,
             'use_cot_metas':False,'use_cot_lyrics':False,'voice_cloning':False,
             'score_control':'UNSUPPORTED_EXACT_ALIGNMENT','rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
@@ -98,6 +105,8 @@ def verify_runtime():
     if len(results)!=27:raise ValueError('Expected the exact 27 approved singing assets')
     helper_hashes={}
     for key,path in (('probe_sha256',PROBE),('validator_sha256',VALIDATOR),('analyze_vocals_sha256',ANALYZER)):
+        if not path.is_file():
+            raise ValueError('Missing trusted singing helper: '+str(path))
         digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if digest!=manifest[key]:
             raise ValueError('Trusted singing helper changed')
@@ -171,7 +180,7 @@ def _helper(python,script,job_fd,overrides,log_name,timeout,*,expected_sha256=No
     return {'helper':str(script),'python':str(python),'exit_code':code,'log':log_name}
 
 
-def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
+def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None,retake_authorization=None):
     """Produce real full-audio singing and blind ASR evidence, never an audition pass."""
     import os
     import stat
@@ -240,16 +249,25 @@ def render_singing(brief,lyrics,workdir,*,seed=20261202,caption=None):
         if wav_sha256!=independent['sha256']:
             raise ValueError('Singing WAV changed after independent analysis')
         asr=independent['asr']
+        asr_skipped=(independent.get('status')=='DECODED_NON_ENGLISH_ASR_SKIPPED_NOT_AUDITIONED'
+                     or asr.get('status')=='SKIPPED_NON_ENGLISH'
+                     or asr.get('word_edit_distance') is None)
+        lyric_fidelity=('UNVERIFIED_NON_ENGLISH_ASR' if asr_skipped else ('ASR_MATCH_REQUIRES_LISTENING' if asr['word_edit_distance']==0 else 'ASR_MISMATCH_REQUIRES_REPAIR'))
         receipt={'status':'TECHNICAL_PASS_AUDITION_PENDING','route':'approximate_full_audio_singing',
             'wav':str(wav),'lyrics':lyrics,'request':str(job/'request.json'),'audition_approved':False,
-            'exact_note_alignment':False,'lyric_fidelity':('UNVERIFIED_NON_ENGLISH_ASR' if request['vocal_language']!='en' else ('ASR_MATCH_REQUIRES_LISTENING' if asr['word_edit_distance']==0 else 'ASR_MISMATCH_REQUIRES_REPAIR')),
+            'exact_note_alignment':False,'lyric_fidelity':lyric_fidelity,
             'asr':asr,'audio':{'duration':independent['duration_seconds'],'sample_rate':48000,'channels':2,
                 'codec':independent['ffprobe']['streams'][0]['codec_name'],'decoded':True,
                 'sha256':independent['sha256'],'bytes':wav_bytes},
+            'request_params':{'bpm':request['bpm'],'keyscale':request['keyscale'],
+                'timesignature':request['timesignature'],'inference_steps':request['inference_steps'],
+                'guidance_scale':request['guidance_scale'],'shift':request['shift'],'seed':request['seed']},
             'runtime_seconds':time.monotonic()-started,'runtime':runtime,'executions':runs,
             'rights_status':'RESEARCH_ONLY_PENDING_FINAL_REVIEW',
             'limitations':['ASR is fallible on singing and is not an audition.','Exact melody/syllable timing and true generated stems are unsupported.',
                            'Genre adherence, continuity and ending require listening; lyric discrepancies remain explicit.']}
+        if retake_authorization is not None:
+            receipt['vocal_retake_authorization']=retake_authorization
         save('receipt.json',receipt)
         return receipt
     except BaseException as exc:

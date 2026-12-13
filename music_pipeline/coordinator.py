@@ -350,7 +350,12 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
                         build_singing_request(brief,lyrics or run['evidence'].get('lyrics',''))
                     run=transition(run,state,RunState.RESEARCH,{'local_only':True})
                 elif state==RunState.RESEARCH:
-                    packet=build_context('plan',brief['genre_or_tradition'],max_chars=3600,max_bytes=3600,max_cards=3)
+                    style=brief['genre_or_tradition']
+                    if brief['instrumental_vs_sung']!='instrumental':
+                        from .knowledge import load_inventory
+                        if style not in load_inventory()['styles']:
+                            style='general'
+                    packet=build_context('plan',style,max_chars=3600,max_bytes=3600,max_cards=3)
                     run=transition(run,state,RunState.PLAN,{'research_context':packet})
                 elif state==RunState.PLAN:
                     run=transition(run,state,RunState.CANDIDATES,{'form_intent':'opening, contrast, developed return, ending'})
@@ -425,12 +430,30 @@ def _resume_locked(path,*,stop_after='audition',choices=None,lyrics=None,assiste
                     else:
                         if name is not None:
                             raise ValueError('Reserved engine job interrupted or receipt missing; no implicit reroll')
+                        take_index=run['evidence'].get('take_index',1)
+                        vocal_seed=None
+                        retake_snapshot=None
+                        if brief['instrumental_vs_sung']!='instrumental' and take_index>1:
+                            retake_auth=run['evidence'].get('vocal_retake_authorization')
+                            if (not isinstance(retake_auth,dict) or retake_auth.get('authorized') is not True or
+                                    type(retake_auth.get('granted_attempts')) is not int or retake_auth['granted_attempts']!=1 or
+                                    retake_auth.get('take_index')!=take_index or retake_auth.get('run')!=str(path) or
+                                    retake_auth.get('consumed') is not False):
+                                raise ValueError('Vocal retake budget exhausted or missing operator authorization')
+                            retake_auth['consumed']=True
+                            vocal_seed=run['evidence'].get('vocal_seed')
+                            if type(vocal_seed) is not int or not 0<=vocal_seed<2**32:
+                                vocal_seed=20261202+take_index-1
+                            retake_snapshot=dict(retake_auth)
                         name='engine-'+uuid.uuid4().hex
                         run['evidence']['active_job']=name;save_run(run)
                         if brief['instrumental_vs_sung']=='instrumental':receipt=render_choices(brief,run['evidence']['choice'],path/name,plan=run['evidence'].get('bounded_plan'),**projection_options)
                         else:
                             from .engines.singing import render_singing
-                            receipt=render_singing(brief,run['evidence']['lyrics'],path/name)
+                            if retake_snapshot is not None:
+                                receipt=render_singing(brief,run['evidence']['lyrics'],path/name,seed=vocal_seed,retake_authorization=retake_snapshot)
+                            else:
+                                receipt=render_singing(brief,run['evidence']['lyrics'],path/name)
                     assert isinstance(name,str)
                     from .versions import _read
                     receipt_hash=hashlib.sha256(_read(path/name/'receipt.json')).hexdigest()
@@ -531,13 +554,32 @@ def _specialist_provenance(run):
     if 'machine_review' in evidence:
         result['specialist_evidence']=deepcopy({'workflow_version':1,'jobs':evidence['specialist_jobs'],
                                                'machine_checklist':evidence['machine_checklist']})
+    if 'vocal_retake_authorization' in evidence:
+        result['vocal_retake_authorization']=deepcopy(evidence['vocal_retake_authorization'])
     return result
 
 
-def revise_run(path,*,reason,choices=None,lyrics=None):
+def _validate_vocal_authorization(auth,*,run_path,take_index,audio_sha256):
+    required={'authorized','approved_by','run','take_index','audio_sha256','granted_attempts'}
+    if not isinstance(auth,dict) or set(auth)!=required:
+        raise ValueError('Explicit bounded operator vocal authorization fields are required')
+    if auth['authorized'] is not True:
+        raise ValueError('Vocal retake authorization must be explicitly authorized')
+    if type(auth['granted_attempts']) is not int or auth['granted_attempts']!=1:
+        raise ValueError('Vocal retake authorization grants exactly one bounded attempt per revision')
+    approver=auth['approved_by']
+    if (not isinstance(approver,str) or not 1<=len(approver.strip())<=200
+            or any(ord(c)<32 or ord(c)==127 for c in approver)):
+        raise ValueError('Attributable operator identity is required for vocal retake')
+    if (auth['run']!=str(run_path) or type(auth['take_index']) is not int
+            or auth['take_index']!=take_index or auth['audio_sha256']!=audio_sha256):
+        raise ValueError('Vocal retake authorization is stale or belongs to another exact take')
+
+
+def revise_run(path,*,reason,choices=None,lyrics=None,vocal_authorization=None,seed=None):
     path=_owned(path)
     if not isinstance(reason,str) or not 1<=len(reason)<=2000:raise ValueError('A bounded explicit revision reason is required')
-    if choices is None and lyrics is None:raise ValueError('An actual targeted change is required')
+    if choices is None and lyrics is None and vocal_authorization is None:raise ValueError('An actual targeted change is required')
     with _lease(path):
         run=load_run(path)
         _validate_runtime(run)
@@ -546,24 +588,60 @@ def revise_run(path,*,reason,choices=None,lyrics=None):
         validate_snapshot(run)
         from . import finite_comparison
         finite_comparison.validate_snapshot(run)
-        if run['brief']['instrumental_vs_sung']!='instrumental' and run['evidence'].get('active_job'):
-            raise ValueError('Vocal budget cannot be renewed by revision; explicit operator ruling required')
+        is_sung=run['brief']['instrumental_vs_sung']!='instrumental'
+        if not is_sung and vocal_authorization is not None:
+            raise ValueError('Vocal authorization only applies to sung or mixed runs')
+        if is_sung and choices is not None:
+            raise ValueError('Instrumental choices are not supported on sung revisions')
+        if seed is not None and (not is_sung or vocal_authorization is None):
+            raise ValueError('Vocal seed override requires an operator-authorized sung retake')
+        if seed is not None and (type(seed) is not int or not 0<=seed<2**32):
+            raise ValueError('A bounded integer seed is required')
+        current_take_index=run['evidence'].get('take_index',1)
+        current_audio_sha=None
+        if is_sung and run['evidence'].get('active_job'):
+            if vocal_authorization is None:
+                raise ValueError('Vocal budget cannot be renewed by revision; explicit operator ruling required')
+            preview_files=run['evidence'].get('preview_files') or {}
+            current_audio_sha=preview_files.get('music.wav')
+            if not isinstance(current_audio_sha,str) or not current_audio_sha:
+                raise ValueError('Current take audio digest missing; cannot bind vocal authorization')
+            _validate_vocal_authorization(vocal_authorization,run_path=path,take_index=current_take_index,audio_sha256=current_audio_sha)
+        elif vocal_authorization is not None:
+            raise ValueError('Vocal retake authorization requires an existing rendered vocal attempt')
         if run['evidence'].get('specialist_workflow_version')==1:
             from .specialist_workflow import validate_existing
             validate_existing(run)
         if choices is not None:choices=validate_choice(choices);compile_score(run['brief'],choices,orchestration=run['evidence'].get('orchestration_version')==1)
-        if lyrics is not None:
+        if is_sung:
             from .engines.singing import build_singing_request
-            build_singing_request(run['brief'],lyrics)
+            effective_lyrics=lyrics if lyrics is not None else run['evidence'].get('lyrics')
+            build_singing_request(run['brief'],effective_lyrics)
         from copy import deepcopy
         history=run['evidence'].setdefault('prior_takes',[])
         if len(history)>=99:raise ValueError('Explicit revision budget exhausted')
         prior=deepcopy(run['evidence'])
         prior.pop('prior_takes',None)
         history.append(prior)
-        for key in ('active_job','engine_receipt','engine_receipt_sha256','preview','preview_files','last_error','novelty','listening_review'):
+        for key in ('active_job','engine_receipt','engine_receipt_sha256','preview','preview_files','last_error','novelty','listening_review','vocal_retake_authorization','vocal_seed'):
             run['evidence'].pop(key,None)
-        run['evidence']['take_index']=len(history)+1
+        new_take_index=len(history)+1
+        run['evidence']['take_index']=new_take_index
+        if vocal_authorization is not None:
+            effective_seed=seed if seed is not None else (20261202+new_take_index-1)
+            run['evidence']['vocal_seed']=effective_seed
+            run['evidence']['vocal_retake_authorization']={
+                'authorized':True,
+                'granted_attempts':1,
+                'approved_by':vocal_authorization['approved_by'].strip(),
+                'run':str(path),
+                'prior_take_index':current_take_index,
+                'prior_audio_sha256':current_audio_sha,
+                'take_index':new_take_index,
+                'seed':effective_seed,
+                'reason':reason,
+                'consumed':False,
+            }
         if choices is not None:
             for key in ('plan_job','bounded_plan','plan_receipt_sha256','plan_origin_choice_sha256'):
                 run['evidence'].pop(key,None)
@@ -887,3 +965,85 @@ def _ensure_motif(path,run,*,assisted,endpoint,model):
                            motif_original_choice=report['choice'])
     save_run(run)
     return report
+
+
+def _renderer_ffmpeg():
+    from .engines import instrumental as _inst
+    config_raw,_=read_record(_inst._runtime_setting('CANONICAL_CONFIG','renderer_config'),262144)
+    return strict_json(config_raw)['ffmpeg']['path']
+
+
+def _take_audio(path,run):
+    """The canonical rendered take to measure: the preview package, else the engine job."""
+    preview=run['evidence'].get('preview')
+    if isinstance(preview,str):
+        directory=Path(preview)
+        if (directory.parent==path and re.fullmatch(r'preview(-r\d+)?',directory.name)
+                and (directory/'music.wav').is_file()):
+            return directory/'music.wav'
+    job=run['evidence'].get('active_job')
+    if isinstance(job,str) and re.fullmatch(r'engine-[0-9a-f]{32}',job):
+        receipt=path/job/'receipt.json'
+        if receipt.is_file():
+            wav=Path(json.loads(receipt.read_text()).get('wav',''))
+            if wav.is_file() and wav.is_relative_to(path):
+                return wav
+    return None
+
+
+def _mix_baseline(baseline):
+    from . import analysis
+    from .self_improvement import PARAMETER_REGISTRY
+    defaults={spec['name']:spec['default'] for spec in PARAMETER_REGISTRY['mix']
+              if spec['name'] in analysis.MIX_PARAM_BOUNDS}
+    if baseline is None:
+        return defaults
+    if not isinstance(baseline,dict):
+        raise ValueError('baseline must be a mapping of mix parameter -> value')
+    unknown=set(baseline)-set(defaults)
+    if unknown:
+        raise ValueError('Unknown mix parameters: '+str(sorted(unknown)))
+    return {**defaults,**baseline}
+
+
+def improve_run(path,*,baseline=None,budget=4,seed=0,exploration_fraction=0.15,
+                target_lufs=-14.0,target_tilt=0.0,objective=None,constraints=None):
+    """Run a real mix-improvement session over a rendered take and record the decision.
+
+    Measures REAL decoded audio (``analysis.measure_mix``) of candidate mixes
+    (``analysis.apply_mix``) and lets the pure engine accept only a strict improvement.
+    The take itself is never modified; the decision is recorded under
+    ``evidence['mix_improvement']``.
+    """
+    import tempfile
+    from . import analysis, improvement_session
+    path=_owned(path)
+    with _lease(path):
+        run=load_run(path)
+        _validate_runtime(run)
+        source=_take_audio(path,run)
+        if source is None:
+            raise ValueError('Run has no rendered take to measure')
+        ffmpeg=_renderer_ffmpeg()
+        values=_mix_baseline(baseline)
+        with tempfile.TemporaryDirectory() as work:
+            workspace=Path(work)
+            def measure(full):
+                candidate=workspace/('mix-'+uuid.uuid4().hex+'.wav')
+                analysis.apply_mix(source,candidate,ffmpeg=ffmpeg,params=dict(full))
+                try:
+                    return analysis.measure_mix(candidate,ffmpeg=ffmpeg,target_lufs=target_lufs,
+                                                target_tilt=target_tilt)
+                finally:
+                    candidate.unlink()
+            result=improvement_session.run_mix_session(
+                values,measure=measure,budget=budget,seed=seed,
+                exploration_fraction=exploration_fraction,objective=objective,constraints=constraints)
+        summary={'kind':'mix_improvement','improved':result['improved'],
+                 'accepted_parameters':result['accepted_parameters'],
+                 'biased_parameters':result['biased_parameters'],
+                 'baseline_parameters':values,'baseline_measures':result['baseline_measures'],
+                 'receipt':result['receipt']}
+        run['evidence']['mix_improvement']=summary
+        save_run(run)
+    return summary

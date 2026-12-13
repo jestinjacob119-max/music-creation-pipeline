@@ -53,9 +53,20 @@ def main(argv=None):
         cmd.add_argument('--max-repairs',type=int,choices=range(3),default=None)
     feedback=sub.add_parser('feedback');feedback.add_argument('--event',type=Path,required=True)
     feedback.add_argument('--store',type=Path,default=None)
+    improve=sub.add_parser('improve');improve.add_argument('--plan',type=Path,required=True)
+    improve.add_argument('--output',type=Path,default=None)
+    reference=sub.add_parser('reference');reference.add_argument('--event',type=Path,required=True)
+    reference.add_argument('--store',type=Path,default=None)
+    improverun=sub.add_parser('improve-run');improverun.add_argument('--run',type=Path,required=True)
+    improverun.add_argument('--budget',type=int,default=4)
+    improverun.add_argument('--seed',type=int,default=0)
+    improverun.add_argument('--exploration-fraction',dest='exploration_fraction',type=float,default=0.15)
+    improverun.add_argument('--objective',default=None)
+    improverun.add_argument('--target-lufs',dest='target_lufs',type=float,default=-14.0)
     cleanup=sub.add_parser('cleanup');cleanup.add_argument('--run',type=Path,required=True);cleanup.add_argument('--apply',action='store_true')
     revised=sub.add_parser('revise');revised.add_argument('--run',type=Path,required=True)
     revised.add_argument('--choices',type=Path);revised.add_argument('--lyrics',type=Path);revised.add_argument('--reason',required=True)
+    revised.add_argument('--vocal-authorization',type=Path,default=None);revised.add_argument('--seed',type=int,default=None)
     approved=sub.add_parser('approve');approved.add_argument('--run',type=Path,required=True);approved.add_argument('--evidence',type=Path,required=True)
     args=parser.parse_args(argv)
     try:
@@ -94,13 +105,35 @@ def main(argv=None):
         if args.command=='revise':
             from .coordinator import revise_run
             result=revise_run(args.run,reason=args.reason,choices=_read_json_input(args.choices) if args.choices else None,
-                              lyrics=_read_text_input(args.lyrics) if args.lyrics else None)
+                              lyrics=_read_text_input(args.lyrics) if args.lyrics else None,
+                              vocal_authorization=_read_json_input(args.vocal_authorization) if args.vocal_authorization else None,
+                              seed=args.seed)
             print(json.dumps(result,indent=2));return 0
         if args.command=='feedback':
             from .learning import record_feedback
             store=args.store if args.store is not None else get_runtime().output_root/'Feedback'
             result=record_feedback(store,_read_json_input(args.event))
             print(json.dumps(result,indent=2));return 0
+        if args.command=='improve':
+            from .self_improvement import decide
+            result=decide(_read_json_input(args.plan))
+            if args.output is not None:
+                from .coordinator import _owned,_mkdir
+                from .contracts import _atomic_persist_run
+                output=_owned(args.output);_mkdir(output)
+                _atomic_persist_run(output/('improvement-'+result['receipt']['id']+'.json'),result['receipt'])
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='reference':
+            from .self_improvement import record_reference
+            store=args.store if args.store is not None else get_runtime().output_root/'Knowledge'/'references'
+            result=record_reference(store,_read_json_input(args.event))
+            print(json.dumps(result,indent=2));return 0
+        if args.command=='improve-run':
+            from .coordinator import improve_run
+            result=improve_run(args.run,budget=args.budget,seed=args.seed,
+                               exploration_fraction=args.exploration_fraction,
+                               objective=args.objective,target_lufs=args.target_lufs)
+            print(json.dumps(result,indent=2,ensure_ascii=False));return 0
         if args.command=='cleanup':
             from .cleanup import cleanup_plan,apply_cleanup
             result=apply_cleanup(cleanup_plan(args.run),dry_run=not args.apply)

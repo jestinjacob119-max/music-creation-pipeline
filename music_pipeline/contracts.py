@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 from enum import Enum, auto
 from pathlib import Path
 from typing import Any, Dict
@@ -27,6 +28,48 @@ def _reject_nan_inf_bools(value: Any, label: str) -> None:
     if isinstance(value, float):
         if math.isnan(value) or math.isinf(value):
             raise ValueError(f"{label} must not be NaN or infinity: {value!r}")
+
+
+_KEYSCALE_RE = re.compile(
+    r'^[A-Ga-g](?:#|b|♭|♯)?(?:\s+(?:major|minor|maj|min|dorian|phrygian|lydian|mixolydian|aeolian|locrian|ionian)|m)?$',
+    re.IGNORECASE,
+)
+_VALID_TIMESIGNATURES = frozenset({'2', '3', '4', '6', '2/4', '3/4', '4/4', '6/8'})
+_SINGING_PARAM_FIELDS = frozenset({'keyscale', 'timesignature', 'inference_steps', 'guidance_scale'})
+
+
+def validate_singing_params(brief: Dict[str, Any]) -> Dict[str, Any]:
+    """Validate optional ACE-Step singing musical parameters when present."""
+    validated: Dict[str, Any] = {}
+    if 'keyscale' in brief:
+        keyscale = brief['keyscale']
+        _reject_nan_inf_bools(keyscale, 'keyscale')
+        if (not isinstance(keyscale, str)
+                or any(ord(c) < 32 or ord(c) == 127 for c in keyscale)):
+            raise ValueError("brief['keyscale'] must be a valid musical key string")
+        normalized_key = ' '.join(keyscale.split())
+        if not 1 <= len(normalized_key) <= 32 or not _KEYSCALE_RE.fullmatch(normalized_key):
+            raise ValueError("brief['keyscale'] must be a valid musical key (e.g. 'G major', 'Am', 'F# minor')")
+        validated['keyscale'] = normalized_key
+    if 'timesignature' in brief:
+        timesig = brief['timesignature']
+        _reject_nan_inf_bools(timesig, 'timesignature')
+        if not isinstance(timesig, str) or timesig.strip() not in _VALID_TIMESIGNATURES:
+            raise ValueError("brief['timesignature'] must be one of: 2, 3, 4, 6, 2/4, 3/4, 4/4, 6/8")
+        validated['timesignature'] = timesig.strip()
+    if 'inference_steps' in brief:
+        steps = brief['inference_steps']
+        _reject_nan_inf_bools(steps, 'inference_steps')
+        if type(steps) is not int or not 1 <= steps <= 200:
+            raise ValueError("brief['inference_steps'] must be an integer in 1..200")
+        validated['inference_steps'] = steps
+    if 'guidance_scale' in brief:
+        scale = brief['guidance_scale']
+        _reject_nan_inf_bools(scale, 'guidance_scale')
+        if type(scale) not in (int, float) or not 0.0 <= float(scale) <= 30.0:
+            raise ValueError("brief['guidance_scale'] must be a finite number in 0.0..30.0")
+        validated['guidance_scale'] = float(scale)
+    return validated
 
 
 def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
@@ -57,13 +100,13 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         if new_fields.intersection(brief):
             raise ValueError('Explicit intake fields require schema_version 2; never discard them')
         allowed_v1 = {'schema_version', 'genre_or_tradition', 'subject_emotional_journey',
-                      'duration', 'instrumental_vs_sung', 'lyrics_language', 'use'}
+                      'duration', 'instrumental_vs_sung', 'lyrics_language', 'use'} | _SINGING_PARAM_FIELDS
         if any(key not in allowed_v1 and not key.startswith('_user_locked_') for key in brief):
             raise ValueError('Unknown brief field')
     if version == 2:
         allowed = new_fields | {'schema_version', 'genre_or_tradition',
             'subject_emotional_journey', 'duration', 'instrumental_vs_sung',
-            'lyrics_language', 'use'}
+            'lyrics_language', 'use'} | _SINGING_PARAM_FIELDS
         if any(key not in allowed and not key.startswith('_user_locked_') for key in brief):
             raise ValueError('Unknown current brief field')
         for key in ('subject', 'emotion'):
@@ -137,6 +180,8 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
     if not isinstance(use, str) or use not in {"research", "publication", "commercial"}:
         raise ValueError("brief['use'] must be one of: research, publication, commercial")
 
+    singing_params = validate_singing_params(brief)
+
     # --- Preserve user-locked fields (pass through unchanged) ---
     # Any field prefixed with '_user_locked_' is preserved verbatim; we do not
     # validate or transform it, only ensure it survives the contract round-trip.
@@ -151,6 +196,7 @@ def _validate_brief(brief: Dict[str, Any]) -> Dict[str, Any]:
         "lyrics_language": ll.strip() if ll else None,
         "use": use,
     }
+    normalised.update(singing_params)
     normalised.update(user_locked)
     normalised.update(current)
     return normalised

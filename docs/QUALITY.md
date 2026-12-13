@@ -25,6 +25,6 @@ The source audit also reproduced a real MusicXML defect: a missing pitch octave 
 
 This is comprehensive coverage of the declared released-source scope, not full strict typing. Heterogeneous, runtime-validated JSON boundaries explicitly retain `Any`, and wholly unannotated parameter types are not magically inferred. Ruff F coverage is not a claim that every optional style rule has been enabled.
 
-Static success is not a rendering, actual-model, singing, listening or artistic-quality pass. Real integrations remain separately gated in the README. These changes belong to the working candidate until an exact immutable snapshot passes its release checks and is explicitly activated. The active v5 selection is not changed by running this command.
+Static success is not a rendering, actual-model, singing, listening or artistic-quality pass. Real integrations remain separately gated in the README. These changes belong to the working candidate until an exact immutable snapshot passes its release checks and is explicitly activated. The active v9 selection is not changed by running this command.
 
 Primary configuration references: official mypy configuration documentation and official Ruff configuration documentation. Installed-tool execution and retained canary receipts, not documentation alone, establish the behavior on this machine.
